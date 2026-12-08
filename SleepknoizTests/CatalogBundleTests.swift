@@ -38,6 +38,16 @@ struct CatalogBundleTests {
         }
     }
 
+    @Test func everySoundFileShipsInTheBundle() throws {
+        let catalog = try bundledCatalog()
+        #expect(catalog.fileNames.count == 20)
+        for name in catalog.fileNames {
+            let url = Bundle.main.url(forResource: name, withExtension: nil)
+                ?? Bundle.main.url(forResource: name, withExtension: nil, subdirectory: "Sounds")
+            #expect(url != nil, "\(name) is not in the app bundle")
+        }
+    }
+
     @Test func greetingFollowsTheClock() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC")!

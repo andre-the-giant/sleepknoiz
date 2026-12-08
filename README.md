@@ -59,6 +59,8 @@ Adding a sound needs no code change: a file, a catalog entry, two strings and a 
 5. **Add a license row** to `docs/SOUND_LICENSES.md`: app name, file, source site, original URL, author, license. Allowed licenses are `CC0`, `Pixabay Content License` and `Sonniss GDC (royalty-free)`. The build fails if a file has no row, and a Release build fails if any row is still `Placeholder`.
 6. Build and run the tests.
 
+Until the real recordings arrive, `scripts/make-placeholders.sh` generates a rough placeholder for every recorded sound (missing files only; `--force` remakes them all). They are listed as `Placeholder` in `docs/SOUND_LICENSES.md`, so a Release build refuses to ship them. Replace each file and its row as the real sounds come in.
+
 ## App Store Connect: in-app purchases
 
 The app sells four packs and a bundle, all **non-consumable** with **Family Sharing on**. Product IDs can never be renamed or reused once created, so copy them exactly.
