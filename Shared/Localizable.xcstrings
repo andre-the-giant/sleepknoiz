@@ -137,6 +137,74 @@
         }
       }
     },
+    "intent.mix.type": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mix"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mélange"
+          }
+        }
+      }
+    },
+    "intent.playMix.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plays a saved mix, or your last mix."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance un mélange enregistré, ou votre dernier mélange."
+          }
+        }
+      }
+    },
+    "intent.playMix.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play a mix"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer un mélange"
+          }
+        }
+      }
+    },
+    "intent.stop.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop the sound"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter le son"
+          }
+        }
+      }
+    },
     "miniplayer.open": {
       "extractionState": "manual",
       "localizations": {
@@ -667,6 +735,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout arrêter"
+          }
+        }
+      }
+    },
+    "shortcut.playLast": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play last mix"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier mélange"
           }
         }
       }
@@ -1629,13 +1714,30 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start your last mix in one tap."
+            "value": "Start your last mix or a favorite in one tap."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relancez votre dernier mélange d’un geste."
+            "value": "Lancez votre dernier mélange ou un favori d’un geste."
+          }
+        }
+      }
+    },
+    "widget.quickmix.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a sound in the app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un son dans l’app"
           }
         }
       }
@@ -1653,6 +1755,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mélange rapide"
+          }
+        }
+      }
+    },
+    "widget.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter"
           }
         }
       }

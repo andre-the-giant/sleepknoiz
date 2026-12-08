@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SleepknoizCore
+import WidgetKit
 import os
 
 /// Composition root: builds the services and the models, and wires them together by hand.
@@ -18,6 +19,11 @@ final class AppModel {
     @ObservationIgnored private let mixStore: MixStore
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private let log = Logger(subsystem: "com.yourwebsquad.sleepknoiz", category: "AppModel")
+    @ObservationIgnored private let widgetDefaults: UserDefaults
+
+    /// The one instance. Created at launch, also when the system starts the app in the
+    /// background to run a widget or Siri intent.
+    static let shared = AppModel()
 
     struct StoreFocus: Identifiable, Equatable {
         var packID: String?
@@ -30,6 +36,7 @@ final class AppModel {
     init(bundle: Bundle = .main, mixStore: MixStore? = nil, purchases: PurchaseService? = nil,
          defaults: UserDefaults = AppGroup.defaults) {
         catalog = Self.loadCatalog(from: bundle)
+        widgetDefaults = defaults
         let mixFile = mixStore ?? MixStore(fileURL: MixStore.defaultURL(appGroupContainer: AppGroup.containerURL))
         self.mixStore = mixFile
         do {
@@ -56,6 +63,44 @@ final class AppModel {
         observeNowPlaying()
         observeLastMix()
         observeEntitlements()
+        observeWidgetSnapshot()
+    }
+
+    /// Registers the intent handlers. Only the shared app instance does this.
+    func registerIntentHandlers() {
+        PlaybackRouter.play = { [weak self] id in await self?.playFromIntent(mixID: id) }
+        PlaybackRouter.stop = { [weak self] in self?.player.stopAll() }
+    }
+
+    /// A mix by id, else the last mix, else Rainy Night.
+    func playFromIntent(mixID: UUID?) async {
+        let mix = mixID.flatMap(library.mix(id:)) ?? (mixID == nil ? library.lastMix : nil) ?? BuiltInMixes.rainyNight
+        await play(mix)
+    }
+
+    // MARK: - Widget
+
+    /// What the widget shows, with names and symbols resolved here.
+    func widgetSnapshot() -> WidgetSnapshot {
+        func summary(_ mix: Mix) -> WidgetSnapshot.MixSummary {
+            .init(id: mix.id, name: mix.displayName,
+                  symbols: mix.soundIDs.compactMap { catalog.sound(id: $0)?.symbol }, isFavorite: mix.isFavorite)
+        }
+        let all = library.all
+        let ordered = all.filter(\.isFavorite) + all.filter { !$0.isFavorite }
+        return WidgetSnapshot(lastMix: library.lastMix.map(summary), mixes: ordered.map(summary),
+                              isPlaying: player.isPlaying, playingMixID: player.activeMix?.id)
+    }
+
+    private func observeWidgetSnapshot() {
+        let snapshot = withObservationTracking {
+            widgetSnapshot()
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.observeWidgetSnapshot() }
+        }
+        guard snapshot != WidgetSnapshot.load(from: widgetDefaults) else { return }
+        snapshot.save(to: widgetDefaults)
+        WidgetCenter.shared.reloadTimelines(ofKind: WidgetSnapshot.widgetKind)
     }
 
     func openStore(at packID: String? = nil) {

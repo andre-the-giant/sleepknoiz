@@ -2,7 +2,13 @@ import SwiftUI
 
 @main
 struct SleepknoizApp: App {
-    @State private var model = AppModel()
+    @State private var model: AppModel
+
+    init() {
+        let model = AppModel.shared
+        model.registerIntentHandlers()
+        _model = State(initialValue: model)
+    }
 
     var body: some Scene {
         WindowGroup {

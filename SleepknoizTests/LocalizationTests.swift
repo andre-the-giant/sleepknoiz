@@ -23,7 +23,7 @@ struct LocalizationTests {
         var strings: [String: Entry]
     }
 
-    @Test(arguments: ["Shared/Localizable.xcstrings"])
+    @Test(arguments: ["Shared/Localizable.xcstrings", "Sleepknoiz/Resources/AppShortcuts.xcstrings"])
     func everyKeyIsTranslated(path: String) throws {
         let data = try Data(contentsOf: Self.repoRoot.appending(path: path))
         let catalog = try JSONDecoder().decode(Catalog.self, from: data)

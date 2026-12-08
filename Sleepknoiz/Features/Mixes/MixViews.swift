@@ -1,13 +1,6 @@
 import SleepknoizCore
 import SwiftUI
 
-extension Mix {
-    /// Built-ins follow the app language; the user's mixes keep their name.
-    var displayName: String {
-        if let nameKey { String(localized: String.LocalizationValue(nameKey)) } else { name }
-    }
-}
-
 /// Horizontal row of mixes on the home screen: favorites first, then built-ins, then yours.
 struct MixesCarousel: View {
     @Environment(AppModel.self) private var app
