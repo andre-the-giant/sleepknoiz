@@ -296,7 +296,7 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 | 1 | docs/PLAN.md | ✅ approved | |
 | 2 | Xcode project, widget target, App Group, .storekit, xcconfig, Kit package; build passes | ✅ | Hand-written objectVersion 77 project (synced folders). `xcodebuild test` passes on the iPhone 17 simulator; `swift test` passes in the package. |
 | 3 | README.md (build, add a sound, App Store Connect IAP setup) | ✅ | |
-| 4 | Generated noises (DSP + tests) | ☐ | |
+| 4 | Generated noises (DSP + tests) | ✅ | Slopes measured 250 Hz–4 kHz with Goertzel; all colors at −18 dBFS RMS. 18 package tests, ~5 s. |
 | 5 | Playback engine + background audio session | ☐ | |
 | 6 | Sound grid + design system | ☐ | |
 | 7 | Mixer (max 5, volumes, master) | ☐ | |
@@ -316,3 +316,4 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 - 2026-12-07 (step 2): command-line simulator builds use `CODE_SIGN_IDENTITY=-`. The first device build must go through Xcode (automatic signing registers the App Group). Check once in Xcode that the scheme's StoreKit configuration resolves (Edit Scheme → Run → Options).
 
 - 2026-12-07 (step 3): the app plist forces `UIUserInterfaceStyle = Dark` for now (no light flash at launch). Step 14 must remove it when the Dark / System appearance setting lands.
+- 2026-12-07 (step 4): noise is normalized to −18 dBFS RMS (0.125) for headroom with five sounds. The brown leak's corner is 20 Hz, computed from the sample rate. Filters are pre-warmed in `init`, so the first buffer is already at full level. The drift test checks the 10-minute mean, the worst 10 s mean (< 0.05) and the level at start against the end, because 1/f noise legitimately wanders a little over 10 s.
