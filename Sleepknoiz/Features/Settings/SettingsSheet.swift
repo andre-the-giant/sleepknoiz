@@ -135,14 +135,43 @@ struct CreditsView: View {
 }
 
 struct PrivacyView: View {
+    /// Section titles and bodies, in reading order.
+    private let sections: [(title: LocalizedStringKey, body: LocalizedStringKey)] = [
+        ("privacy.local.title", "privacy.local.body"),
+        ("privacy.purchases.title", "privacy.purchases.body"),
+        ("privacy.not.title", "privacy.not.body"),
+        ("privacy.control.title", "privacy.control.body"),
+    ]
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Space.md) {
-                ForEach(["privacy.p1", "privacy.p2", "privacy.p3", "privacy.p4"], id: \.self) { key in
-                    Text(LocalizedStringKey(key))
-                        .font(.ui(.body))
+            VStack(alignment: .leading, spacing: Theme.Space.lg) {
+                VStack(alignment: .leading, spacing: Theme.Space.sm) {
+                    Image(systemName: "lock.shield")
+                        .font(.largeTitle)
                         .foregroundStyle(Graphite.textPrimary)
+                        .accessibilityHidden(true)
+                    Text("privacy.headline")
+                        .font(.display(.title2))
+                        .foregroundStyle(Graphite.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
                 }
+                ForEach(sections.indices, id: \.self) { i in
+                    VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                        Text(sections[i].title)
+                            .font(.ui(.headline, weight: .medium))
+                            .foregroundStyle(Graphite.textPrimary)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(sections[i].body)
+                            .font(.ui(.body))
+                            .foregroundStyle(Graphite.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Text("privacy.footer")
+                    .font(.ui(.footnote))
+                    .foregroundStyle(Theme.textTertiary)
             }
             .frame(maxWidth: 560, alignment: .leading)
             .padding(Theme.Space.lg)

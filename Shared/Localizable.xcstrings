@@ -796,70 +796,172 @@
         }
       }
     },
-    "privacy.p1" : {
+    "privacy.control.body" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sleepknoiz collects no data. There is no account, no analytics, no advertising and no tracking."
+            "value" : "Delete Sleepknoiz to erase everything it stored, on the app and in the widget."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sleepknoiz ne collecte aucune donnée. Pas de compte, pas de statistiques, pas de publicité, pas de pistage."
+            "value" : "Supprimez Sleepknoiz pour effacer tout ce qu’il a enregistré, dans l’app comme dans le widget."
           }
         }
       }
     },
-    "privacy.p2" : {
+    "privacy.control.title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your mixes and settings stay on your iPhone. The widget reads them from the app’s shared storage on the same device."
+            "value" : "Your control"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vos mélanges et vos réglages restent sur votre iPhone. Le widget les lit dans l’espace partagé de l’app, sur le même appareil."
+            "value" : "Vous gardez le contrôle"
           }
         }
       }
     },
-    "privacy.p3" : {
+    "privacy.footer" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Purchases are handled by Apple through the App Store. The app only learns which packs you own."
+            "value" : "Sleepknoiz is made by Your Web Squad LTD, Canada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les achats sont gérés par Apple via l’App Store. L’app sait seulement quels packs vous possédez."
+            "value" : "Sleepknoiz est créé par Your Web Squad LTD, Canada."
           }
         }
       }
     },
-    "privacy.p4" : {
+    "privacy.headline" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The app makes no network requests of its own; only the App Store connects, for purchases."
+            "value" : "Sleepknoiz collects no data. Nothing leaves your iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app ne fait aucune requête réseau de son côté ; seul l’App Store se connecte, pour les achats."
+            "value" : "Sleepknoiz ne collecte aucune donnée. Rien ne quitte votre iPhone."
+          }
+        }
+      }
+    },
+    "privacy.local.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your mixes, favorites and settings are stored only on this iPhone. The widget reads them from the app’s shared storage on the same device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos mélanges, vos favoris et vos réglages sont enregistrés uniquement sur cet iPhone. Le widget les lit dans l’espace partagé de l’app, sur le même appareil."
+          }
+        }
+      }
+    },
+    "privacy.local.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What stays on your iPhone"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui reste sur votre iPhone"
+          }
+        }
+      }
+    },
+    "privacy.not.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account. No ads. No analytics. No tracking. No third-party code. The app makes no network requests of its own: only the App Store connects, for purchases."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de compte. Pas de publicité. Pas de statistiques. Pas de pistage. Pas de code tiers. L’app ne fait aucune requête réseau de son côté : seul l’App Store se connecte, pour les achats."
+          }
+        }
+      }
+    },
+    "privacy.not.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What Sleepknoiz doesn’t do"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que Sleepknoiz ne fait pas"
+          }
+        }
+      }
+    },
+    "privacy.purchases.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple handles purchases through the App Store. Sleepknoiz never sees your payment details or your Apple ID. It only learns which packs you own, so it can unlock them."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple gère les achats via l’App Store. Sleepknoiz ne voit jamais vos informations de paiement ni votre identifiant Apple. L’app sait seulement quels packs vous possédez, pour les débloquer."
+          }
+        }
+      }
+    },
+    "privacy.purchases.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchases"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achats"
           }
         }
       }
