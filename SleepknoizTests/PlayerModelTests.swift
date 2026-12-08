@@ -100,6 +100,52 @@ struct PlayerModelTests {
         #expect(SoundGridView.volumeStep(0.9) == 1)
     }
 
+    @Test func timerFadesThenStopsEverythingAndRestoresTheMaster() async throws {
+        await player.toggle("rain", source: .file("rain.m4a"))
+        player.setMasterVolume(0.8)
+        player.setTimer(.milliseconds(400))
+        #expect(player.timer != nil)
+        for _ in 0..<40 where player.isPlaying {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        #expect(!player.isPlaying)
+        #expect(player.timer == nil)
+        #expect(player.mixer.isEmpty)
+        let masters = engine.calls.compactMap { if case .master(let v) = $0 { v } else { nil } }
+        #expect(masters.contains { $0 > 0 && $0 < 0.8 }, "the volume faded")
+        #expect(engine.calls.suffix(2) == [.stopAll, .master(0.8)])
+    }
+
+    @Test func pausingFreezesTheTimer() async throws {
+        await player.toggle("pink", source: .generated(.pink))
+        player.setTimer(.seconds(600))
+        player.togglePlayback()
+        let frozen = player.timerRemaining(at: .now)
+        try await Task.sleep(for: .milliseconds(100))
+        #expect(player.timerRemaining(at: .now) == frozen)
+        #expect(player.timer?.isPaused == true)
+        player.togglePlayback()
+        #expect(player.timer?.isPaused == false)
+    }
+
+    @Test func emptyingTheMixCancelsTheTimer() async {
+        await player.toggle("pink", source: .generated(.pink))
+        player.setTimer(.seconds(900))
+        player.remove("pink")
+        #expect(player.timer == nil)
+    }
+
+    @Test func noTimerWithoutSound() {
+        player.setTimer(.seconds(900))
+        #expect(player.timer == nil)
+    }
+
+    @Test func countdownFormats() {
+        #expect(TimerFormat.countdown(.seconds(1721)) == "28:41")
+        #expect(TimerFormat.countdown(.milliseconds(59_200)) == "1:00")
+        #expect(TimerFormat.countdown(.seconds(3900)) == "1:05:00")
+    }
+
     private func waitUntil(_ condition: () -> Bool) async {
         for _ in 0..<100 where !condition() {
             await Task.yield()

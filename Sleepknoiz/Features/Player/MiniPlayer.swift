@@ -24,10 +24,17 @@ struct MiniPlayer: View {
                             .font(.ui(.subheadline, weight: .medium))
                             .foregroundStyle(Ember.textPrimary)
                             .lineLimit(1)
-                        Label("miniplayer.open", systemImage: "chevron.up")
-                            .labelStyle(.titleAndIcon)
-                            .font(.ui(.caption))
-                            .foregroundStyle(Theme.textTertiary)
+                        Group {
+                            if player.timer != nil {
+                                Label { TimerValue().monospacedDigit() } icon: { Image(systemName: "moon.zzz.fill") }
+                                    .foregroundStyle(Ember.accent)
+                            } else {
+                                Label("miniplayer.open", systemImage: "chevron.up")
+                                    .foregroundStyle(Theme.textTertiary)
+                            }
+                        }
+                        .labelStyle(.titleAndIcon)
+                        .font(.ui(.caption))
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }

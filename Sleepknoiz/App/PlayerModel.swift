@@ -12,13 +12,19 @@ final class PlayerModel {
     private(set) var isPlaying = false
     /// Goes up each time a sixth sound is refused, so the UI can react.
     private(set) var limitReachedCount = 0
+    /// `nil` means "play until I stop".
+    private(set) var timer: SleepTimer?
 
     @ObservationIgnored private let engine: AudioEngineService
+    @ObservationIgnored private let now: () -> ContinuousClock.Instant
+    @ObservationIgnored private var timerGain: Float = 1
+    @ObservationIgnored private var timerTask: Task<Void, Never>?
     @ObservationIgnored private var eventsTask: Task<Void, Never>?
     @ObservationIgnored private let log = Logger(subsystem: "com.yourwebsquad.sleepknoiz", category: "Player")
 
-    init(engine: AudioEngineService) {
+    init(engine: AudioEngineService, now: @escaping () -> ContinuousClock.Instant = { .now }) {
         self.engine = engine
+        self.now = now
         let events = engine.events
         eventsTask = Task { [weak self] in
             for await event in events {
@@ -72,7 +78,10 @@ final class PlayerModel {
     func remove(_ soundID: String) {
         guard mixer.remove(soundID) else { return }
         engine.stop(soundID: soundID)
-        if mixer.isEmpty { isPlaying = false }
+        if mixer.isEmpty {
+            isPlaying = false
+            setTimer(nil)
+        }
     }
 
     func setVolume(_ volume: Float, for soundID: String) {
@@ -81,7 +90,7 @@ final class PlayerModel {
     }
 
     func setMasterVolume(_ volume: Float) {
-        engine.setMasterVolume(mixer.setMasterVolume(volume))
+        engine.setMasterVolume(mixer.setMasterVolume(volume) * timerGain)
     }
 
     /// Pauses or resumes the whole mix.
@@ -89,10 +98,16 @@ final class PlayerModel {
         if isPlaying {
             engine.pause()
             isPlaying = false
+            timer?.pause(at: now())
+            timerTask?.cancel()
         } else if !mixer.isEmpty {
             do {
                 try engine.resume()
                 isPlaying = true
+                if timer != nil {
+                    timer?.resume(at: now())
+                    runTimer()
+                }
             } catch {
                 log.error("Could not resume: \(error.localizedDescription)")
             }
@@ -103,6 +118,55 @@ final class PlayerModel {
         engine.stopAll()
         mixer.removeAll()
         isPlaying = false
+        setTimer(nil)
+    }
+
+    // MARK: - Sleep timer
+
+    /// Starts a sleep timer, or cancels it with `nil`. A paused mix starts with a paused timer.
+    func setTimer(_ duration: Duration?) {
+        timerTask?.cancel()
+        timerTask = nil
+        guard let duration, !mixer.isEmpty else {
+            timer = nil
+            applyTimerGain(1)
+            return
+        }
+        var newTimer = SleepTimer(duration: duration, now: now())
+        if !isPlaying { newTimer.pause(at: now()) }
+        timer = newTimer
+        applyTimerGain(1)
+        if isPlaying { runTimer() }
+    }
+
+    func timerRemaining(at instant: ContinuousClock.Instant) -> Duration? {
+        timer?.remaining(at: instant)
+    }
+
+    /// Wakes up rarely until the fade, then ten times a second to lower the volume smoothly.
+    /// An interruption does not move the deadline: the sound still stops when you chose.
+    private func runTimer() {
+        timerTask?.cancel()
+        timerTask = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self, let timer = self.timer, !timer.isPaused else { return }
+                let instant = self.now()
+                if timer.isFinished(at: instant) {
+                    self.stopAll()
+                    return
+                }
+                self.applyTimerGain(timer.gain(at: instant))
+                let untilFade = timer.remaining(at: instant) - timer.fadeLength
+                let step: Duration = untilFade > .zero ? min(untilFade, .seconds(30)) : .milliseconds(100)
+                try? await Task.sleep(for: step)
+            }
+        }
+    }
+
+    private func applyTimerGain(_ gain: Float) {
+        guard gain != timerGain else { return }
+        timerGain = gain
+        engine.setMasterVolume(mixer.masterVolume * gain)
     }
 
     private func handle(_ event: AudioEngineEvent) {

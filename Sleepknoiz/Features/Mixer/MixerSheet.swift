@@ -31,6 +31,7 @@ struct MixerSheet: View {
                 .animation(Motion.state(reduceMotion: reduceMotion), value: player.mixer.soundIDs)
             }
             .scrollBounceBehavior(.basedOnSize)
+            TimerMenu()
             master
             controls
         }
