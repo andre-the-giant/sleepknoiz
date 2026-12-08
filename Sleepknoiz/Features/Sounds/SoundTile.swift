@@ -18,9 +18,8 @@ struct SoundTile: View {
 
     @ScaledMetric(relativeTo: .subheadline) private var minHeight: CGFloat = 112
     @ScaledMetric(relativeTo: .title2) private var iconSize: CGFloat = 26
-    @ScaledMetric(relativeTo: .title2) private var iconWell: CGFloat = 52
+    @ScaledMetric(relativeTo: .title2) private var iconBox: CGFloat = 36
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @SwiftUI.State private var lockedTaps = 0
 
     private var isOn: Bool {
@@ -46,35 +45,27 @@ struct SoundTile: View {
             VStack(spacing: Theme.Space.sm) {
                 icon
                 Text(LocalizedStringKey(sound.nameKey))
-                    .font(.ui(.subheadline, weight: .medium))
+                    .font(.ui(.subheadline, weight: isOn ? .medium : .regular))
                     .foregroundStyle(isOn ? Graphite.textPrimary : Graphite.textSecondary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)
                     .minimumScaleFactor(0.85)
+                VolumeLine(level: activeVolume, isLive: isPlaying)
             }
-            .padding(.horizontal, Theme.Space.xs)
-            .padding(.vertical, Theme.Space.md)
+            .padding(.horizontal, Theme.Space.sm)
+            .padding(.top, Theme.Space.md)
+            .padding(.bottom, Theme.Space.sm)
             .frame(maxWidth: .infinity, minHeight: minHeight)
             .background(background)
             .overlay(alignment: .topTrailing) { lockBadge }
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous)
-                    .strokeBorder(isOn ? Graphite.accent.opacity(0.55) : Theme.hairline, lineWidth: 1)
+                    .strokeBorder(isOn ? Graphite.accent.opacity(0.5) : Theme.hairline, lineWidth: 1)
             )
             .contentShape(.rect(cornerRadius: Theme.Radius.tile))
             .opacity(isLocked ? 0.62 : 1)
         }
         .buttonStyle(.pressable)
-        .keyframeAnimator(initialValue: 0.0, trigger: reduceMotion ? 0 : lockedTaps) { content, offset in
-            content.offset(x: offset)
-        } keyframes: { _ in
-            KeyframeTrack {
-                SpringKeyframe(-5, duration: 0.07)
-                SpringKeyframe(4, duration: 0.07)
-                SpringKeyframe(-2, duration: 0.07)
-                SpringKeyframe(0, duration: 0.1)
-            }
-        }
         .animation(Motion.state(reduceMotion: reduceMotion), value: state)
         .sensoryFeedback(.selection, trigger: isOn)
         .sensoryFeedback(.impact(weight: .light), trigger: lockedTaps)
@@ -93,42 +84,32 @@ struct SoundTile: View {
         }
     }
 
-    private var icon: some View {
-        ZStack {
-            Circle()
-                .fill(isOn ? Graphite.accent.opacity(0.16) : Theme.surfaceRaised)
-            Image(systemName: sound.symbol)
-                .font(.system(size: iconSize, weight: .regular))
-                .foregroundStyle(isOn ? Graphite.accent : Graphite.textSecondary)
-                .symbolEffect(.variableColor.iterative.dimInactiveLayers, options: .speed(0.4),
-                              isActive: isPlaying && !reduceMotion)
-                .symbolRenderingMode(.hierarchical)
+    private var activeVolume: Float? {
+        switch state {
+        case .playing(let volume), .paused(let volume): volume
+        default: nil
         }
-        .frame(width: iconWell, height: iconWell)
     }
 
+    private var icon: some View {
+        Image(systemName: sound.symbol)
+            .font(.system(size: iconSize, weight: .light))
+            .foregroundStyle(isOn ? Graphite.textPrimary : Graphite.textSecondary)
+            .frame(height: iconBox)
+    }
+
+    /// Off: the base surface. On: one surface step up, with the accent hairline from the overlay.
     private var background: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous)
-                .fill(LinearGradient(colors: [Theme.surfaceRaised.opacity(0.9), Graphite.surface],
-                                     startPoint: .top, endPoint: .bottom))
-            if isOn {
-                RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous)
-                    .fill(RadialGradient(colors: [Graphite.accent.opacity(reduceTransparency ? 0.12 : 0.22), .clear],
-                                         center: .top, startRadius: 0, endRadius: 140))
-                    .transition(.opacity)
-            }
-        }
-        .shadow(color: isPlaying ? Graphite.accent.opacity(0.18) : .black.opacity(0.25),
-                radius: isPlaying ? 14 : 6, y: isPlaying ? 0 : 3)
+        RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous)
+            .fill(isOn ? Theme.surfaceRaised : Graphite.surface)
     }
 
     @ViewBuilder private var lockBadge: some View {
         if isLocked {
             Image(systemName: "lock.fill")
-                .font(.ui(.caption2, weight: .semibold))
+                .font(.ui(.caption2, weight: .medium))
                 .foregroundStyle(Graphite.textSecondary)
-                .padding(Theme.Space.xs + 2)
+                .padding(Theme.Space.sm)
                 .accessibilityHidden(true)
         }
     }
@@ -140,5 +121,28 @@ struct SoundTile: View {
         case .paused: Text("tile.a11y.paused")
         case .locked(let packName): Text("tile.a11y.locked \(packName)")
         }
+    }
+}
+
+/// The signature detail: a thin line showing a sound's volume, like the dial position on a
+/// bedside sound machine. Space is reserved when off,
+/// so a tile never changes height.
+struct VolumeLine: View {
+    let level: Float?
+    var isLive = true
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.hairline)
+                Capsule()
+                    .fill(isLive ? Graphite.accent : Theme.textTertiary)
+                    .frame(width: proxy.size.width * CGFloat(min(max(level ?? 0, 0), 1)))
+            }
+        }
+        .frame(height: 2)
+        .padding(.horizontal, Theme.Space.xs)
+        .opacity(level == nil ? 0 : 1)
+        .accessibilityHidden(true)
     }
 }

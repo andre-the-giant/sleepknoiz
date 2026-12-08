@@ -158,7 +158,8 @@ struct AboutView: View {
             VStack(spacing: Theme.Space.md) {
                 AppMark(cornerRadius: 22)
                     .frame(width: 96, height: 96)
-                    .shadow(color: .black.opacity(0.25), radius: 12, y: 6)
+                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .strokeBorder(Theme.hairline, lineWidth: 1))
                 Text(verbatim: AppInfo.displayName)
                     .font(.display())
                     .foregroundStyle(Graphite.textPrimary)

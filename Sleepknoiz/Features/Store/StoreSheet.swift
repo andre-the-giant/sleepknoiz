@@ -30,9 +30,9 @@ struct StoreSheet: View {
                 if let focusPackID { proxy.scrollTo(focusPackID, anchor: .top) }
             }
         }
-        .background { AmbientBackground(intensity: 0.6) }
+        .background { AmbientBackground() }
         .presentationDragIndicator(.visible)
-        .presentationCornerRadius(Theme.Radius.bar + 6)
+        .presentationCornerRadius(Theme.Radius.bar)
         .presentationBackground(Graphite.background)
         .sensoryFeedback(.success, trigger: store.purchaseCount)
         .onDisappear {
@@ -54,8 +54,8 @@ struct StoreSheet: View {
             }
             Spacer()
             Button("common.done") { dismiss() }
-                .font(.ui(.body, weight: .semibold))
-                .foregroundStyle(Graphite.accent)
+                .font(.ui(.body, weight: .medium))
+                .foregroundStyle(Graphite.textPrimary)
                 .frame(minWidth: 44, minHeight: 44)
         }
     }
@@ -64,21 +64,15 @@ struct StoreSheet: View {
         let id = app.catalog.bundle.productID
         let ownsSome = !store.unlockedPacks.isEmpty
         return VStack(alignment: .leading, spacing: Theme.Space.sm) {
-            HStack {
-                Image(systemName: "sparkles")
-                    .foregroundStyle(Graphite.glow)
-                    .accessibilityHidden(true)
+            HStack(alignment: .firstTextBaseline) {
                 Text(LocalizedStringKey(app.catalog.bundle.nameKey))
                     .font(.display(.title2))
                     .foregroundStyle(Graphite.textPrimary)
                 Spacer()
                 if let saving = store.bundleSaving {
                     Text("store.bundle.saving \(saving.formatted(.percent.precision(.fractionLength(0))))")
-                        .font(.ui(.caption, weight: .bold))
-                        .foregroundStyle(Graphite.background)
-                        .padding(.horizontal, Theme.Space.xs)
-                        .padding(.vertical, Theme.Space.xxs)
-                        .background(Graphite.glow, in: .capsule)
+                        .font(.ui(.subheadline, weight: .medium).monospacedDigit())
+                        .foregroundStyle(Graphite.textSecondary)
                 }
             }
             Text("store.bundle.description")
@@ -92,13 +86,9 @@ struct StoreSheet: View {
             BuyButton(productID: id, prominent: true)
         }
         .padding(Theme.Space.lg)
-        .background(
-            RoundedRectangle(cornerRadius: Theme.Radius.card + 4, style: .continuous)
-                .fill(RadialGradient(colors: [Graphite.accent.opacity(0.28), Graphite.surface],
-                                     center: .topLeading, startRadius: 0, endRadius: 320))
-        )
-        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card + 4, style: .continuous)
-            .strokeBorder(Graphite.accent.opacity(0.45), lineWidth: 1))
+        .background(Theme.surfaceRaised, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
+            .strokeBorder(Theme.hairline, lineWidth: 1))
     }
 
     private var restore: some View {
@@ -126,13 +116,7 @@ private struct PackCard: View {
         let owned = app.store.owns(pack: pack)
         VStack(alignment: .leading, spacing: Theme.Space.md) {
             HStack(spacing: Theme.Space.sm) {
-                Image(systemName: pack.symbol)
-                    .font(.ui(.title3, weight: .medium))
-                    .foregroundStyle(Graphite.accent)
-                    .frame(width: 44, height: 44)
-                    .background(Graphite.accent.opacity(0.14), in: .circle)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Theme.Space.xxs) {
                     Text(LocalizedStringKey(pack.nameKey))
                         .font(.display(.title3))
                         .foregroundStyle(Graphite.textPrimary)
@@ -153,17 +137,17 @@ private struct PackCard: View {
                     .foregroundStyle(Graphite.textSecondary)
             }
             if owned {
-                Label("store.owned", systemImage: "checkmark.seal.fill")
-                    .font(.ui(.subheadline, weight: .semibold))
-                    .foregroundStyle(Graphite.accent)
+                Label("store.owned", systemImage: "checkmark")
+                    .font(.ui(.subheadline, weight: .medium))
+                    .foregroundStyle(Graphite.textSecondary)
                     .frame(maxWidth: .infinity, minHeight: 44)
             } else if let id = pack.productID {
                 BuyButton(productID: id, prominent: false)
             }
         }
         .padding(Theme.Space.lg)
-        .background(Graphite.surface, in: .rect(cornerRadius: Theme.Radius.card + 4, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card + 4, style: .continuous)
+        .background(Graphite.surface, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
             .strokeBorder(Theme.hairline, lineWidth: 1))
     }
 }
@@ -178,8 +162,7 @@ private struct PreviewRow: View {
         HStack(spacing: Theme.Space.sm) {
             Image(systemName: sound.symbol)
                 .font(.ui(.subheadline))
-                .foregroundStyle(isPreviewing ? Graphite.accent : Graphite.textSecondary)
-                .symbolEffect(.variableColor.iterative, isActive: isPreviewing)
+                .foregroundStyle(isPreviewing ? Graphite.textPrimary : Graphite.textSecondary)
                 .frame(width: 28)
                 .accessibilityHidden(true)
             Text(LocalizedStringKey(sound.nameKey))
@@ -190,9 +173,9 @@ private struct PreviewRow: View {
                 Button {
                     app.preview.toggle(soundID: sound.id, fileName: fileName)
                 } label: {
-                    Image(systemName: isPreviewing ? "stop.circle.fill" : "play.circle")
+                    Image(systemName: isPreviewing ? "stop.circle" : "play.circle")
                         .font(.ui(.title3))
-                        .foregroundStyle(Graphite.accent)
+                        .foregroundStyle(isPreviewing ? Graphite.textPrimary : Graphite.textSecondary)
                         .contentTransition(.symbolEffect(.replace))
                         .frame(width: 44, height: 44)
                 }
@@ -220,15 +203,16 @@ private struct BuyButton: View {
         } label: {
             HStack(spacing: Theme.Space.xs) {
                 if busy || product == nil {
-                    ProgressView().tint(prominent ? Graphite.background : Graphite.accent)
+                    ProgressView().tint(prominent ? Graphite.background : Graphite.textPrimary)
                 } else if let product {
                     Text("store.buy \(product.displayPrice)")
                 }
             }
-            .font(.ui(.headline))
-            .foregroundStyle(prominent ? Graphite.background : Graphite.accent)
-            .frame(maxWidth: .infinity, minHeight: 50)
-            .background(prominent ? AnyShapeStyle(Graphite.accent) : AnyShapeStyle(Graphite.accent.opacity(0.14)), in: .capsule)
+            .font(.ui(.body, weight: .medium))
+            .foregroundStyle(prominent ? Graphite.background : Graphite.textPrimary)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background(prominent ? Graphite.accent : Theme.surfaceRaised,
+                        in: .rect(cornerRadius: Theme.Radius.control, style: .continuous))
         }
         .buttonStyle(.pressable)
         .disabled(product == nil || store.purchasing != nil)

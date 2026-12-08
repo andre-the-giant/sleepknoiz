@@ -47,17 +47,4 @@ struct CatalogBundleTests {
             #expect(url != nil, "\(name) is not in the app bundle")
         }
     }
-
-    @Test func greetingFollowsTheClock() {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "UTC")!
-        func greeting(_ hour: Int) -> LocalizedStringKey {
-            Greeting(date: calendar.date(from: DateComponents(year: 2026, month: 1, day: 1, hour: hour))!,
-                     calendar: calendar).key
-        }
-        #expect(greeting(7) == "home.greeting.morning")
-        #expect(greeting(14) == "home.greeting.afternoon")
-        #expect(greeting(20) == "home.greeting.evening")
-        #expect(greeting(2) == "home.greeting.night")
-    }
 }

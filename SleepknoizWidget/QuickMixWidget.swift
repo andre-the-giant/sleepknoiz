@@ -8,13 +8,7 @@ struct QuickMixWidget: Widget {
         AppIntentConfiguration(kind: WidgetSnapshot.widgetKind, intent: SelectMixIntent.self,
                                provider: QuickMixProvider()) { entry in
             QuickMixWidgetView(entry: entry)
-                .containerBackground(for: .widget) {
-                    ZStack {
-                        Graphite.backgroundGradient
-                        RadialGradient(colors: [Graphite.accent.opacity(0.28), .clear],
-                                       center: .topLeading, startRadius: 0, endRadius: 220)
-                    }
-                }
+                .containerBackground(for: .widget) { Graphite.backgroundGradient }
         }
         .configurationDisplayName("widget.quickmix.name")
         .description("widget.quickmix.description")
@@ -70,12 +64,12 @@ struct QuickMixWidgetView: View {
                             Button(intent: PlayMixIntent(mix: MixEntity(id: favorite.id, name: favorite.name))) {
                                 HStack(spacing: 8) {
                                     Image(systemName: favorite.symbols.first ?? "moon.stars")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(Graphite.accent)
+                                        .font(.caption)
+                                        .foregroundStyle(Graphite.textSecondary)
                                         .frame(width: 26, height: 26)
                                         .background(Graphite.surface, in: .circle)
                                     Text(favorite.name)
-                                        .font(.system(.footnote, design: .rounded, weight: .medium))
+                                        .font(.system(.footnote, weight: .medium))
                                         .foregroundStyle(Graphite.textPrimary)
                                         .lineLimit(1)
                                     Spacer(minLength: 0)
@@ -100,24 +94,24 @@ struct QuickMixWidgetView: View {
     private var main: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top) {
-                HStack(spacing: -5) {
+                HStack(spacing: -4) {
                     ForEach(Array((entry.mix?.symbols ?? ["moon.stars"]).prefix(3).enumerated()), id: \.offset) { _, symbol in
                         Image(systemName: symbol)
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(Graphite.accent)
+                            .font(.caption2)
+                            .foregroundStyle(Graphite.textSecondary)
                             .frame(width: 24, height: 24)
                             .background(Graphite.surface, in: .circle)
                             .overlay(Circle().strokeBorder(Graphite.background, lineWidth: 1.5))
                     }
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "moon.zzz.fill")
+                Image(systemName: "moon.zzz")
                     .font(.caption)
                     .foregroundStyle(Graphite.textSecondary)
             }
             Spacer(minLength: 0)
             Text(entry.mix?.name ?? String(localized: "widget.quickmix.empty"))
-                .font(.system(.headline, design: .serif, weight: .semibold))
+                .font(.system(.headline, design: .serif))
                 .foregroundStyle(Graphite.textPrimary)
                 .lineLimit(2)
             Group {
@@ -131,12 +125,12 @@ struct QuickMixWidgetView: View {
                     }
                 }
             }
-            .font(.system(.caption, design: .rounded, weight: .semibold))
+            .font(.system(.caption, weight: .medium))
             .foregroundStyle(Graphite.background)
             .buttonStyle(.plain)
             .padding(.horizontal, 12)
-            .padding(.vertical, 7)
-            .background(Graphite.accent, in: .capsule)
+            .padding(.vertical, 8)
+            .background(Graphite.accent, in: .rect(cornerRadius: 8, style: .continuous))
             .accessibilityLabel(isPlayingThis ? Text("widget.stop") : Text("player.play"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)

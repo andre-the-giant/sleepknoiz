@@ -15,10 +15,12 @@ enum Theme {
         static let xxl: CGFloat = 40
     }
 
+    /// Controls 10, tiles and cards 16, the floating bar 20. Inner = outer − padding.
     enum Radius {
-        static let tile: CGFloat = 22
-        static let card: CGFloat = 18
-        static let bar: CGFloat = 26
+        static let control: CGFloat = 10
+        static let tile: CGFloat = 16
+        static let card: CGFloat = 16
+        static let bar: CGFloat = 20
     }
 
     /// Extra colors on top of `Graphite`. Tertiary is ≥ 4.1:1: hints and counts only.
@@ -28,25 +30,29 @@ enum Theme {
 }
 
 extension Font {
-    /// New York, for display titles.
+    /// New York, regular, for the few screen and section titles.
     static func display(_ style: Font.TextStyle = .largeTitle) -> Font {
-        .system(style, design: .serif, weight: .semibold)
+        .system(style, design: .serif, weight: .regular)
     }
 
-    /// SF Pro Rounded, for everything else.
+    /// SF Pro, for everything else. Weights 400 and 500 only: hierarchy comes from size and color.
     static func ui(_ style: Font.TextStyle = .body, weight: Font.Weight = .regular) -> Font {
-        .system(style, design: .rounded, weight: weight)
+        .system(style, design: .default, weight: weight)
     }
 }
 
-/// Motion tokens. UI moves in 150–300 ms with springs; exits are faster than entrances.
+/// Motion tokens: one ease-out curve, no bounce. Short for feedback, longer for things that enter.
 enum Motion {
-    static let tap = Animation.spring(duration: 0.25, bounce: 0.25)
-    static let state = Animation.spring(duration: 0.3, bounce: 0.15)
-    static let exit = Animation.spring(duration: 0.2, bounce: 0)
-    static let fade = Animation.easeInOut(duration: 0.2)
+    private static func curve(_ duration: Double) -> Animation {
+        .timingCurve(0.22, 1, 0.36, 1, duration: duration)
+    }
 
-    /// A spring, or a plain crossfade when Reduce Motion is on.
+    static let tap = curve(0.15)
+    static let state = curve(0.3)
+    static let exit = curve(0.2)
+    static let fade = Animation.easeOut(duration: 0.2)
+
+    /// The ease-out curve, or a plain crossfade when Reduce Motion is on.
     static func state(reduceMotion: Bool) -> Animation {
         reduceMotion ? fade : state
     }
@@ -54,7 +60,7 @@ enum Motion {
 
 /// Pressed feedback that scales without moving the layout.
 struct PressableStyle: ButtonStyle {
-    var scale: CGFloat = 0.96
+    var scale: CGFloat = 0.97
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {

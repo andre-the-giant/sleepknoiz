@@ -120,87 +120,19 @@
         }
       }
     },
-    "home.greeting.afternoon": {
+    "home.title": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Good afternoon"
+            "value": "Sounds"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bon après-midi"
-          }
-        }
-      }
-    },
-    "home.greeting.evening": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Good evening"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bonsoir"
-          }
-        }
-      }
-    },
-    "home.greeting.morning": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Good morning"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bonjour"
-          }
-        }
-      }
-    },
-    "home.greeting.night": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Good night"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bonne nuit"
-          }
-        }
-      }
-    },
-    "home.subtitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose up to five sounds and drift off."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez jusqu’à cinq sons et laissez-vous aller."
+            "value": "Sons"
           }
         }
       }
@@ -694,13 +626,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlock"
+            "value": "See pack"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Débloquer"
+            "value": "Voir le pack"
           }
         }
       }

@@ -74,11 +74,11 @@ struct MixCard: View {
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: Theme.Space.sm) {
-                HStack(spacing: -6) {
+                HStack(spacing: -Theme.Space.xs) {
                     ForEach(mix.soundIDs.prefix(5), id: \.self) { id in
                         Image(systemName: app.catalog.sound(id: id)?.symbol ?? "questionmark")
-                            .font(.ui(.caption2, weight: .semibold))
-                            .foregroundStyle(Graphite.accent)
+                            .font(.ui(.caption2, weight: .medium))
+                            .foregroundStyle(Graphite.textSecondary)
                             .frame(width: chip, height: chip)
                             .background(Theme.surfaceRaised, in: .circle)
                             .overlay(Circle().strokeBorder(Graphite.surface, lineWidth: 2))
@@ -87,7 +87,8 @@ struct MixCard: View {
                     if mix.isFavorite {
                         Image(systemName: "star.fill")
                             .font(.ui(.caption))
-                            .foregroundStyle(Graphite.glow)
+                            .foregroundStyle(Graphite.textSecondary)
+                            .accessibilityHidden(true)
                     }
                 }
                 Text(mix.displayName)
@@ -108,7 +109,7 @@ struct MixCard: View {
             .frame(width: width, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-                    .fill(LinearGradient(colors: [Theme.surfaceRaised, Graphite.surface], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .fill(isActive ? Theme.surfaceRaised : Graphite.surface)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
@@ -138,8 +139,8 @@ struct SaveMixButton: View {
             asking = true
         } label: {
             Label("mixes.save", systemImage: savedCount > 0 && player.activeMix != nil ? "checkmark" : "square.and.arrow.down")
-                .font(.ui(.subheadline, weight: .semibold))
-                .foregroundStyle(Graphite.accent)
+                .font(.ui(.subheadline, weight: .medium))
+                .foregroundStyle(Graphite.textPrimary)
                 .frame(minHeight: 44)
                 .contentTransition(.symbolEffect(.replace))
         }

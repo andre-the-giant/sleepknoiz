@@ -25,7 +25,7 @@ struct SoundGridView: View {
             .padding(.bottom, Theme.Space.xxl)
         }
         .scrollIndicators(.hidden)
-        .background { AmbientBackground(intensity: player.isPlaying ? 1 : 0.7) }
+        .background { AmbientBackground() }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Theme.Space.xs) {
                 if showLimit {
@@ -56,8 +56,11 @@ struct SoundGridView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .top) {
-            greeting
+        HStack(alignment: .center) {
+            Text("home.title")
+                .font(.display())
+                .foregroundStyle(Graphite.textPrimary)
+                .accessibilityAddTraits(.isHeader)
             Spacer()
             HStack(spacing: Theme.Space.xs) {
                 headerButton("bag", label: "store.title") { app.openStore() }
@@ -69,7 +72,7 @@ struct SoundGridView: View {
     private func headerButton(_ symbol: String, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.ui(.body, weight: .semibold))
+                .font(.ui(.body))
                 .foregroundStyle(Graphite.textSecondary)
                 .frame(width: 44, height: 44)
                 .background(Graphite.surface, in: .circle)
@@ -79,30 +82,10 @@ struct SoundGridView: View {
         .accessibilityLabel(Text(label))
     }
 
-    private var greeting: some View {
-        VStack(alignment: .leading, spacing: Theme.Space.xs) {
-            TimelineView(.everyMinute) { context in
-                Text(Greeting(date: context.date).key)
-                    .font(.display())
-                    .foregroundStyle(Graphite.textPrimary)
-            }
-            Text("home.subtitle")
-                .font(.ui(.subheadline))
-                .foregroundStyle(Graphite.textSecondary)
-        }
-        .padding(.top, Theme.Space.sm)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
-    }
-
     private func section(for pack: Pack) -> some View {
         let locked = !pack.isFree && !app.unlockedPacks.contains(pack.id)
         return VStack(alignment: .leading, spacing: Theme.Space.sm) {
-            HStack(spacing: Theme.Space.xs) {
-                Image(systemName: pack.symbol)
-                    .font(.ui(.subheadline, weight: .semibold))
-                    .foregroundStyle(Graphite.accent)
-                    .accessibilityHidden(true)
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Space.xs) {
                 Text(LocalizedStringKey(pack.nameKey))
                     .font(.display(.title3))
                     .foregroundStyle(Graphite.textPrimary)
@@ -112,10 +95,10 @@ struct SoundGridView: View {
                     Button {
                         app.openStore(at: pack.id)
                     } label: {
-                        Label("pack.header.unlock", systemImage: "lock.open.fill")
-                            .font(.ui(.footnote, weight: .semibold))
-                            .foregroundStyle(Graphite.accent)
-                            .padding(.horizontal, Theme.Space.sm)
+                        Text("pack.header.unlock")
+                            .font(.ui(.subheadline))
+                            .foregroundStyle(Graphite.textSecondary)
+                            .padding(.leading, Theme.Space.sm)
                             .frame(minHeight: 44)
                             .contentShape(.rect)
                     }
@@ -188,7 +171,7 @@ struct SoundGridView: View {
 /// Shown for a moment when a sixth sound is refused.
 private struct LimitBanner: View {
     var body: some View {
-        Label("mixer.limit", systemImage: "hand.raised.fill")
+        Label("mixer.limit", systemImage: "hand.raised")
             .font(.ui(.subheadline, weight: .medium))
             .foregroundStyle(Graphite.textPrimary)
             .padding(.horizontal, Theme.Space.md)
@@ -196,21 +179,7 @@ private struct LimitBanner: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.surfaceRaised, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-                .strokeBorder(Graphite.accent.opacity(0.4), lineWidth: 1))
+                .strokeBorder(Theme.hairline, lineWidth: 1))
             .accessibilityHidden(true) // announced instead
-    }
-}
-
-/// Greeting that follows the time of day.
-struct Greeting {
-    let key: LocalizedStringKey
-
-    init(date: Date, calendar: Calendar = .current) {
-        switch calendar.component(.hour, from: date) {
-        case 5..<12: key = "home.greeting.morning"
-        case 12..<18: key = "home.greeting.afternoon"
-        case 18..<22: key = "home.greeting.evening"
-        default: key = "home.greeting.night"
-        }
     }
 }

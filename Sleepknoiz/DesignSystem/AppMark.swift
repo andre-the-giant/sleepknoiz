@@ -12,10 +12,9 @@ struct AppMark: View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
             ZStack {
-                LinearGradient(colors: [Color(hex: 0x2E333B), Color(hex: 0x0B0C0E)],
+                // A tone shift inside one neutral, no glow: the moon is a flat white glyph.
+                LinearGradient(colors: [Color(hex: 0x2A2E35), Color(hex: 0x111317)],
                                startPoint: .topLeading, endPoint: .bottomTrailing)
-                RadialGradient(colors: [.white.opacity(0.14), .clear], center: .center,
-                               startRadius: 0, endRadius: side * 0.42)
                 Image(systemName: "moon.stars.fill")
                     .font(.system(size: side * 0.50, weight: .light))
                     .foregroundStyle(.white)

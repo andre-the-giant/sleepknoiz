@@ -39,25 +39,24 @@ struct TimerMenu: View {
             Button("timer.custom", systemImage: "slider.horizontal.below.rectangle") { showCustom = true }
         } label: {
             HStack(spacing: Theme.Space.sm) {
-                Image(systemName: "moon.zzz.fill")
-                    .font(.ui(.body, weight: .medium))
-                    .foregroundStyle(Graphite.accent)
-                    .symbolRenderingMode(.hierarchical)
-                    .frame(width: 40, height: 40)
-                    .background(Graphite.accent.opacity(0.14), in: .circle)
+                Image(systemName: "moon.zzz")
+                    .font(.ui(.body))
+                    .foregroundStyle(Graphite.textSecondary)
+                    .frame(width: 24)
                 Text("timer.title")
                     .font(.ui(.subheadline, weight: .medium))
                     .foregroundStyle(Graphite.textPrimary)
                 Spacer()
+                // A running timer reads like a bedside clock: large tabular figures.
                 TimerValue()
-                    .font(.ui(.subheadline, weight: .semibold).monospacedDigit())
-                    .foregroundStyle(player.timer == nil ? Graphite.textSecondary : Graphite.accent)
+                    .font(player.timer == nil ? .ui(.subheadline) : .ui(.title2).monospacedDigit())
+                    .foregroundStyle(player.timer == nil ? Graphite.textSecondary : Graphite.textPrimary)
                 Image(systemName: "chevron.up.chevron.down")
-                    .font(.ui(.caption, weight: .semibold))
+                    .font(.ui(.caption, weight: .medium))
                     .foregroundStyle(Theme.textTertiary)
             }
             .padding(.vertical, Theme.Space.xs)
-            .padding(.horizontal, Theme.Space.sm)
+            .padding(.horizontal, Theme.Space.md)
             .frame(minHeight: 56)
             .background(Graphite.surface, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
@@ -121,10 +120,10 @@ struct CustomTimerSheet: View {
                 dismiss()
             } label: {
                 Text("timer.custom.start \(TimerFormat.preset(duration))")
-                    .font(.ui(.headline))
+                    .font(.ui(.body, weight: .medium))
                     .foregroundStyle(Graphite.background)
                     .frame(maxWidth: .infinity, minHeight: 52)
-                    .background(Graphite.accent, in: .capsule)
+                    .background(Graphite.accent, in: .rect(cornerRadius: Theme.Radius.control, style: .continuous))
             }
             .buttonStyle(.pressable)
         }
@@ -132,7 +131,7 @@ struct CustomTimerSheet: View {
         .presentationDetents([.height(380)])
         .presentationDragIndicator(.visible)
         .presentationBackground(Graphite.background)
-        .presentationCornerRadius(Theme.Radius.bar + 6)
+        .presentationCornerRadius(Theme.Radius.bar)
         .onChange(of: hours) { _, new in if new == 12 { minutes = 0 } }
     }
 }
