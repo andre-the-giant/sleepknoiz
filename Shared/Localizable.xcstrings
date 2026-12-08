@@ -222,6 +222,23 @@
         }
       }
     },
+    "nowplaying.customMix": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom mix"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mélange personnalisé"
+          }
+        }
+      }
+    },
     "pack.all": {
       "extractionState": "manual",
       "localizations": {

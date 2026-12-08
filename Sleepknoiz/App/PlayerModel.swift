@@ -93,6 +93,14 @@ final class PlayerModel {
         engine.setMasterVolume(mixer.setMasterVolume(volume) * timerGain)
     }
 
+    func play() {
+        if !isPlaying { togglePlayback() }
+    }
+
+    func pause() {
+        if isPlaying { togglePlayback() }
+    }
+
     /// Pauses or resumes the whole mix.
     func togglePlayback() {
         if isPlaying {
