@@ -1,0 +1,116 @@
+{
+  "identifier": "5F1E2D3C",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "6740000000",
+      "localizations": [
+        {
+          "description": "Five rain and thunder sounds.",
+          "displayName": "Rain & Storm",
+          "locale": "en_US"
+        },
+        {
+          "description": "Cinq sons de pluie et d’orage.",
+          "displayName": "Pluie et orage",
+          "locale": "fr"
+        }
+      ],
+      "productID": "com.yourwebsquad.sleepknoiz.pack.rainstorm",
+      "referenceName": "Pack Rain & Storm",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "6740000001",
+      "localizations": [
+        {
+          "description": "Six sounds of forests, water and night.",
+          "displayName": "Nature",
+          "locale": "en_US"
+        },
+        {
+          "description": "Six sons de forêt, d’eau et de nuit.",
+          "displayName": "Nature",
+          "locale": "fr"
+        }
+      ],
+      "productID": "com.yourwebsquad.sleepknoiz.pack.nature",
+      "referenceName": "Pack Nature",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "6740000002",
+      "localizations": [
+        {
+          "description": "Five cosy sounds from around the house.",
+          "displayName": "Home",
+          "locale": "en_US"
+        },
+        {
+          "description": "Cinq sons douillets de la maison.",
+          "displayName": "Maison",
+          "locale": "fr"
+        }
+      ],
+      "productID": "com.yourwebsquad.sleepknoiz.pack.home",
+      "referenceName": "Pack Home",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": true,
+      "internalID": "6740000003",
+      "localizations": [
+        {
+          "description": "Three gentle sounds to soothe little ones.",
+          "displayName": "Baby",
+          "locale": "en_US"
+        },
+        {
+          "description": "Trois sons doux pour apaiser les tout-petits.",
+          "displayName": "Bébé",
+          "locale": "fr"
+        }
+      ],
+      "productID": "com.yourwebsquad.sleepknoiz.pack.baby",
+      "referenceName": "Pack Baby",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": true,
+      "internalID": "6740000004",
+      "localizations": [
+        {
+          "description": "All four packs at a better price.",
+          "displayName": "All packs",
+          "locale": "en_US"
+        },
+        {
+          "description": "Les quatre packs à prix réduit.",
+          "displayName": "Tous les packs",
+          "locale": "fr"
+        }
+      ],
+      "productID": "com.yourwebsquad.sleepknoiz.pack.all",
+      "referenceName": "Pack All packs",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

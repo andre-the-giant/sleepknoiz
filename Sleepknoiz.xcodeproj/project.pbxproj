@@ -1,0 +1,540 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AB12CD34EF56AB12CD34A060 /* SleepknoizCore in Frameworks */ = {isa = PBXBuildFile; productRef = AB12CD34EF56AB12CD34A070 /* SleepknoizCore */; };
+		AB12CD34EF56AB12CD34A061 /* SleepknoizCore in Frameworks */ = {isa = PBXBuildFile; productRef = AB12CD34EF56AB12CD34A071 /* SleepknoizCore */; };
+		AB12CD34EF56AB12CD34A062 /* SleepknoizWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AB12CD34EF56AB12CD34A021 /* SleepknoizWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AB12CD34EF56AB12CD34A091 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AB12CD34EF56AB12CD34A001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AB12CD34EF56AB12CD34A041;
+			remoteInfo = SleepknoizWidgetExtension;
+		};
+		AB12CD34EF56AB12CD34A093 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AB12CD34EF56AB12CD34A001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AB12CD34EF56AB12CD34A040;
+			remoteInfo = Sleepknoiz;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AB12CD34EF56AB12CD34A053 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AB12CD34EF56AB12CD34A062 /* SleepknoizWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		AB12CD34EF56AB12CD34A010 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A011 /* Sleepknoiz-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Sleepknoiz-Info.plist"; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A012 /* SleepknoizWidget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "SleepknoizWidget-Info.plist"; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A013 /* Sleepknoiz.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Sleepknoiz.entitlements; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A014 /* SleepknoizWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SleepknoizWidget.entitlements; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A015 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json.storekit; path = Products.storekit; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A020 /* Sleepknoiz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sleepknoiz.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB12CD34EF56AB12CD34A021 /* SleepknoizWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SleepknoizWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB12CD34EF56AB12CD34A022 /* SleepknoizTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SleepknoizTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AB12CD34EF56AB12CD34A030 /* Sleepknoiz */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Sleepknoiz; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A031 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A032 /* SleepknoizWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; path = SleepknoizWidget; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A033 /* SleepknoizTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = SleepknoizTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AB12CD34EF56AB12CD34A051 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB12CD34EF56AB12CD34A060 /* SleepknoizCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB12CD34EF56AB12CD34A055 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB12CD34EF56AB12CD34A061 /* SleepknoizCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB12CD34EF56AB12CD34A058 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AB12CD34EF56AB12CD34A002 = {
+			isa = PBXGroup;
+			children = (
+				AB12CD34EF56AB12CD34A004 /* Config */,
+				AB12CD34EF56AB12CD34A030 /* Sleepknoiz */,
+				AB12CD34EF56AB12CD34A031 /* Shared */,
+				AB12CD34EF56AB12CD34A032 /* SleepknoizWidget */,
+				AB12CD34EF56AB12CD34A033 /* SleepknoizTests */,
+				AB12CD34EF56AB12CD34A015 /* Products.storekit */,
+				AB12CD34EF56AB12CD34A003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AB12CD34EF56AB12CD34A003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AB12CD34EF56AB12CD34A020 /* Sleepknoiz.app */,
+				AB12CD34EF56AB12CD34A021 /* SleepknoizWidgetExtension.appex */,
+				AB12CD34EF56AB12CD34A022 /* SleepknoizTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AB12CD34EF56AB12CD34A004 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				AB12CD34EF56AB12CD34A010 /* Base.xcconfig */,
+				AB12CD34EF56AB12CD34A011 /* Sleepknoiz-Info.plist */,
+				AB12CD34EF56AB12CD34A012 /* SleepknoizWidget-Info.plist */,
+				AB12CD34EF56AB12CD34A013 /* Sleepknoiz.entitlements */,
+				AB12CD34EF56AB12CD34A014 /* SleepknoizWidget.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AB12CD34EF56AB12CD34A040 /* Sleepknoiz */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB12CD34EF56AB12CD34A0B0 /* Build configuration list for PBXNativeTarget "Sleepknoiz" */;
+			buildPhases = (
+				AB12CD34EF56AB12CD34A050 /* Sources */,
+				AB12CD34EF56AB12CD34A051 /* Frameworks */,
+				AB12CD34EF56AB12CD34A052 /* Resources */,
+				AB12CD34EF56AB12CD34A053 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AB12CD34EF56AB12CD34A090 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AB12CD34EF56AB12CD34A030 /* Sleepknoiz */,
+				AB12CD34EF56AB12CD34A031 /* Shared */,
+			);
+			name = Sleepknoiz;
+			packageProductDependencies = (
+				AB12CD34EF56AB12CD34A070 /* SleepknoizCore */,
+			);
+			productName = Sleepknoiz;
+			productReference = AB12CD34EF56AB12CD34A020 /* Sleepknoiz.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AB12CD34EF56AB12CD34A041 /* SleepknoizWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB12CD34EF56AB12CD34A0C0 /* Build configuration list for PBXNativeTarget "SleepknoizWidgetExtension" */;
+			buildPhases = (
+				AB12CD34EF56AB12CD34A054 /* Sources */,
+				AB12CD34EF56AB12CD34A055 /* Frameworks */,
+				AB12CD34EF56AB12CD34A056 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AB12CD34EF56AB12CD34A032 /* SleepknoizWidget */,
+				AB12CD34EF56AB12CD34A031 /* Shared */,
+			);
+			name = SleepknoizWidgetExtension;
+			packageProductDependencies = (
+				AB12CD34EF56AB12CD34A071 /* SleepknoizCore */,
+			);
+			productName = SleepknoizWidgetExtension;
+			productReference = AB12CD34EF56AB12CD34A021 /* SleepknoizWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		AB12CD34EF56AB12CD34A042 /* SleepknoizTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB12CD34EF56AB12CD34A0D0 /* Build configuration list for PBXNativeTarget "SleepknoizTests" */;
+			buildPhases = (
+				AB12CD34EF56AB12CD34A057 /* Sources */,
+				AB12CD34EF56AB12CD34A058 /* Frameworks */,
+				AB12CD34EF56AB12CD34A059 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AB12CD34EF56AB12CD34A092 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AB12CD34EF56AB12CD34A033 /* SleepknoizTests */,
+			);
+			name = SleepknoizTests;
+			productName = SleepknoizTests;
+			productReference = AB12CD34EF56AB12CD34A022 /* SleepknoizTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AB12CD34EF56AB12CD34A001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					AB12CD34EF56AB12CD34A040 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					AB12CD34EF56AB12CD34A041 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					AB12CD34EF56AB12CD34A042 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = AB12CD34EF56AB12CD34A040;
+					};
+				};
+			};
+			buildConfigurationList = AB12CD34EF56AB12CD34A0A0 /* Build configuration list for PBXProject "Sleepknoiz" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				fr,
+				Base,
+			);
+			mainGroup = AB12CD34EF56AB12CD34A002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AB12CD34EF56AB12CD34A080 /* XCLocalSwiftPackageReference "Packages/SleepknoizKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AB12CD34EF56AB12CD34A003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AB12CD34EF56AB12CD34A040 /* Sleepknoiz */,
+				AB12CD34EF56AB12CD34A041 /* SleepknoizWidgetExtension */,
+				AB12CD34EF56AB12CD34A042 /* SleepknoizTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AB12CD34EF56AB12CD34A052 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB12CD34EF56AB12CD34A056 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB12CD34EF56AB12CD34A059 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AB12CD34EF56AB12CD34A050 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB12CD34EF56AB12CD34A054 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB12CD34EF56AB12CD34A057 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AB12CD34EF56AB12CD34A090 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AB12CD34EF56AB12CD34A041 /* SleepknoizWidgetExtension */;
+			targetProxy = AB12CD34EF56AB12CD34A091 /* PBXContainerItemProxy */;
+		};
+		AB12CD34EF56AB12CD34A092 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AB12CD34EF56AB12CD34A040 /* Sleepknoiz */;
+			targetProxy = AB12CD34EF56AB12CD34A093 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AB12CD34EF56AB12CD34A0A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AB12CD34EF56AB12CD34A010 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AB12CD34EF56AB12CD34A0A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AB12CD34EF56AB12CD34A010 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AB12CD34EF56AB12CD34A0B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Sleepknoiz.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Sleepknoiz-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		AB12CD34EF56AB12CD34A0B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Sleepknoiz.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Sleepknoiz-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		AB12CD34EF56AB12CD34A0C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/SleepknoizWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/SleepknoizWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WIDGET_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		AB12CD34EF56AB12CD34A0C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/SleepknoizWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/SleepknoizWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WIDGET_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		AB12CD34EF56AB12CD34A0D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sleepknoiz.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sleepknoiz";
+			};
+			name = Debug;
+		};
+		AB12CD34EF56AB12CD34A0D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sleepknoiz.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sleepknoiz";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AB12CD34EF56AB12CD34A0A0 /* Build configuration list for PBXProject "Sleepknoiz" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB12CD34EF56AB12CD34A0A1 /* Debug */,
+				AB12CD34EF56AB12CD34A0A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB12CD34EF56AB12CD34A0B0 /* Build configuration list for PBXNativeTarget "Sleepknoiz" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB12CD34EF56AB12CD34A0B1 /* Debug */,
+				AB12CD34EF56AB12CD34A0B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB12CD34EF56AB12CD34A0C0 /* Build configuration list for PBXNativeTarget "SleepknoizWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB12CD34EF56AB12CD34A0C1 /* Debug */,
+				AB12CD34EF56AB12CD34A0C2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB12CD34EF56AB12CD34A0D0 /* Build configuration list for PBXNativeTarget "SleepknoizTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB12CD34EF56AB12CD34A0D1 /* Debug */,
+				AB12CD34EF56AB12CD34A0D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AB12CD34EF56AB12CD34A080 /* XCLocalSwiftPackageReference "Packages/SleepknoizKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SleepknoizKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AB12CD34EF56AB12CD34A070 /* SleepknoizCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SleepknoizCore;
+		};
+		AB12CD34EF56AB12CD34A071 /* SleepknoizCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SleepknoizCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AB12CD34EF56AB12CD34A001 /* Project object */;
+}

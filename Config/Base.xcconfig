@@ -1,0 +1,16 @@
+// Single source of truth for names, identifiers and versions.
+// Both the app and the widget include this file.
+
+APP_DISPLAY_NAME = Sleepknoiz
+BUNDLE_ID_PREFIX = com.yourwebsquad
+APP_BUNDLE_ID = $(BUNDLE_ID_PREFIX).sleepknoiz
+WIDGET_BUNDLE_ID = $(APP_BUNDLE_ID).widget
+APP_GROUP_ID = group.$(BUNDLE_ID_PREFIX).sleepknoiz
+DEVELOPMENT_TEAM = G3W725JXPX
+
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+SWIFT_VERSION = 6.0
+TARGETED_DEVICE_FAMILY = 1

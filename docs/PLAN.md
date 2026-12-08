@@ -294,7 +294,7 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 | # | Step | Status | Notes |
 |---|---|---|---|
 | 1 | docs/PLAN.md | ✅ approved | |
-| 2 | Xcode project, widget target, App Group, .storekit, xcconfig, Kit package; build passes | ☐ | |
+| 2 | Xcode project, widget target, App Group, .storekit, xcconfig, Kit package; build passes | ✅ | Hand-written objectVersion 77 project (synced folders). `xcodebuild test` passes on the iPhone 17 simulator; `swift test` passes in the package. |
 | 3 | README.md (build, add a sound, App Store Connect IAP setup) | ☐ | |
 | 4 | Generated noises (DSP + tests) | ☐ | |
 | 5 | Playback engine + background audio session | ☐ | |
@@ -312,3 +312,5 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 **Decision log** (append, newest last):
 - 2026-12-07: native SwiftUI motion instead of Motion.dev / 21st.dev (web-only). System fonts. Catalog in JSON, with free/paid derived from the pack.
 - 2026-12-07: approved. Prefix com.yourwebsquad, Team G3W725JXPX, prices 1.99/0.99/4.99, Ember, native xcodeproj, commits on main.
+- 2026-12-07 (step 2): `Localizable.xcstrings` lives in `Shared/` so one catalog is compiled into both the app and the widget. Info.plist partials and entitlements live in `Config/`, outside the synced folders, so they are never copied as resources. The Ember palette is in `Shared/Ember.swift` (the widget needs it too). `InfoPlist.xcstrings` is deferred until a plist key needs translating.
+- 2026-12-07 (step 2): command-line simulator builds use `CODE_SIGN_IDENTITY=-`. The first device build must go through Xcode (automatic signing registers the App Group). Check once in Xcode that the scheme's StoreKit configuration resolves (Edit Scheme → Run → Options).

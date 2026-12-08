@@ -1,0 +1,27 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "root.placeholder.subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Calm sounds for deep sleep." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Des sons apaisants pour un sommeil profond." } }
+      }
+    },
+    "widget.quickmix.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start your last mix in one tap." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Relancez votre dernier mélange d’un geste." } }
+      }
+    },
+    "widget.quickmix.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Quick mix" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mélange rapide" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
