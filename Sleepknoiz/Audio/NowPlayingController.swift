@@ -76,16 +76,9 @@ final class NowPlayingController {
         return info
     }
 
-    /// Ember artwork drawn once: the warm gradient and a moon.
+    /// Artwork drawn once: the app's mark, the same art as the icon.
     private static func makeArtwork() -> MPMediaItemArtwork {
-        let art = ZStack {
-            RadialGradient(colors: [Ember.accent.opacity(0.55), Ember.background],
-                           center: .init(x: 0.3, y: 0.25), startRadius: 10, endRadius: 520)
-            Image(systemName: "moon.stars.fill")
-                .font(.system(size: 220, weight: .light))
-                .foregroundStyle(Ember.glow)
-        }
-        .frame(width: 600, height: 600)
+        let art = AppMark().frame(width: 600, height: 600)
         let renderer = ImageRenderer(content: art)
         renderer.scale = 1
         let image = renderer.uiImage ?? UIImage()

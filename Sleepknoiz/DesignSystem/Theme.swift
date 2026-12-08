@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Design tokens for the Ember direction (PLAN §11, design-system/sleepknoiz/MASTER.md).
-/// Colors come from `Ember` (Shared, also used by the widget). Views use these tokens,
+/// Design tokens for the Graphite direction (PLAN §11, design-system/sleepknoiz/MASTER.md).
+/// Colors come from `Graphite` (Shared, also used by the widget). Views use these tokens,
 /// never raw numbers.
 enum Theme {
     /// 4-point rhythm.
@@ -21,10 +21,10 @@ enum Theme {
         static let bar: CGFloat = 26
     }
 
-    /// Extra colors on top of `Ember`. Tertiary is ≥ 4.1:1: hints and counts only.
-    static let textTertiary = Color(light: 0x7D6A5A, dark: 0x8A7B6E)
-    static let surfaceRaised = Color(light: 0xEFE4D8, dark: 0x2A2019)
-    static let hairline = Color(light: 0x5A3C1E, dark: 0xFFDCB4, lightAlpha: 0.14, darkAlpha: 0.10)
+    /// Extra colors on top of `Graphite`. Tertiary is ≥ 4.1:1: hints and counts only.
+    static let textTertiary = Color(light: 0x6B7280, dark: 0x7E8590)
+    static let surfaceRaised = Color(light: 0xE8EBF0, dark: 0x24272C)
+    static let hairline = Color(light: 0x1E293B, dark: 0xE2E8F0, lightAlpha: 0.14, darkAlpha: 0.10)
 }
 
 extension Font {

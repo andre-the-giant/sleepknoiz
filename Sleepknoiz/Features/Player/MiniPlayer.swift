@@ -22,12 +22,12 @@ struct MiniPlayer: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(names)
                             .font(.ui(.subheadline, weight: .medium))
-                            .foregroundStyle(Ember.textPrimary)
+                            .foregroundStyle(Graphite.textPrimary)
                             .lineLimit(1)
                         Group {
                             if player.timer != nil {
                                 Label { TimerValue().monospacedDigit() } icon: { Image(systemName: "moon.zzz.fill") }
-                                    .foregroundStyle(Ember.accent)
+                                    .foregroundStyle(Graphite.accent)
                             } else {
                                 Label("miniplayer.open", systemImage: "chevron.up")
                                     .foregroundStyle(Theme.textTertiary)
@@ -52,9 +52,9 @@ struct MiniPlayer: View {
                 Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                     .font(.ui(.title3, weight: .semibold))
                     .contentTransition(.symbolEffect(.replace))
-                    .foregroundStyle(Ember.background)
+                    .foregroundStyle(Graphite.background)
                     .frame(width: 44, height: 44)
-                    .background(Ember.accent, in: .circle)
+                    .background(Graphite.accent, in: .circle)
             }
             .buttonStyle(.pressable)
             .accessibilityLabel(player.isPlaying ? Text("player.pause") : Text("player.play"))
@@ -65,7 +65,7 @@ struct MiniPlayer: View {
             } label: {
                 Image(systemName: "xmark")
                     .font(.ui(.subheadline, weight: .semibold))
-                    .foregroundStyle(Ember.textSecondary)
+                    .foregroundStyle(Graphite.textSecondary)
                     .frame(width: 44, height: 44)
                     .background(Theme.surfaceRaised, in: .circle)
             }
@@ -76,10 +76,10 @@ struct MiniPlayer: View {
         .padding(.leading, Theme.Space.xxs)
         .background {
             RoundedRectangle(cornerRadius: Theme.Radius.bar, style: .continuous)
-                .fill(reduceTransparency ? AnyShapeStyle(Ember.surface) : AnyShapeStyle(.ultraThinMaterial))
+                .fill(reduceTransparency ? AnyShapeStyle(Graphite.surface) : AnyShapeStyle(.ultraThinMaterial))
                 .overlay(
                     RoundedRectangle(cornerRadius: Theme.Radius.bar, style: .continuous)
-                        .fill(Ember.surface.opacity(reduceTransparency ? 0 : 0.7))
+                        .fill(Graphite.surface.opacity(reduceTransparency ? 0 : 0.7))
                 )
                 .shadow(color: .black.opacity(0.45), radius: 20, y: 8)
         }
@@ -94,10 +94,10 @@ struct MiniPlayer: View {
             ForEach(activeSounds.prefix(5)) { sound in
                 Image(systemName: sound.symbol)
                     .font(.ui(.caption, weight: .semibold))
-                    .foregroundStyle(Ember.accent)
+                    .foregroundStyle(Graphite.accent)
                     .frame(width: chip, height: chip)
                     .background(Theme.surfaceRaised, in: .circle)
-                    .overlay(Circle().strokeBorder(Ember.surface, lineWidth: 2))
+                    .overlay(Circle().strokeBorder(Graphite.surface, lineWidth: 2))
             }
         }
         .accessibilityHidden(true)

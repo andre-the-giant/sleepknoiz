@@ -41,17 +41,17 @@ struct TimerMenu: View {
             HStack(spacing: Theme.Space.sm) {
                 Image(systemName: "moon.zzz.fill")
                     .font(.ui(.body, weight: .medium))
-                    .foregroundStyle(Ember.accent)
+                    .foregroundStyle(Graphite.accent)
                     .symbolRenderingMode(.hierarchical)
                     .frame(width: 40, height: 40)
-                    .background(Ember.accent.opacity(0.14), in: .circle)
+                    .background(Graphite.accent.opacity(0.14), in: .circle)
                 Text("timer.title")
                     .font(.ui(.subheadline, weight: .medium))
-                    .foregroundStyle(Ember.textPrimary)
+                    .foregroundStyle(Graphite.textPrimary)
                 Spacer()
                 TimerValue()
                     .font(.ui(.subheadline, weight: .semibold).monospacedDigit())
-                    .foregroundStyle(player.timer == nil ? Ember.textSecondary : Ember.accent)
+                    .foregroundStyle(player.timer == nil ? Graphite.textSecondary : Graphite.accent)
                 Image(systemName: "chevron.up.chevron.down")
                     .font(.ui(.caption, weight: .semibold))
                     .foregroundStyle(Theme.textTertiary)
@@ -59,7 +59,7 @@ struct TimerMenu: View {
             .padding(.vertical, Theme.Space.xs)
             .padding(.horizontal, Theme.Space.sm)
             .frame(minHeight: 56)
-            .background(Ember.surface, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
+            .background(Graphite.surface, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
                 .strokeBorder(Theme.hairline, lineWidth: 1))
             .contentShape(.rect)
@@ -104,7 +104,7 @@ struct CustomTimerSheet: View {
         VStack(spacing: Theme.Space.lg) {
             Text("timer.custom.title")
                 .font(.display(.title3))
-                .foregroundStyle(Ember.textPrimary)
+                .foregroundStyle(Graphite.textPrimary)
                 .accessibilityAddTraits(.isHeader)
             HStack(spacing: 0) {
                 Picker("timer.custom.hours", selection: $hours) {
@@ -122,16 +122,16 @@ struct CustomTimerSheet: View {
             } label: {
                 Text("timer.custom.start \(TimerFormat.preset(duration))")
                     .font(.ui(.headline))
-                    .foregroundStyle(Ember.background)
+                    .foregroundStyle(Graphite.background)
                     .frame(maxWidth: .infinity, minHeight: 52)
-                    .background(Ember.accent, in: .capsule)
+                    .background(Graphite.accent, in: .capsule)
             }
             .buttonStyle(.pressable)
         }
         .padding(Theme.Space.lg)
         .presentationDetents([.height(380)])
         .presentationDragIndicator(.visible)
-        .presentationBackground(Ember.background)
+        .presentationBackground(Graphite.background)
         .presentationCornerRadius(Theme.Radius.bar + 6)
         .onChange(of: hours) { _, new in if new == 12 { minutes = 0 } }
     }

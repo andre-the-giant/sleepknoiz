@@ -36,10 +36,10 @@ struct SettingsSheet: View {
                     } label: {
                         LabeledContent("settings.language") {
                             Text("settings.language.value")
-                                .foregroundStyle(Ember.textSecondary)
+                                .foregroundStyle(Graphite.textSecondary)
                         }
                     }
-                    .foregroundStyle(Ember.textPrimary)
+                    .foregroundStyle(Graphite.textPrimary)
                 } footer: {
                     Text("settings.language.footer")
                 }
@@ -70,8 +70,8 @@ struct SettingsSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Ember.background)
-            .listRowBackground(Ember.surface)
+            .background(Graphite.background)
+            .listRowBackground(Graphite.surface)
             .navigationTitle(Text("settings.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -80,8 +80,8 @@ struct SettingsSheet: View {
                 }
             }
         }
-        .tint(Ember.accent)
-        .presentationBackground(Ember.background)
+        .tint(Graphite.accent)
+        .presentationBackground(Graphite.background)
         .onDisappear { app.store.clearMessage() }
     }
 }
@@ -101,30 +101,35 @@ struct CreditsView: View {
                     VStack(alignment: .leading, spacing: Theme.Space.xxs) {
                         Text(verbatim: entry.appName)
                             .font(.ui(.body, weight: .medium))
-                            .foregroundStyle(Ember.textPrimary)
-                        Text("credits.line \(entry.author) \(entry.license)")
-                            .font(.ui(.footnote))
-                            .foregroundStyle(Ember.textSecondary)
-                        if let url = URL(string: entry.url), url.scheme?.hasPrefix("http") == true {
-                            Link(destination: url) {
-                                Text(verbatim: entry.sourceSite)
-                                    .font(.ui(.footnote, weight: .medium))
-                            }
-                        } else {
-                            Text(verbatim: entry.sourceSite)
+                            .foregroundStyle(Graphite.textPrimary)
+                        if entry.license == "Placeholder" {
+                            // The app's own recordings: no third-party author or license to show.
+                            Text("credits.byApp \(AppInfo.displayName)")
                                 .font(.ui(.footnote))
-                                .foregroundStyle(Theme.textTertiary)
+                                .foregroundStyle(Graphite.textSecondary)
+                        } else {
+                            Text("credits.line \(entry.author) \(entry.license)")
+                                .font(.ui(.footnote))
+                                .foregroundStyle(Graphite.textSecondary)
+                            if let url = URL(string: entry.url), url.scheme?.hasPrefix("http") == true {
+                                Link(destination: url) {
+                                    Text(verbatim: entry.sourceSite)
+                                        .font(.ui(.footnote, weight: .medium))
+                                }
+                            } else {
+                                Text(verbatim: entry.sourceSite)
+                                    .font(.ui(.footnote))
+                                    .foregroundStyle(Theme.textTertiary)
+                            }
                         }
                     }
                     .padding(.vertical, Theme.Space.xxs)
-                    .listRowBackground(Ember.surface)
+                    .listRowBackground(Graphite.surface)
                 }
-            } footer: {
-                Text("credits.footer")
             }
         }
         .scrollContentBackground(.hidden)
-        .background(Ember.background)
+        .background(Graphite.background)
         .navigationTitle(Text("settings.credits"))
     }
 }
@@ -136,13 +141,13 @@ struct PrivacyView: View {
                 ForEach(["privacy.p1", "privacy.p2", "privacy.p3", "privacy.p4"], id: \.self) { key in
                     Text(LocalizedStringKey(key))
                         .font(.ui(.body))
-                        .foregroundStyle(Ember.textPrimary)
+                        .foregroundStyle(Graphite.textPrimary)
                 }
             }
             .frame(maxWidth: 560, alignment: .leading)
             .padding(Theme.Space.lg)
         }
-        .background(Ember.background)
+        .background(Graphite.background)
         .navigationTitle(Text("settings.privacy"))
     }
 }
@@ -151,26 +156,25 @@ struct AboutView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Space.md) {
-                Image(systemName: "moon.stars.fill")
-                    .font(.system(size: 48, weight: .light))
-                    .foregroundStyle(Ember.accent)
-                    .accessibilityHidden(true)
+                AppMark(cornerRadius: 22)
+                    .frame(width: 96, height: 96)
+                    .shadow(color: .black.opacity(0.25), radius: 12, y: 6)
                 Text(verbatim: AppInfo.displayName)
                     .font(.display())
-                    .foregroundStyle(Ember.textPrimary)
+                    .foregroundStyle(Graphite.textPrimary)
                 Text("about.version \(AppInfo.version)")
                     .font(.ui(.footnote))
                     .foregroundStyle(Theme.textTertiary)
                 Text("about.manifesto")
                     .font(.ui(.body))
-                    .foregroundStyle(Ember.textSecondary)
+                    .foregroundStyle(Graphite.textSecondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 480)
             }
             .padding(Theme.Space.xl)
             .frame(maxWidth: .infinity)
         }
-        .background(Ember.background)
+        .background(Graphite.background)
         .navigationTitle(Text("settings.about"))
     }
 }

@@ -17,7 +17,7 @@ struct SleepknoizApp: App {
                 .environment(model)
                 .environment(model.player)
                 .preferredColorScheme(appearance.colorScheme)
-                .tint(Ember.accent)
+                .tint(Graphite.accent)
                 .task { await model.store.load() }
         }
     }

@@ -1,61 +1,23 @@
 #!/bin/sh
-# Renders the provisional Ember app icon (1024 × 1024, opaque) into the asset catalog.
-# Replace it with a designed icon when there is one; this keeps builds valid meanwhile.
+# Renders the app icon (1024 × 1024, opaque) into the asset catalog.
+# The drawing is `Sleepknoiz/DesignSystem/AppMark.swift`, the same view as the About logo
+# and the lock-screen artwork, so they always match. Run it again after changing AppMark.
 set -eu
 cd "$(dirname "$0")/.."
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 OUT="$PWD/Sleepknoiz/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 
-cat > "$WORK/icon.swift" <<'SWIFT'
+cat > "$WORK/main.swift" <<'SWIFT'
 import AppKit
+import ImageIO
 import SwiftUI
+import UniformTypeIdentifiers
 
-struct Icon: View {
-    let amber = Color(red: 0.910, green: 0.635, blue: 0.361)
-    let glow = Color(red: 0.949, green: 0.765, blue: 0.545)
-    let night = Color(red: 0.055, green: 0.043, blue: 0.035)
-
-    var body: some View {
-        ZStack {
-            night
-            RadialGradient(colors: [Color(red: 0.32, green: 0.19, blue: 0.10), night],
-                           center: UnitPoint(x: 0.36, y: 0.34), startRadius: 0, endRadius: 720)
-            // Soft halo behind the moon
-            Circle()
-                .fill(RadialGradient(colors: [amber.opacity(0.45), .clear], center: .center, startRadius: 0, endRadius: 330))
-                .frame(width: 660, height: 660)
-                .offset(x: -70, y: -40)
-            // Crescent
-            Circle()
-                .fill(LinearGradient(colors: [glow, amber], startPoint: .topLeading, endPoint: .bottomTrailing))
-                .frame(width: 430, height: 430)
-                .mask {
-                    ZStack {
-                        Rectangle()
-                        Circle().frame(width: 380, height: 380).offset(x: 120, y: -70).blendMode(.destinationOut)
-                    }
-                    .compositingGroup()
-                }
-                .offset(x: -80, y: -30)
-                .shadow(color: amber.opacity(0.6), radius: 40)
-            // Sound arcs
-            ForEach(0..<3) { i in
-                Circle()
-                    .trim(from: 0.40, to: 0.60)
-                    .stroke(amber.opacity(0.75 - Double(i) * 0.22),
-                            style: StrokeStyle(lineWidth: 30, lineCap: .round))
-                    .frame(width: CGFloat(300 + i * 150), height: CGFloat(300 + i * 150))
-                    .rotationEffect(.degrees(180))
-                    .offset(x: 120, y: 120)
-            }
-            // A few stars
-            ForEach([(0.76, 0.22, 14.0), (0.66, 0.12, 9.0), (0.86, 0.36, 8.0), (0.22, 0.80, 7.0)], id: \.0) { x, y, size in
-                Circle().fill(glow.opacity(0.9)).frame(width: size, height: size)
-                    .position(x: 1024 * x, y: 1024 * y)
-            }
-        }
-        .frame(width: 1024, height: 1024)
+extension Color {
+    init(hex: UInt32) {
+        self.init(.sRGB, red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255,
+                  blue: Double(hex & 0xFF) / 255, opacity: 1)
     }
 }
 
@@ -63,22 +25,36 @@ struct Icon: View {
 struct RenderIcon {
     @MainActor
     static func main() {
-let renderer = ImageRenderer(content: Icon())
-renderer.scale = 1
-guard let cg = renderer.cgImage else { fatalError("render failed") }
-// Flatten onto an opaque bitmap: App Store icons must not have an alpha channel.
-let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 1024, pixelsHigh: 1024, bitsPerSample: 8,
-                           samplesPerPixel: 3, hasAlpha: false, isPlanar: false, colorSpaceName: .deviceRGB,
-                           bytesPerRow: 0, bitsPerPixel: 0)!
-NSGraphicsContext.saveGraphicsState()
-NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-NSGraphicsContext.current?.cgContext.draw(cg, in: CGRect(x: 0, y: 0, width: 1024, height: 1024))
-NSGraphicsContext.restoreGraphicsState()
-try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
+        _ = NSApplication.shared // SwiftUI rendering needs an app object, even off screen.
+        let renderer = ImageRenderer(content: AppMark().frame(width: 1024, height: 1024))
+        renderer.scale = 1
+        guard let image = renderer.cgImage else { fatalError("render failed") }
+
+        // Flatten onto an opaque RGB bitmap: App Store icons must not have an alpha channel.
+        let space = CGColorSpace(name: CGColorSpace.sRGB)!
+        guard let context = CGContext(data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+        else { fatalError("no context") }
+        context.setFillColor(CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: 1024, height: 1024))
+        context.draw(image, in: CGRect(x: 0, y: 0, width: 1024, height: 1024))
+        guard let flat = context.makeImage() else { fatalError("no image") }
+
+        // Refuse to write a blank icon.
+        var sum = 0
+        let data = CFDataGetBytePtr(flat.dataProvider!.data!)!
+        for i in stride(from: 0, to: flat.bytesPerRow * 1024, by: 4 * 97) { sum += Int(data[i]) }
+        guard sum > 0 else { fatalError("rendered icon is blank") }
+
+        let url = URL(fileURLWithPath: CommandLine.arguments[1]) as CFURL
+        let dest = CGImageDestinationCreateWithURL(url, UTType.png.identifier as CFString, 1, nil)!
+        CGImageDestinationAddImage(dest, flat, nil)
+        guard CGImageDestinationFinalize(dest) else { fatalError("write failed") }
     }
 }
 SWIFT
 
-xcrun swiftc -O -parse-as-library -o "$WORK/icon" "$WORK/icon.swift"
-"$WORK/icon" "$OUT"
-echo "wrote $OUT"
+xcrun swiftc -parse-as-library -O -target arm64-apple-macos14 \
+  Sleepknoiz/DesignSystem/AppMark.swift "$WORK/main.swift" -o "$WORK/render"
+"$WORK/render" "$OUT"
+echo "Wrote $OUT"

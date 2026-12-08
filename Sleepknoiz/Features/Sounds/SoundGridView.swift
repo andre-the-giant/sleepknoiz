@@ -70,9 +70,9 @@ struct SoundGridView: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.ui(.body, weight: .semibold))
-                .foregroundStyle(Ember.textSecondary)
+                .foregroundStyle(Graphite.textSecondary)
                 .frame(width: 44, height: 44)
-                .background(Ember.surface, in: .circle)
+                .background(Graphite.surface, in: .circle)
                 .overlay(Circle().strokeBorder(Theme.hairline, lineWidth: 1))
         }
         .buttonStyle(.pressable)
@@ -84,11 +84,11 @@ struct SoundGridView: View {
             TimelineView(.everyMinute) { context in
                 Text(Greeting(date: context.date).key)
                     .font(.display())
-                    .foregroundStyle(Ember.textPrimary)
+                    .foregroundStyle(Graphite.textPrimary)
             }
             Text("home.subtitle")
                 .font(.ui(.subheadline))
-                .foregroundStyle(Ember.textSecondary)
+                .foregroundStyle(Graphite.textSecondary)
         }
         .padding(.top, Theme.Space.sm)
         .accessibilityElement(children: .combine)
@@ -101,11 +101,11 @@ struct SoundGridView: View {
             HStack(spacing: Theme.Space.xs) {
                 Image(systemName: pack.symbol)
                     .font(.ui(.subheadline, weight: .semibold))
-                    .foregroundStyle(Ember.accent)
+                    .foregroundStyle(Graphite.accent)
                     .accessibilityHidden(true)
                 Text(LocalizedStringKey(pack.nameKey))
                     .font(.display(.title3))
-                    .foregroundStyle(Ember.textPrimary)
+                    .foregroundStyle(Graphite.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 if locked {
@@ -114,7 +114,7 @@ struct SoundGridView: View {
                     } label: {
                         Label("pack.header.unlock", systemImage: "lock.open.fill")
                             .font(.ui(.footnote, weight: .semibold))
-                            .foregroundStyle(Ember.accent)
+                            .foregroundStyle(Graphite.accent)
                             .padding(.horizontal, Theme.Space.sm)
                             .frame(minHeight: 44)
                             .contentShape(.rect)
@@ -190,13 +190,13 @@ private struct LimitBanner: View {
     var body: some View {
         Label("mixer.limit", systemImage: "hand.raised.fill")
             .font(.ui(.subheadline, weight: .medium))
-            .foregroundStyle(Ember.textPrimary)
+            .foregroundStyle(Graphite.textPrimary)
             .padding(.horizontal, Theme.Space.md)
             .padding(.vertical, Theme.Space.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.surfaceRaised, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-                .strokeBorder(Ember.accent.opacity(0.4), lineWidth: 1))
+                .strokeBorder(Graphite.accent.opacity(0.4), lineWidth: 1))
             .accessibilityHidden(true) // announced instead
     }
 }

@@ -1,6 +1,8 @@
-# Sleepknoiz design system: Ember
+# Sleepknoiz design system: Graphite
 
-Source of truth for the look and feel. Code tokens: `Shared/Ember.swift` (colors, shared with the widget) and `Sleepknoiz/DesignSystem/Theme.swift` (spacing, radii, type, motion). Views use tokens, never raw values.
+> 2026-12-08: the warm Ember palette was replaced by cool graphite neutrals. Current values live in `Shared/Graphite.swift`; the table below is being revised.
+
+Source of truth for the look and feel. Code tokens: `Shared/Graphite.swift` (colors, shared with the widget) and `Sleepknoiz/DesignSystem/Theme.swift` (spacing, radii, type, motion). Views use tokens, never raw values.
 
 ## Idea
 A candle in a dark room. Warm, low blue light, quiet. Premium through restraint: few elements, generous spacing, soft depth, motion only when it means something.
@@ -8,17 +10,17 @@ A candle in a dark room. Warm, low blue light, quiet. Premium through restraint:
 ## Color (dark)
 | Token | Value | Use | Contrast on surface |
 |---|---|---|---|
-| `Ember.background` → `backgroundTop` | #0E0B09 → #1A1410 | screen gradient | |
-| `Ember.surface` | #1F1813 | tiles, cards, bars | |
+| `Graphite.background` → `backgroundTop` | #0E0B09 → #1A1410 | screen gradient | |
+| `Graphite.surface` | #1F1813 | tiles, cards, bars | |
 | `Theme.surfaceRaised` | #2A2019 | icon wells, chips, secondary buttons | |
-| `Ember.border` / `Theme.hairline` | warm white 8–10 % | 1 pt borders | |
-| `Ember.accent` | #E8A25C | active state, primary buttons, icons | 8.1:1 |
-| `Ember.glow` | #F2C38B | ambient light | |
-| `Ember.textPrimary` | #F4ECE4 | titles, active labels | 15.0:1 |
-| `Ember.textSecondary` | #B8A99A | body, idle labels | 7.7:1 |
+| `Graphite.border` / `Theme.hairline` | warm white 8–10 % | 1 pt borders | |
+| `Graphite.accent` | #E8A25C | active state, primary buttons, icons | 8.1:1 |
+| `Graphite.glow` | #F2C38B | ambient light | |
+| `Graphite.textPrimary` | #F4ECE4 | titles, active labels | 15.0:1 |
+| `Graphite.textSecondary` | #B8A99A | body, idle labels | 7.7:1 |
 | `Theme.textTertiary` | #8A7B6E | counts, hints only | 4.3:1 |
 
-Text on the accent uses `Ember.background` (9.1:1).
+Text on the accent uses `Graphite.background` (9.1:1).
 
 **Light values** (Settings → Appearance → System): background #F6EFE7 → #FBF6F0, surface #FFFBF7, raised #EFE4D8, accent #9A5212 (5.1:1), glow #E8A25C, text #2B2018 / #5E4D3F, tertiary #7D6A5A. `PaletteContrastTests` checks both appearances.
 

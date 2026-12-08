@@ -1,18 +1,19 @@
 import SwiftUI
 import UIKit
 
-/// Ember palette (PLAN §11, direction A). Shared by the app and the widget.
+/// Graphite palette: cool, blue-tinted neutrals. Shared by the app and the widget.
 /// Every color has a dark value (the default look) and a light value for the
-/// "System" appearance. Contrast is checked in `PaletteContrastTests`.
-enum Ember {
-    static let background = Color(light: 0xF6EFE7, dark: 0x0E0B09)
-    static let backgroundTop = Color(light: 0xFBF6F0, dark: 0x1A1410)
-    static let surface = Color(light: 0xFFFBF7, dark: 0x1F1813)
-    static let border = Color(light: 0x5A3C1E, dark: 0xFFDCB4, lightAlpha: 0.12, darkAlpha: 0.08)
-    static let accent = Color(light: 0x9A5212, dark: 0xE8A25C)
-    static let glow = Color(light: 0xE8A25C, dark: 0xF2C38B)
-    static let textPrimary = Color(light: 0x2B2018, dark: 0xF4ECE4)
-    static let textSecondary = Color(light: 0x5E4D3F, dark: 0xB8A99A)
+/// "System" appearance. The accent is white in dark mode and deep slate in light mode.
+/// Contrast is checked in `PaletteContrastTests`.
+enum Graphite {
+    static let background = Color(light: 0xF2F4F7, dark: 0x0B0C0E)
+    static let backgroundTop = Color(light: 0xF9FAFB, dark: 0x16181C)
+    static let surface = Color(light: 0xFFFFFF, dark: 0x1A1C20)
+    static let border = Color(light: 0x1E293B, dark: 0xE2E8F0, lightAlpha: 0.12, darkAlpha: 0.08)
+    static let accent = Color(light: 0x334155, dark: 0xFFFFFF)
+    static let glow = Color(light: 0x475569, dark: 0xCBD5E1)
+    static let textPrimary = Color(light: 0x111418, dark: 0xF2F4F7)
+    static let textSecondary = Color(light: 0x4B5563, dark: 0xA1A8B3)
 
     static var backgroundGradient: LinearGradient {
         LinearGradient(colors: [backgroundTop, background], startPoint: .top, endPoint: .bottom)

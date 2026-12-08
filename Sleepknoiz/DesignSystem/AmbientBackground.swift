@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A slow, warm glow behind the content: embers drifting in a dark room.
+/// A slow, cool glow behind the content: moonlight drifting in a dark room.
 ///
 /// It redraws at most 20 times a second, and stops completely when the app is not active
 /// or when Reduce Motion is on (it then shows a still frame).
@@ -14,12 +14,12 @@ struct AmbientBackground: View {
             let t = reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
             Canvas { canvas, size in
                 canvas.fill(Path(CGRect(origin: .zero, size: size)), with: .linearGradient(
-                    Gradient(colors: [Ember.backgroundTop, Ember.background]),
+                    Gradient(colors: [Graphite.backgroundTop, Graphite.background]),
                     startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)))
                 let glows: [(x: Double, y: Double, r: Double, speed: Double, color: Color, alpha: Double)] = [
-                    (0.15, 0.05, 0.75, 0.031, Ember.accent, 0.16),
-                    (0.95, 0.35, 0.60, 0.023, Ember.glow, 0.07),
-                    (0.40, 1.00, 0.85, 0.017, Ember.accent, 0.09),
+                    (0.15, 0.05, 0.75, 0.031, Graphite.glow, 0.10),
+                    (0.95, 0.35, 0.60, 0.023, Graphite.glow, 0.05),
+                    (0.40, 1.00, 0.85, 0.017, Graphite.glow, 0.06),
                 ]
                 for glow in glows {
                     let dx = sin(t * glow.speed * 2 * .pi) * 0.06

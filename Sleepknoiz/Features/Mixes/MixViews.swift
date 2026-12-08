@@ -17,7 +17,7 @@ struct MixesCarousel: View {
         VStack(alignment: .leading, spacing: Theme.Space.sm) {
             Text("mixes.title")
                 .font(.display(.title3))
-                .foregroundStyle(Ember.textPrimary)
+                .foregroundStyle(Graphite.textPrimary)
                 .accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal) {
                 LazyHStack(spacing: Theme.Space.sm) {
@@ -78,21 +78,21 @@ struct MixCard: View {
                     ForEach(mix.soundIDs.prefix(5), id: \.self) { id in
                         Image(systemName: app.catalog.sound(id: id)?.symbol ?? "questionmark")
                             .font(.ui(.caption2, weight: .semibold))
-                            .foregroundStyle(Ember.accent)
+                            .foregroundStyle(Graphite.accent)
                             .frame(width: chip, height: chip)
                             .background(Theme.surfaceRaised, in: .circle)
-                            .overlay(Circle().strokeBorder(Ember.surface, lineWidth: 2))
+                            .overlay(Circle().strokeBorder(Graphite.surface, lineWidth: 2))
                     }
                     Spacer(minLength: 0)
                     if mix.isFavorite {
                         Image(systemName: "star.fill")
                             .font(.ui(.caption))
-                            .foregroundStyle(Ember.glow)
+                            .foregroundStyle(Graphite.glow)
                     }
                 }
                 Text(mix.displayName)
                     .font(.display(.headline))
-                    .foregroundStyle(Ember.textPrimary)
+                    .foregroundStyle(Graphite.textPrimary)
                     .lineLimit(2, reservesSpace: true)
                     .multilineTextAlignment(.leading)
                 HStack(spacing: Theme.Space.xxs) {
@@ -108,11 +108,11 @@ struct MixCard: View {
             .frame(width: width, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-                    .fill(LinearGradient(colors: [Theme.surfaceRaised, Ember.surface], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .fill(LinearGradient(colors: [Theme.surfaceRaised, Graphite.surface], startPoint: .topLeading, endPoint: .bottomTrailing))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-                    .strokeBorder(isActive ? Ember.accent.opacity(0.6) : Theme.hairline, lineWidth: 1)
+                    .strokeBorder(isActive ? Graphite.accent.opacity(0.6) : Theme.hairline, lineWidth: 1)
             )
         }
         .buttonStyle(.pressable)
@@ -139,7 +139,7 @@ struct SaveMixButton: View {
         } label: {
             Label("mixes.save", systemImage: savedCount > 0 && player.activeMix != nil ? "checkmark" : "square.and.arrow.down")
                 .font(.ui(.subheadline, weight: .semibold))
-                .foregroundStyle(Ember.accent)
+                .foregroundStyle(Graphite.accent)
                 .frame(minHeight: 44)
                 .contentTransition(.symbolEffect(.replace))
         }

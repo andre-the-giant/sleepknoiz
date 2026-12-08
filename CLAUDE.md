@@ -9,4 +9,4 @@ Native iOS sleep-sounds app (Swift 6, SwiftUI, iOS 17+, no third-party deps).
 - Every bundled sound needs a row in `docs/SOUND_LICENSES.md`.
 - After each feature: a three-line "test on your iPhone" summary.
 - Commit directly on `main`. Bundle prefix `com.yourwebsquad`, Team `G3W725JXPX`.
-- Visual direction: Ember (PLAN §11). The UI must look premium, not cheap.
+- Visual direction: Graphite (cool neutrals, accent white in dark / deep slate in light; replaced Ember on 2026-12-08, see PLAN §13). The UI must look premium, not cheap.

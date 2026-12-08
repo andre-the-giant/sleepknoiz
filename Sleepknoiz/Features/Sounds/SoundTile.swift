@@ -47,7 +47,7 @@ struct SoundTile: View {
                 icon
                 Text(LocalizedStringKey(sound.nameKey))
                     .font(.ui(.subheadline, weight: .medium))
-                    .foregroundStyle(isOn ? Ember.textPrimary : Ember.textSecondary)
+                    .foregroundStyle(isOn ? Graphite.textPrimary : Graphite.textSecondary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)
                     .minimumScaleFactor(0.85)
@@ -59,7 +59,7 @@ struct SoundTile: View {
             .overlay(alignment: .topTrailing) { lockBadge }
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous)
-                    .strokeBorder(isOn ? Ember.accent.opacity(0.55) : Theme.hairline, lineWidth: 1)
+                    .strokeBorder(isOn ? Graphite.accent.opacity(0.55) : Theme.hairline, lineWidth: 1)
             )
             .contentShape(.rect(cornerRadius: Theme.Radius.tile))
             .opacity(isLocked ? 0.62 : 1)
@@ -96,10 +96,10 @@ struct SoundTile: View {
     private var icon: some View {
         ZStack {
             Circle()
-                .fill(isOn ? Ember.accent.opacity(0.16) : Theme.surfaceRaised)
+                .fill(isOn ? Graphite.accent.opacity(0.16) : Theme.surfaceRaised)
             Image(systemName: sound.symbol)
                 .font(.system(size: iconSize, weight: .regular))
-                .foregroundStyle(isOn ? Ember.accent : Ember.textSecondary)
+                .foregroundStyle(isOn ? Graphite.accent : Graphite.textSecondary)
                 .symbolEffect(.variableColor.iterative.dimInactiveLayers, options: .speed(0.4),
                               isActive: isPlaying && !reduceMotion)
                 .symbolRenderingMode(.hierarchical)
@@ -110,16 +110,16 @@ struct SoundTile: View {
     private var background: some View {
         ZStack {
             RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous)
-                .fill(LinearGradient(colors: [Theme.surfaceRaised.opacity(0.9), Ember.surface],
+                .fill(LinearGradient(colors: [Theme.surfaceRaised.opacity(0.9), Graphite.surface],
                                      startPoint: .top, endPoint: .bottom))
             if isOn {
                 RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous)
-                    .fill(RadialGradient(colors: [Ember.accent.opacity(reduceTransparency ? 0.12 : 0.22), .clear],
+                    .fill(RadialGradient(colors: [Graphite.accent.opacity(reduceTransparency ? 0.12 : 0.22), .clear],
                                          center: .top, startRadius: 0, endRadius: 140))
                     .transition(.opacity)
             }
         }
-        .shadow(color: isPlaying ? Ember.accent.opacity(0.18) : .black.opacity(0.25),
+        .shadow(color: isPlaying ? Graphite.accent.opacity(0.18) : .black.opacity(0.25),
                 radius: isPlaying ? 14 : 6, y: isPlaying ? 0 : 3)
     }
 
@@ -127,7 +127,7 @@ struct SoundTile: View {
         if isLocked {
             Image(systemName: "lock.fill")
                 .font(.ui(.caption2, weight: .semibold))
-                .foregroundStyle(Ember.textSecondary)
+                .foregroundStyle(Graphite.textSecondary)
                 .padding(Theme.Space.xs + 2)
                 .accessibilityHidden(true)
         }

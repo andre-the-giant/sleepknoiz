@@ -4,7 +4,7 @@ import Testing
 import UIKit
 @testable import Sleepknoiz
 
-/// WCAG contrast of the Ember palette, in the dark and the light appearance.
+/// WCAG contrast of the Graphite palette, in the dark and the light appearance.
 @MainActor
 struct PaletteContrastTests {
     private func luminance(_ color: Color, _ style: UIUserInterfaceStyle) -> Double {
@@ -25,13 +25,13 @@ struct PaletteContrastTests {
 
     @Test(arguments: [UIUserInterfaceStyle.dark, .light])
     func textIsReadable(style: UIUserInterfaceStyle) {
-        for surface in [Ember.background, Ember.surface, Theme.surfaceRaised] {
-            #expect(contrast(Ember.textPrimary, surface, style) >= 4.5)
-            #expect(contrast(Ember.textSecondary, surface, style) >= 4.5)
-            #expect(contrast(Ember.accent, surface, style) >= 4.5)
+        for surface in [Graphite.background, Graphite.surface, Theme.surfaceRaised] {
+            #expect(contrast(Graphite.textPrimary, surface, style) >= 4.5)
+            #expect(contrast(Graphite.textSecondary, surface, style) >= 4.5)
+            #expect(contrast(Graphite.accent, surface, style) >= 4.5)
             #expect(contrast(Theme.textTertiary, surface, style) >= 3)
         }
-        #expect(contrast(Ember.background, Ember.accent, style) >= 4.5, "button text on the accent")
+        #expect(contrast(Graphite.background, Graphite.accent, style) >= 4.5, "button text on the accent")
     }
 
     @Test func appearanceMapsToAColorScheme() {

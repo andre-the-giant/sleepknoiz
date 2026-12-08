@@ -17,7 +17,7 @@ struct MixerSheet: View {
                     if player.mixer.isEmpty {
                         Text("mixer.empty")
                             .font(.ui(.body))
-                            .foregroundStyle(Ember.textSecondary)
+                            .foregroundStyle(Graphite.textSecondary)
                             .frame(maxWidth: .infinity, minHeight: 120)
                             .multilineTextAlignment(.center)
                     }
@@ -41,7 +41,7 @@ struct MixerSheet: View {
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(Theme.Radius.bar + 6)
-        .presentationBackground(Ember.background)
+        .presentationBackground(Graphite.background)
     }
 
     private var header: some View {
@@ -51,7 +51,7 @@ struct MixerSheet: View {
                     if let mix = player.activeMix { Text(verbatim: mix.displayName) } else { Text("mixer.title") }
                 }
                     .font(.display(.title2))
-                    .foregroundStyle(Ember.textPrimary)
+                    .foregroundStyle(Graphite.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text("mixer.count \(player.mixer.count) \(MixerState.maxSounds)")
                     .font(.ui(.footnote))
@@ -62,7 +62,7 @@ struct MixerSheet: View {
             SaveMixButton()
             Button("common.done") { dismiss() }
                 .font(.ui(.body, weight: .semibold))
-                .foregroundStyle(Ember.accent)
+                .foregroundStyle(Graphite.accent)
                 .frame(minWidth: 44, minHeight: 44)
         }
     }
@@ -71,15 +71,15 @@ struct MixerSheet: View {
         HStack(spacing: Theme.Space.sm) {
             Image(systemName: sound.symbol)
                 .font(.ui(.body, weight: .medium))
-                .foregroundStyle(Ember.accent)
+                .foregroundStyle(Graphite.accent)
                 .symbolRenderingMode(.hierarchical)
                 .frame(width: iconWell, height: iconWell)
-                .background(Ember.accent.opacity(0.14), in: .circle)
+                .background(Graphite.accent.opacity(0.14), in: .circle)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Space.xxs) {
                 Text(LocalizedStringKey(sound.nameKey))
                     .font(.ui(.subheadline, weight: .medium))
-                    .foregroundStyle(Ember.textPrimary)
+                    .foregroundStyle(Graphite.textPrimary)
                 Slider(value: volumeBinding(for: sound.id), in: 0...1)
                     .accessibilityLabel(Text(LocalizedStringKey(sound.nameKey)))
             }
@@ -89,7 +89,7 @@ struct MixerSheet: View {
                 Image(systemName: "minus.circle.fill")
                     .font(.ui(.title3))
                     .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(Ember.textSecondary)
+                    .foregroundStyle(Graphite.textSecondary)
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.pressable)
@@ -97,7 +97,7 @@ struct MixerSheet: View {
         }
         .padding(.vertical, Theme.Space.xs)
         .padding(.horizontal, Theme.Space.sm)
-        .background(Ember.surface, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
+        .background(Graphite.surface, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
             .strokeBorder(Theme.hairline, lineWidth: 1))
     }
@@ -106,7 +106,7 @@ struct MixerSheet: View {
         VStack(alignment: .leading, spacing: Theme.Space.xs) {
             Text("mixer.master")
                 .font(.ui(.footnote, weight: .medium))
-                .foregroundStyle(Ember.textSecondary)
+                .foregroundStyle(Graphite.textSecondary)
             HStack(spacing: Theme.Space.sm) {
                 Image(systemName: "speaker.fill").accessibilityHidden(true)
                 Slider(value: Binding(
@@ -130,9 +130,9 @@ struct MixerSheet: View {
                       systemImage: player.isPlaying ? "pause.fill" : "play.fill")
                     .font(.ui(.headline))
                     .contentTransition(.symbolEffect(.replace))
-                    .foregroundStyle(Ember.background)
+                    .foregroundStyle(Graphite.background)
                     .frame(maxWidth: .infinity, minHeight: 52)
-                    .background(Ember.accent, in: .capsule)
+                    .background(Graphite.accent, in: .capsule)
             }
             .buttonStyle(.pressable)
             .disabled(player.mixer.isEmpty)
@@ -144,7 +144,7 @@ struct MixerSheet: View {
             } label: {
                 Text("player.stopAll")
                     .font(.ui(.headline))
-                    .foregroundStyle(Ember.textPrimary)
+                    .foregroundStyle(Graphite.textPrimary)
                     .padding(.horizontal, Theme.Space.lg)
                     .frame(minHeight: 52)
                     .background(Theme.surfaceRaised, in: .capsule)

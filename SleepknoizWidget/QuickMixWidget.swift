@@ -10,8 +10,8 @@ struct QuickMixWidget: Widget {
             QuickMixWidgetView(entry: entry)
                 .containerBackground(for: .widget) {
                     ZStack {
-                        Ember.backgroundGradient
-                        RadialGradient(colors: [Ember.accent.opacity(0.28), .clear],
+                        Graphite.backgroundGradient
+                        RadialGradient(colors: [Graphite.accent.opacity(0.28), .clear],
                                        center: .topLeading, startRadius: 0, endRadius: 220)
                     }
                 }
@@ -71,12 +71,12 @@ struct QuickMixWidgetView: View {
                                 HStack(spacing: 8) {
                                     Image(systemName: favorite.symbols.first ?? "moon.stars")
                                         .font(.caption.weight(.semibold))
-                                        .foregroundStyle(Ember.accent)
+                                        .foregroundStyle(Graphite.accent)
                                         .frame(width: 26, height: 26)
-                                        .background(Ember.surface, in: .circle)
+                                        .background(Graphite.surface, in: .circle)
                                     Text(favorite.name)
                                         .font(.system(.footnote, design: .rounded, weight: .medium))
-                                        .foregroundStyle(Ember.textPrimary)
+                                        .foregroundStyle(Graphite.textPrimary)
                                         .lineLimit(1)
                                     Spacer(minLength: 0)
                                 }
@@ -104,21 +104,21 @@ struct QuickMixWidgetView: View {
                     ForEach(Array((entry.mix?.symbols ?? ["moon.stars"]).prefix(3).enumerated()), id: \.offset) { _, symbol in
                         Image(systemName: symbol)
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(Ember.accent)
+                            .foregroundStyle(Graphite.accent)
                             .frame(width: 24, height: 24)
-                            .background(Ember.surface, in: .circle)
-                            .overlay(Circle().strokeBorder(Ember.background, lineWidth: 1.5))
+                            .background(Graphite.surface, in: .circle)
+                            .overlay(Circle().strokeBorder(Graphite.background, lineWidth: 1.5))
                     }
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "moon.zzz.fill")
                     .font(.caption)
-                    .foregroundStyle(Ember.textSecondary)
+                    .foregroundStyle(Graphite.textSecondary)
             }
             Spacer(minLength: 0)
             Text(entry.mix?.name ?? String(localized: "widget.quickmix.empty"))
                 .font(.system(.headline, design: .serif, weight: .semibold))
-                .foregroundStyle(Ember.textPrimary)
+                .foregroundStyle(Graphite.textPrimary)
                 .lineLimit(2)
             Group {
                 if entry.isPlaying {
@@ -132,11 +132,11 @@ struct QuickMixWidgetView: View {
                 }
             }
             .font(.system(.caption, design: .rounded, weight: .semibold))
-            .foregroundStyle(Ember.background)
+            .foregroundStyle(Graphite.background)
             .buttonStyle(.plain)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(Ember.accent, in: .capsule)
+            .background(Graphite.accent, in: .capsule)
             .accessibilityLabel(isPlayingThis ? Text("widget.stop") : Text("player.play"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
