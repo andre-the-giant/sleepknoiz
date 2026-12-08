@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct SleepknoizApp: App {
     @State private var model: AppModel
+    @AppStorage(Appearance.storageKey) private var appearance: Appearance = .dark
 
     init() {
         let model = AppModel.shared
@@ -15,7 +16,7 @@ struct SleepknoizApp: App {
             SoundGridView()
                 .environment(model)
                 .environment(model.player)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(appearance.colorScheme)
                 .tint(Ember.accent)
                 .task { await model.store.load() }
         }

@@ -21,10 +21,10 @@ enum Theme {
         static let bar: CGFloat = 26
     }
 
-    /// Extra text colors on top of `Ember`. Tertiary is 4.3:1 on surface: hints and counts only.
-    static let textTertiary = Color(hex: 0x8A7B6E)
-    static let surfaceRaised = Color(hex: 0x2A2019)
-    static let hairline = Color(red: 1, green: 220 / 255, blue: 180 / 255).opacity(0.10)
+    /// Extra colors on top of `Ember`. Tertiary is ≥ 4.1:1: hints and counts only.
+    static let textTertiary = Color(light: 0x7D6A5A, dark: 0x8A7B6E)
+    static let surfaceRaised = Color(light: 0xEFE4D8, dark: 0x2A2019)
+    static let hairline = Color(light: 0x5A3C1E, dark: 0xFFDCB4, lightAlpha: 0.14, darkAlpha: 0.10)
 }
 
 extension Font {

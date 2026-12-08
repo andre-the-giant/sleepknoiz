@@ -18,7 +18,9 @@ A candle in a dark room. Warm, low blue light, quiet. Premium through restraint:
 | `Ember.textSecondary` | #B8A99A | body, idle labels | 7.7:1 |
 | `Theme.textTertiary` | #8A7B6E | counts, hints only | 4.3:1 |
 
-Text on the accent uses `Ember.background` (9.1:1). A light palette is needed only if the Settings "System" appearance ships (step 14).
+Text on the accent uses `Ember.background` (9.1:1).
+
+**Light values** (Settings → Appearance → System): background #F6EFE7 → #FBF6F0, surface #FFFBF7, raised #EFE4D8, accent #9A5212 (5.1:1), glow #E8A25C, text #2B2018 / #5E4D3F, tertiary #7D6A5A. `PaletteContrastTests` checks both appearances.
 
 ## Type
 - Display: New York semibold (`Font.display`): greeting, pack titles, sheet titles.

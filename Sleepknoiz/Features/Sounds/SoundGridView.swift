@@ -9,6 +9,7 @@ struct SoundGridView: View {
     @ScaledMetric(relativeTo: .subheadline) private var tileMinWidth: CGFloat = 100
     @State private var showMixer = false
     @State private var showLimit = false
+    @State private var showSettings = false
 
     var body: some View {
         ScrollView {
@@ -42,6 +43,7 @@ struct SoundGridView: View {
         .animation(Motion.state(reduceMotion: reduceMotion), value: player.mixer.isEmpty)
         .animation(Motion.state(reduceMotion: reduceMotion), value: showLimit)
         .sheet(isPresented: $showMixer) { MixerSheet() }
+        .sheet(isPresented: $showSettings) { SettingsSheet() }
         .sheet(item: Bindable(app).storeFocus) { focus in StoreSheet(focusPackID: focus.packID) }
         .sensoryFeedback(.warning, trigger: player.limitReachedCount)
         .task(id: player.limitReachedCount) {
@@ -57,19 +59,24 @@ struct SoundGridView: View {
         HStack(alignment: .top) {
             greeting
             Spacer()
-            Button {
-                app.openStore()
-            } label: {
-                Image(systemName: "bag")
-                    .font(.ui(.body, weight: .semibold))
-                    .foregroundStyle(Ember.textSecondary)
-                    .frame(width: 44, height: 44)
-                    .background(Ember.surface, in: .circle)
-                    .overlay(Circle().strokeBorder(Theme.hairline, lineWidth: 1))
+            HStack(spacing: Theme.Space.xs) {
+                headerButton("bag", label: "store.title") { app.openStore() }
+                headerButton("gearshape", label: "settings.title") { showSettings = true }
             }
-            .buttonStyle(.pressable)
-            .accessibilityLabel(Text("store.title"))
         }
+    }
+
+    private func headerButton(_ symbol: String, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.ui(.body, weight: .semibold))
+                .foregroundStyle(Ember.textSecondary)
+                .frame(width: 44, height: 44)
+                .background(Ember.surface, in: .circle)
+                .overlay(Circle().strokeBorder(Theme.hairline, lineWidth: 1))
+        }
+        .buttonStyle(.pressable)
+        .accessibilityLabel(Text(label))
     }
 
     private var greeting: some View {

@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		AB12CD34EF56AB12CD34A060 /* SleepknoizCore in Frameworks */ = {isa = PBXBuildFile; productRef = AB12CD34EF56AB12CD34A070 /* SleepknoizCore */; };
 		AB12CD34EF56AB12CD34A061 /* SleepknoizCore in Frameworks */ = {isa = PBXBuildFile; productRef = AB12CD34EF56AB12CD34A071 /* SleepknoizCore */; };
+		AB12CD34EF56AB12CD34A063 /* SOUND_LICENSES.md in Resources */ = {isa = PBXBuildFile; fileRef = AB12CD34EF56AB12CD34A016 /* SOUND_LICENSES.md */; };
 		AB12CD34EF56AB12CD34A062 /* SleepknoizWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AB12CD34EF56AB12CD34A021 /* SleepknoizWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -49,6 +50,7 @@
 		AB12CD34EF56AB12CD34A012 /* SleepknoizWidget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "SleepknoizWidget-Info.plist"; sourceTree = "<group>"; };
 		AB12CD34EF56AB12CD34A013 /* Sleepknoiz.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Sleepknoiz.entitlements; sourceTree = "<group>"; };
 		AB12CD34EF56AB12CD34A014 /* SleepknoizWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SleepknoizWidget.entitlements; sourceTree = "<group>"; };
+		AB12CD34EF56AB12CD34A016 /* SOUND_LICENSES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = SOUND_LICENSES.md; path = docs/SOUND_LICENSES.md; sourceTree = SOURCE_ROOT; };
 		AB12CD34EF56AB12CD34A015 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json.storekit; path = Products.storekit; sourceTree = "<group>"; };
 		AB12CD34EF56AB12CD34A020 /* Sleepknoiz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sleepknoiz.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB12CD34EF56AB12CD34A021 /* SleepknoizWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SleepknoizWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -98,6 +100,7 @@
 				AB12CD34EF56AB12CD34A032 /* SleepknoizWidget */,
 				AB12CD34EF56AB12CD34A033 /* SleepknoizTests */,
 				AB12CD34EF56AB12CD34A015 /* Products.storekit */,
+				AB12CD34EF56AB12CD34A016 /* SOUND_LICENSES.md */,
 				AB12CD34EF56AB12CD34A003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -250,6 +253,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB12CD34EF56AB12CD34A063 /* SOUND_LICENSES.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -371,9 +375,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -398,9 +400,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
