@@ -6,9 +6,11 @@ struct SleepknoizApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            SoundGridView()
+                .environment(model)
                 .environment(model.player)
                 .preferredColorScheme(.dark)
+                .tint(Ember.accent)
         }
     }
 }

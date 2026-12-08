@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "free",
+      "nameKey": "pack.free",
+      "symbol": "gift",
+      "productID": null
+    },
+    {
+      "id": "rainstorm",
+      "nameKey": "pack.rainstorm",
+      "symbol": "cloud.bolt.rain",
+      "productID": "com.yourwebsquad.sleepknoiz.pack.rainstorm"
+    },
+    {
+      "id": "nature",
+      "nameKey": "pack.nature",
+      "symbol": "leaf",
+      "productID": "com.yourwebsquad.sleepknoiz.pack.nature"
+    },
+    {
+      "id": "home",
+      "nameKey": "pack.home",
+      "symbol": "house",
+      "productID": "com.yourwebsquad.sleepknoiz.pack.home"
+    },
+    {
+      "id": "baby",
+      "nameKey": "pack.baby",
+      "symbol": "stroller",
+      "productID": "com.yourwebsquad.sleepknoiz.pack.baby"
+    }
+  ],
+  "bundle": {
+    "productID": "com.yourwebsquad.sleepknoiz.pack.all",
+    "nameKey": "pack.all",
+    "includes": [
+      "rainstorm",
+      "nature",
+      "home",
+      "baby"
+    ]
+  },
+  "sounds": [
+    {
+      "id": "white",
+      "nameKey": "sound.white",
+      "symbol": "waveform",
+      "source": {
+        "generated": "white"
+      },
+      "pack": "free"
+    },
+    {
+      "id": "pink",
+      "nameKey": "sound.pink",
+      "symbol": "waveform.path",
+      "source": {
+        "generated": "pink"
+      },
+      "pack": "free"
+    },
+    {
+      "id": "brown",
+      "nameKey": "sound.brown",
+      "symbol": "mountain.2",
+      "source": {
+        "generated": "brown"
+      },
+      "pack": "free"
+    },
+    {
+      "id": "rain",
+      "nameKey": "sound.rain",
+      "symbol": "cloud.rain",
+      "source": {
+        "file": "rain.m4a"
+      },
+      "pack": "free"
+    },
+    {
+      "id": "heavy-rain",
+      "nameKey": "sound.heavy-rain",
+      "symbol": "cloud.heavyrain",
+      "source": {
+        "file": "heavy-rain.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "rain-roof",
+      "nameKey": "sound.rain-roof",
+      "symbol": "house.lodge",
+      "source": {
+        "file": "rain-roof.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "rain-tent",
+      "nameKey": "sound.rain-tent",
+      "symbol": "tent",
+      "source": {
+        "file": "rain-tent.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "thunder",
+      "nameKey": "sound.thunder",
+      "symbol": "cloud.bolt",
+      "source": {
+        "file": "thunder.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "rain-window",
+      "nameKey": "sound.rain-window",
+      "symbol": "drop",
+      "source": {
+        "file": "rain-window.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "forest",
+      "nameKey": "sound.forest",
+      "symbol": "tree",
+      "source": {
+        "file": "forest.m4a"
+      },
+      "pack": "nature"
+    },
+    {
+      "id": "birds-dawn",
+      "nameKey": "sound.birds-dawn",
+      "symbol": "bird",
+      "source": {
+        "file": "birds-dawn.m4a"
+      },
+      "pack": "nature"
+    },
+    {
+      "id": "river",
+      "nameKey": "sound.river",
+      "symbol": "water.waves",
+      "source": {
+        "file": "river.m4a"
+      },
+      "pack": "nature"
+    },
+    {
+      "id": "ocean",
+      "nameKey": "sound.ocean",
+      "symbol": "beach.umbrella",
+      "source": {
+        "file": "ocean.m4a"
+      },
+      "pack": "nature"
+    },
+    {
+      "id": "wind",
+      "nameKey": "sound.wind",
+      "symbol": "wind",
+      "source": {
+        "file": "wind.m4a"
+      },
+      "pack": "nature"
+    },
+    {
+      "id": "crickets",
+      "nameKey": "sound.crickets",
+      "symbol": "moon.stars",
+      "source": {
+        "file": "crickets.m4a"
+      },
+      "pack": "nature"
+    },
+    {
+      "id": "fan",
+      "nameKey": "sound.fan",
+      "symbol": "fan",
+      "source": {
+        "file": "fan.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "air-con",
+      "nameKey": "sound.air-con",
+      "symbol": "air.conditioner.horizontal",
+      "source": {
+        "file": "air-con.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "dryer",
+      "nameKey": "sound.dryer",
+      "symbol": "dryer",
+      "source": {
+        "file": "dryer.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "fireplace",
+      "nameKey": "sound.fireplace",
+      "symbol": "fireplace",
+      "source": {
+        "file": "fireplace.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "clock",
+      "nameKey": "sound.clock",
+      "symbol": "clock",
+      "source": {
+        "file": "clock.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "heartbeat",
+      "nameKey": "sound.heartbeat",
+      "symbol": "heart",
+      "source": {
+        "file": "heartbeat.m4a"
+      },
+      "pack": "baby"
+    },
+    {
+      "id": "shush",
+      "nameKey": "sound.shush",
+      "symbol": "zzz",
+      "source": {
+        "file": "shush.m4a"
+      },
+      "pack": "baby"
+    },
+    {
+      "id": "hum",
+      "nameKey": "sound.hum",
+      "symbol": "music.note",
+      "source": {
+        "file": "hum.m4a"
+      },
+      "pack": "baby"
+    }
+  ]
+}
