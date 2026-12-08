@@ -26,6 +26,16 @@ xcodebuild test -project Sleepknoiz.xcodeproj -scheme Sleepknoiz \
   -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGN_IDENTITY=-
 ```
 
+### Scripts
+
+| Script | What |
+|---|---|
+| `scripts/check-sound-licenses.sh` | The build gate (also runs as a build phase). `CONFIGURATION=Release scripts/check-sound-licenses.sh` shows what blocks a release. |
+| `scripts/make-placeholders.sh` | Generates placeholder loops for missing sound files. |
+| `scripts/audio-size.sh` | Size of every bundled sound and the total. |
+
+CPU: Debug builds log the process CPU every 10 s while sounds play (Console.app, subsystem `com.yourwebsquad.sleepknoiz`, category `CPU`). Lock the screen with five sounds playing and read the figure. The target is under 5 % of one core.
+
 ### Where things are
 
 | Path | What |

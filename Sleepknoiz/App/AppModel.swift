@@ -20,6 +20,7 @@ final class AppModel {
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private let log = Logger(subsystem: "com.yourwebsquad.sleepknoiz", category: "AppModel")
     @ObservationIgnored private let widgetDefaults: UserDefaults
+    @ObservationIgnored private var cpuMeter: Task<Void, Never>?
 
     /// The one instance. Created at launch, also when the system starts the app in the
     /// background to run a widget or Siri intent.
@@ -64,6 +65,9 @@ final class AppModel {
         observeLastMix()
         observeEntitlements()
         observeWidgetSnapshot()
+        #if DEBUG
+        cpuMeter = CPUMeter.start { [weak self] in self?.player.mixer.count ?? 0 }
+        #endif
     }
 
     /// Registers the intent handlers. Only the shared app instance does this.

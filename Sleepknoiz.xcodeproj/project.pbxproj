@@ -134,6 +134,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = AB12CD34EF56AB12CD34A0B0 /* Build configuration list for PBXNativeTarget "Sleepknoiz" */;
 			buildPhases = (
+				AB12CD34EF56AB12CD34A064 /* Check Sound Licenses */,
 				AB12CD34EF56AB12CD34A050 /* Sources */,
 				AB12CD34EF56AB12CD34A051 /* Frameworks */,
 				AB12CD34EF56AB12CD34A052 /* Resources */,
@@ -272,6 +273,32 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AB12CD34EF56AB12CD34A064 /* Check Sound Licenses */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/check-sound-licenses.sh",
+				"$(SRCROOT)/docs/SOUND_LICENSES.md",
+				"$(SRCROOT)/Sleepknoiz/Resources/Sounds",
+			);
+			name = "Check Sound Licenses";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/scripts/check-sound-licenses.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		AB12CD34EF56AB12CD34A050 /* Sources */ = {

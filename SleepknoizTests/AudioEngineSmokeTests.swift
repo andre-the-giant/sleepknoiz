@@ -43,6 +43,25 @@ struct AudioEngineSmokeTests {
         engine.stopAll()
     }
 
+    /// PLAN §4: CPU with five sounds. Simulator numbers only; the device target is < 5 %.
+    @Test func cpuWithFiveSounds() async throws {
+        let engine = AVAudioEngineService(session: AudioSessionController()) { name in
+            Bundle.main.url(forResource: name, withExtension: nil)
+        }
+        try await engine.start(soundID: "white", source: .generated(.white), volume: 0.5)
+        try await engine.start(soundID: "pink", source: .generated(.pink), volume: 0.5)
+        try await engine.start(soundID: "brown", source: .generated(.brown), volume: 0.5)
+        try await engine.start(soundID: "rain", source: .file("rain.m4a"), volume: 0.5)
+        try await engine.start(soundID: "ocean", source: .file("ocean.m4a"), volume: 0.5)
+        try await Task.sleep(for: .seconds(2))
+        let cpuStart = CPUMeter.processCPUSeconds(), wallStart = ContinuousClock.now
+        try await Task.sleep(for: .seconds(5))
+        let percent = (CPUMeter.processCPUSeconds() - cpuStart) / ((ContinuousClock.now - wallStart) / .seconds(1)) * 100
+        Attachment.record("five sounds: \(String(format: "%.1f", percent))% of one core (simulator)", named: "cpu.txt")
+        engine.stopAll()
+        #expect(percent < 50, "\(percent)% of one core")
+    }
+
     @Test func missingFileThrows() async {
         let engine = AVAudioEngineService(session: AudioSessionController()) { _ in nil }
         await #expect(throws: AudioEngineError.fileNotFound("nope.m4a")) {
