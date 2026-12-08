@@ -1,0 +1,313 @@
+# Sleepknoiz — v1 plan
+
+Status: **DRAFT, waiting for approval.** Open decisions are in §12. Progress is tracked in §13. Read that section first when you start a new session.
+
+---
+
+## 1. Principles
+
+- Simple, honest, offline. No account, no subscription, no ads, no analytics, no network calls apart from StoreKit.
+- Native only: Swift 6 (strict concurrency), SwiftUI, iOS 17.0+, no third-party dependencies.
+- Light on the battery: the audio graph does the least work it can, and the engine stops when nothing is playing.
+- Data-driven: sounds, packs and products come from one catalog file. Adding a sound means adding a file, a catalog entry and a license line. No code change.
+- Testable: audio and StoreKit sit behind protocols. The core logic is a local Swift package that runs `swift test` on the Mac in seconds.
+
+## 2. Repository layout
+
+```
+Sleepknoiz.xcodeproj            native project, Xcode 16+ synchronized folders (no generator)
+Config/
+  Base.xcconfig                 APP_DISPLAY_NAME, BUNDLE_ID_PREFIX, APP_GROUP_ID, DEVELOPMENT_TEAM, versions
+Packages/SleepknoizKit/         local Swift package (not a third-party dependency)
+  Sources/SleepknoizCore/       pure Swift, no UIKit/AVFoundation/StoreKit
+    Catalog/                    Catalog models, CatalogLoader, SoundCatalog
+    Mixer/                      MixerState (rules: max 5, volumes), Mix, MixItem
+    Timer/                      SleepTimer (deadline, pause, fade gain curve)
+    Store/                      Entitlements (product IDs → unlocked packs), ProductID
+    Persistence/                MixStore, AppState (JSON in App Group container)
+    Licenses/                   LicenseTable (parses docs/SOUND_LICENSES.md)
+    DSP/                        NoiseGenerator (white/pink/brown), LoopCrossfader
+  Tests/SleepknoizCoreTests/
+Sleepknoiz/                     app target
+  App/                          SleepknoizApp, AppModel (composition root), AppInfo
+  Audio/                        AVAudioEngineService, AudioSessionController, NowPlayingController
+  Store/                        StoreKitPurchaseService, PreviewPlayer
+  Features/                     Sounds/, Mixer/, Timer/, Mixes/, Store/, Settings/
+  DesignSystem/                 Theme tokens, typography, motion, reusable components
+  Resources/                    Assets.xcassets, Localizable.xcstrings, InfoPlist.xcstrings,
+                                Catalog.json, Sounds/*.m4a, PrivacyInfo.xcprivacy
+Shared/                         compiled into app + widget: App Intents, MixEntity
+SleepknoizWidget/               widget extension (interactive, iOS 17)
+SleepknoizTests/                app-hosted tests: bundle license check, StoreKitTest
+Products.storekit               StoreKit configuration file (all 5 products, Family Sharing on)
+scripts/
+  check-sound-licenses.sh       build-phase gate (shell + awk, no Python)
+  make-placeholders.sh          generates short placeholder .m4a files with afconvert
+  audio-size.sh                 reports total bundled audio size
+docs/  PLAN.md, SOUND_LICENSES.md, PRIVACY.md
+CLAUDE.md                       short pointer for new sessions (→ this file, §13)
+```
+
+**Display name in one place:** `APP_DISPLAY_NAME` in `Config/Base.xcconfig` feeds `CFBundleDisplayName` for the app and the widget. In-app text reads it through `AppInfo.displayName`. Localized strings that contain the name take it as a `%@` argument, so the name never appears in a translation.
+
+## 3. Architecture
+
+Plain SwiftUI with small `@Observable` models on `@MainActor`, wired together by hand in `AppModel`. No DI framework.
+
+```
+            ┌────────────── AppModel (composition root) ───────────────┐
+ Views ───▶ │ PlayerModel   MixesModel   StoreModel   SettingsModel     │
+            └────┬──────────────┬────────────┬─────────────────────────┘
+                 │              │            │
+        AudioEngineService   MixStore   PurchaseService ── Entitlements ── SoundCatalog
+          (protocol)                     (protocol)
+           │                               │
+   AVAudioEngineService            StoreKitPurchaseService
+   AudioSessionController          (Transaction.updates, currentEntitlements, AppStore.sync)
+   NowPlayingController
+```
+
+- **SoundCatalog** loads `Catalog.json` and answers: all sounds by pack, a sound by id, the pack of a sound, and whether a sound is locked given an `Entitlements` value.
+- **PlayerModel** owns `MixerState` (active sounds, per-sound volume, master volume, playing or paused) and a `SleepTimer`. It is the only thing that talks to `AudioEngineService`. Rules live in `MixerState`, which is pure and tested. The model just applies the results.
+- **AudioEngineService** (protocol): `start(sound:volume:)`, `stop(soundID:)`, `setVolume(_:for:)`, `setMasterVolume(_:)`, `pause()`, `resume()`, `stopAll()`, plus an event stream (interrupted, resumed, routeLost, mediaReset). Tests use `FakeAudioEngine`.
+- **PurchaseService** (protocol): `products(ids:)`, `purchase(id:)`, `currentEntitlements()`, `updates` stream, `restore()`. Tests use `FakePurchaseService`. StoreKitTest covers the real implementation.
+- **Entitlements** (pure): a set of verified, non-revoked product IDs → a set of unlocked pack IDs. The bundle unlocks every pack it includes. Family-shared transactions count.
+
+## 4. Audio design
+
+**Graph:** one `AVAudioEngine`. Each active sound gets one source node connected to `mainMixerNode`:
+- Generated sound → `AVAudioSourceNode` with a real-time-safe render block (no allocation, no locks, no Swift runtime calls; state lives in a preallocated `@unchecked Sendable` box).
+- Recorded sound → `AVAudioPlayerNode` that plays a preloaded `AVAudioPCMBuffer` with `.loops`, which loops without gaps.
+- Per-sound volume uses `AVAudioMixing.volume` on the node. Master volume uses `mainMixerNode.outputVolume`.
+
+**Noise generators** (in `SleepknoizCore/DSP`, unit-tested on raw buffers):
+- White: xorshift128+ PRNG, uniform → scaled. The two stereo channels are decorrelated.
+- Pink: Paul Kellet's refined 7-pole filter on white (−3 dB/octave within ±0.5 dB over the audible range).
+- Brown: leaky integrator on white (−6 dB/octave) with a DC-blocking leak, so it never drifts.
+- Each one is normalized to a similar RMS level, so switching between them does not jump in loudness.
+- Tests check the spectral slope with a simple band-energy comparison, and check for no NaN, no clipping and no DC drift over 10 minutes of samples.
+
+**Seamless loops:** `LoopCrossfader` runs once when a file loads. It blends the last F frames into the first F frames with an equal-power curve (F = 1 s by default, at most 25% of the length) and drops the tail. Any file you supply then loops without a click, with no manual editing. The decoded buffer is cached while the sound is active and released when it stops.
+
+**Memory budget:** a decoded 60 s stereo 44.1 kHz float loop is about 21 MB. Recommendation: loops of 30–60 s, mono where it does not hurt (fan, dryer, heartbeat), stereo for rain, ocean and forest. Worst case with 5 long stereo loops is about 100 MB, which is fine on supported devices.
+
+**File format:** AAC-LC in `.m4a`, 44.1 kHz, 96 kbps stereo or 64 kbps mono, made with `afconvert`. Estimate: 22 recorded loops × ~45 s ≈ **10–14 MB** of audio. `scripts/audio-size.sh` reports the real figure at each step.
+
+**Audio session** (`AudioSessionController`):
+- Category `.playback`, mode `.default`, not mixable, so it plays with the screen locked and the silent switch on, and owns Now Playing.
+- Interruption began → pause and remember. Interruption ended with `.shouldResume` → resume.
+- Route change `.oldDeviceUnavailable` (headphones unplugged, Bluetooth lost) → pause.
+- `mediaServicesWereReset` → rebuild the engine and restore the mix.
+- `AVAudioEngineConfigurationChange` → restart the engine and reattach the nodes.
+- `UIBackgroundModes = audio`.
+
+**Battery:**
+- `setPreferredIOBufferDuration(~0.1 s)` → fewer wake-ups per second.
+- Use the hardware sample rate (no resampling).
+- Pause → `engine.pause()`. After 60 s idle → `engine.stop()` and deactivate the session.
+- No timers on the audio thread. The UI stops refreshing when the screen is locked.
+- Target: **< 5% of one CPU core with 5 sounds, screen locked**, on an A15-class device. Measured with Instruments (Time Profiler / CPU Usage over Wi-Fi debugging). A debug-only `CPUMeter` also logs process CPU every 10 s to `os.Logger`, so you can read it in Console.app with the screen locked. I will report numbers from the simulator; the device numbers need your iPhone.
+
+## 5. Features and their rules
+
+**Sound grid:** sections by pack. Tap → play or stop. Long-press → volume. Locked tiles show a small lock and open the pack sheet. The grid columns adapt to Dynamic Type.
+
+**Mixer:**
+- At most 5 active sounds. A 6th tap is refused with a short, polite inline message and a haptic. Previews do not count toward the 5.
+- Each sound has a volume from 0 to 1 (default 0.7). A master volume sits above them (default 1.0).
+- The mixer is a sheet that opens from a persistent mini player at the bottom.
+
+**Sleep timer:**
+- Presets: 15 / 30 / 45 / 60 / 90 min, custom (5 min – 12 h), and "Play until I stop" (the default).
+- It works from a wall-clock deadline (`ContinuousClock`), so it stays accurate in the background.
+- Fade: the master gain follows an equal-power curve over the last 30 s. A timer shorter than 30 s fades over its whole length.
+- At zero: stop everything, restore the master volume for next time, clear the timer.
+- Pause freezes the remaining time. Resume extends the deadline by the same amount.
+- An interruption (call) does not move the deadline: you still want the sound to stop at the time you chose.
+- The logic is a pure struct `SleepTimer(now:)` that returns `gain`, `remaining` and `isFinished`. It is tested with an injected clock.
+
+**Mixes:**
+- `Mix { id, name, items: [MixItem(soundID, volume)], masterVolume, isFavorite, isBuiltIn, createdAt }`.
+- Saved as JSON in the App Group container (shared with the widget).
+- Built-in mixes use free sounds only and cannot be deleted. Their names are localized:
+  1. Rainy Night / Nuit pluvieuse: rain 0.8 + brown 0.25
+  2. Soft Static / Souffle doux: pink 0.6 + white 0.15
+  3. Deep Rumble / Grondement profond: brown 0.7 + rain 0.3
+- If a saved mix contains a sound that is now locked (for example after a refund), the free part plays and the locked sound shows its lock.
+- The last played mix (or the last free-form mix) is stored as `lastMix` for the widget.
+
+**Store screen:**
+- Lists the packs with localized prices from StoreKit (`Product.displayPrice`), the bundle with the saving it offers, and Restore purchases.
+- Preview: plays a locked sound alone for 10 s (fade in and out over 1 s), pausing and then resuming the current mix.
+- The bundle is hidden once you own every pack. Non-consumables have no upgrade pricing, so if you already own some packs the bundle stays at full price; the screen says so plainly.
+- Entitlements are cached in App Group defaults, so launch and the widget work offline straight away. StoreKit stays the source of truth.
+
+**Lock screen / Control Center:**
+- `MPNowPlayingInfoCenter`: title = mix name or "Custom mix"; artist = sound names ("Rain · Brown noise"); album = display name; artwork = app artwork. With a timer running, `playbackDuration` and elapsed time show the countdown.
+- `MPRemoteCommandCenter`: play, pause, togglePlayPause. Everything else is disabled.
+
+**Widget** (small and medium, interactive):
+- Buttons use `PlayMixIntent: AudioPlaybackIntent`. The system runs that intent in the app's process, starting the app in the background, so sound starts with no UI.
+- The configuration (`AppIntentConfiguration`) picks "Last mix" (the default) or a specific favorite mix (`MixEntity`).
+- The medium widget shows the last mix plus up to 3 favorites, and a stop button while playing.
+- Bonus at almost no cost: an App Shortcut, "Play my last mix in Sleepknoiz", for Siri and Spotlight.
+
+**Settings:**
+- Appearance: Dark (default) or System.
+- Language: follows the system, with a link to iOS Settings for this app.
+- About (version, short manifesto).
+- Sound credits: built from `SOUND_LICENSES.md`, which is bundled as a resource and parsed by `LicenseTable`.
+- Privacy (text from `PRIVACY.md`).
+- Restore purchases.
+
+## 6. Catalog format (`Sleepknoiz/Resources/Catalog.json`)
+
+```json
+{
+  "version": 1,
+  "packs": [
+    { "id": "free",      "nameKey": "pack.free",      "symbol": "gift",           "productID": null },
+    { "id": "rainstorm", "nameKey": "pack.rainstorm", "symbol": "cloud.bolt.rain", "productID": "$PREFIX.sleepknoiz.pack.rainstorm" }
+  ],
+  "bundle": { "productID": "$PREFIX.sleepknoiz.pack.all", "nameKey": "pack.all",
+              "includes": ["rainstorm", "nature", "home", "baby"] },
+  "sounds": [
+    { "id": "white", "nameKey": "sound.white", "symbol": "waveform",  "source": { "generated": "white" }, "pack": "free" },
+    { "id": "rain",  "nameKey": "sound.rain",  "symbol": "cloud.rain", "source": { "file": "rain.m4a" },   "pack": "free" }
+  ]
+}
+```
+
+- **Free or paid** comes from the pack: `productID == null` means free. There is one source of truth, so the two can never disagree.
+- **Localized names**: `nameKey` is looked up in `Localizable.xcstrings`. A test fails if any key lacks an `en` or `fr` value.
+- Other catalog tests: ids are unique; every file exists in the bundle; every SF Symbol exists on iOS 17; every pack has at least one sound; the bundle covers every paid pack; the free pack has exactly 4 sounds.
+- `$PREFIX` is a literal placeholder. It is replaced once, when you choose the prefix.
+
+### Proposed sounds (names in EN / FR, provisional icons)
+
+| Pack | id | EN | FR | Source |
+|---|---|---|---|---|
+| Free | white | White noise | Bruit blanc | generated |
+| Free | pink | Pink noise | Bruit rose | generated |
+| Free | brown | Brown noise | Bruit brun | generated |
+| Free | rain | Rain | Pluie | file |
+| Rain & Storm / Pluie et orage | heavy-rain, rain-roof, rain-tent, thunder, rain-window | Heavy rain, Rain on a roof, Rain on a tent, Thunder, Rain on a window | Pluie battante, Pluie sur le toit, Pluie sur la tente, Tonnerre, Pluie sur la vitre | files |
+| Nature / Nature | forest, birds-dawn, river, ocean, wind, crickets | Forest, Birds at dawn, River, Ocean waves, Wind, Crickets at night | Forêt, Oiseaux à l'aube, Rivière, Vagues, Vent, Grillons la nuit | files |
+| Home / Maison | fan, air-con, dryer, fireplace, clock | Fan, Air conditioner, Dryer, Crackling fire, Clock ticking | Ventilateur, Climatiseur, Sèche-linge, Feu de cheminée, Tic-tac | files |
+| Baby / Bébé | heartbeat, shush, hum | Heartbeat, Shushing, Gentle hum | Battements de cœur, Chut, Ronronnement doux | files |
+
+## 7. Product IDs and the StoreKit configuration
+
+| Product | ID (proposal) | Type | Family Sharing |
+|---|---|---|---|
+| Rain & Storm | `<prefix>.sleepknoiz.pack.rainstorm` | Non-consumable | On |
+| Nature | `<prefix>.sleepknoiz.pack.nature` | Non-consumable | On |
+| Home | `<prefix>.sleepknoiz.pack.home` | Non-consumable | On |
+| Baby | `<prefix>.sleepknoiz.pack.baby` | Non-consumable | On |
+| All packs | `<prefix>.sleepknoiz.pack.all` | Non-consumable | On |
+
+The `Products.storekit` file holds all five, with en and fr display names and descriptions, and is set as the scheme's StoreKit configuration. ⚠️ Once a product ID is created in App Store Connect it can never be renamed or reused, which is why the IDs must be final before step 12.
+
+- Bundle IDs: app `<prefix>.sleepknoiz`, widget `<prefix>.sleepknoiz.widget`.
+- App Group: `group.<prefix>.sleepknoiz`. It is needed: the widget reads the mixes, the last mix and the cached entitlements from it.
+
+## 8. Localization
+
+- `Localizable.xcstrings` (app and widget), `InfoPlist.xcstrings` (display name, if it ever needs translating) and the StoreKit localizations, all in en and fr from day one.
+- No user-facing literal strings. SwiftUI `Text("key")` and `String(localized:)` only, with dotted keys (`sounds.grid.title`).
+- A unit test parses the xcstrings JSON and fails if any key lacks `fr` or is still in the `new` / `needs_review` state.
+
+## 9. Licenses and the release gate
+
+- `docs/SOUND_LICENSES.md` is a table: app name | file | source site | original URL | author | license.
+- Allowed licenses: `CC0` (Freesound), `Pixabay Content License`, `Sonniss GDC (royalty-free)`. `Placeholder` is allowed **in Debug only**.
+- Build phase `check-sound-licenses.sh` (app target, runs before Copy Bundle Resources) fails the build if:
+  - a file in `Resources/Sounds/` has no row in the table;
+  - a row's license is not on the allow-list, or its URL or author is empty;
+  - the configuration is Release and any row is `Placeholder`. **This stops you from shipping placeholders.**
+- The unit test `LicenseCheckTests` (app-hosted) runs the same comparison against the built bundle and `Catalog.json`, using the Swift `LicenseTable` parser that also drives the Settings credits screen.
+
+## 10. Quality
+
+- **Tests** (Swift Testing, `import Testing`):
+  - Core package: MixerState, SleepTimer and fade, catalog and lock state, Entitlements, LicenseTable, NoiseGenerator, LoopCrossfader, MixStore round-trip.
+  - App target: license check against the bundle, xcstrings completeness, StoreKitTest purchase / restore / refund / family-shared flows.
+- **Accessibility:**
+  - Dynamic Type everywhere (system text styles, `@ScaledMetric` for tile sizes).
+  - VoiceOver: a tile reads as "Rain, playing, volume 70 percent", and volume is adjustable with swipe up and down. A locked tile reads as "Thunder, locked, in Rain & Storm pack".
+  - Reduce Motion and Reduce Transparency are respected. Contrast is at least 4.5:1 for text.
+  - Every control is at least 44 pt.
+- **Privacy:**
+  - `PrivacyInfo.xcprivacy` in the app and in the widget: no tracking, no collected data types. Required-reason APIs: UserDefaults (`CA92.1`, plus `1C8F.1` for the App Group).
+  - `docs/PRIVACY.md`.
+  - `ITSAppUsesNonExemptEncryption = NO`.
+
+## 11. Visual design and motion
+
+**About Motion.dev and 21st.dev:** both are web libraries (React / JavaScript and Tailwind). They cannot run in a native SwiftUI app, and the brief rules out web views and third-party code. I will apply their principles (spring physics, staggered reveals, shared-element transitions, restraint) with native SwiftUI motion, which is what premium iOS apps use:
+- `spring(duration:bounce:)` springs;
+- `PhaseAnimator` and `KeyframeAnimator` (iOS 17);
+- `matchedGeometryEffect` (tile → mixer);
+- `symbolEffect` (pulse or variable color on the playing icon);
+- `sensoryFeedback` haptics;
+- `TimelineView` + `Canvas` for a slow ambient background that pauses when it is off screen or when Reduce Motion is on.
+
+**UI UX Pro Max** guides the design system and the pre-delivery checklist. I'll save its output to `design-system/sleepknoiz/MASTER.md` once you pick a direction.
+
+**Motion rules:**
+- 150–300 ms for UI and up to 600 ms for ambient changes.
+- Springs, not linear easing. Exits are faster than entrances.
+- Nothing pulses unless it is playing.
+- Haptics on toggle, limit reached and purchase success.
+- Reduce Motion → crossfades only.
+
+**Typography:** system fonts. SF Pro Rounded for UI, New York (serif) for display titles. Premium, free, perfect Dynamic Type support, zero bytes added. (Custom Google fonts like Lora or Raleway are possible but add size and need `relativeTo:` scaling for Dynamic Type.)
+
+**Three directions to choose from** (all dark by default, original art, no imagery from any band):
+
+| | A. Ember (recommended) | B. Midnight Ink | C. Moonstone |
+|---|---|---|---|
+| Idea | Warm, low blue light: a candle in a dark room | Classic deep night sky | Quiet OLED black, almost monochrome |
+| Background | #0E0B09 warm black → #1A1410 | #0B1020 navy → #131936 | #000000 → #0D0D0F |
+| Surfaces | #1F1813, 1 px border rgba(255,220,180,0.08) | #192134, border rgba(255,255,255,0.08) | #141416, border rgba(255,255,255,0.06) |
+| Accent | Amber #E8A25C, glow #F2C38B | Indigo #6366F1 + amber #D97706 for the timer | Pale moon #D8DEE9, accent #9FB4C7 |
+| Text | #F4ECE4 / secondary #B8A99A | #FFFFFF / #94A3B8 | #ECEFF4 / #8A8F98 |
+| Why | Warm light is kinder to eyes and sleep at night. Distinctive: most sleep apps are blue-violet | Familiar "sleep app" look (the skill's default); safe but generic | Most minimal, saves the most battery on OLED, very "Apple" |
+
+## 12. Decisions needed before coding
+
+1. **Bundle ID prefix** (for example `com.yourname`), and your Apple **Team ID** (or I leave `DEVELOPMENT_TEAM` empty for you to set in Xcode).
+2. **Product IDs:** approve the scheme in §7.
+3. **Pack names** (EN / FR in §6) and **prices**. Proposal: packs $1.99 each (Baby $0.99), bundle $4.99 (saves 28% against $6.96). Alternative: packs $2.99 (Baby $1.99), bundle $6.99.
+4. **Visual direction:** A, B or C (§11).
+5. **Project setup:** a native `.xcodeproj` with synchronized folders (recommended, no tool needed), or XcodeGen (installed on your Mac, but it adds a build-time tool).
+6. **Git:** one commit per step on a `v1` branch, merged to `main` when you approve (recommended), or straight to `main`.
+
+## 13. Progress and session handoff
+
+**Protocol for each session** (so `/clear` is safe between steps):
+1. Read `CLAUDE.md` → this section → only the parts of the plan the current step needs.
+2. Do **one** step: build, test, commit.
+3. Tick the box below. Add a 1–3 line note (decisions, gotchas, measured numbers). Commit.
+4. Give the three-line device test summary and suggest `/clear`.
+
+| # | Step | Status | Notes |
+|---|---|---|---|
+| 1 | docs/PLAN.md | ✅ draft, awaiting approval | |
+| 2 | Xcode project, widget target, App Group, .storekit, xcconfig, Kit package; build passes | ☐ | |
+| 3 | README.md (build, add a sound, App Store Connect IAP setup) | ☐ | |
+| 4 | Generated noises (DSP + tests) | ☐ | |
+| 5 | Playback engine + background audio session | ☐ | |
+| 6 | Sound grid + design system | ☐ | |
+| 7 | Mixer (max 5, volumes, master) | ☐ | |
+| 8 | Sleep timer with fade-out | ☐ | |
+| 9 | Lock screen / Control Center | ☐ | |
+| 10 | Saved mixes + 3 built-ins | ☐ | |
+| 11 | Catalog + lock state (full catalog, placeholders, SOUND_LICENSES.md) | ☐ | |
+| 12 | StoreKit store + 10 s previews | ☐ | |
+| 13 | Widget + App Intents | ☐ | |
+| 14 | Settings + credits + privacy | ☐ | |
+| 15 | License check (build gate + test), CPU measurement, audio size report | ☐ | |
+
+**Decision log** (append, newest last):
+- 2026-12-07: native SwiftUI motion instead of Motion.dev / 21st.dev (web-only). System fonts. Catalog in JSON, with free/paid derived from the pack.
