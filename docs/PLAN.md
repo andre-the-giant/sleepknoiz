@@ -297,7 +297,7 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 | 2 | Xcode project, widget target, App Group, .storekit, xcconfig, Kit package; build passes | ✅ | Hand-written objectVersion 77 project (synced folders). `xcodebuild test` passes on the iPhone 17 simulator; `swift test` passes in the package. |
 | 3 | README.md (build, add a sound, App Store Connect IAP setup) | ✅ | |
 | 4 | Generated noises (DSP + tests) | ✅ | Slopes measured 250 Hz–4 kHz with Goertzel; all colors at −18 dBFS RMS. 18 package tests, ~5 s. |
-| 5 | Playback engine + background audio session | ☐ | |
+| 5 | Playback engine + background audio session | ✅ | 300 ms fade-in, 200 ms fade-out, 150 ms pause fade. Temporary sound-check screen (3 noises) until step 6. 10 app tests incl. a real-engine smoke test. |
 | 6 | Sound grid + design system | ☐ | |
 | 7 | Mixer (max 5, volumes, master) | ☐ | |
 | 8 | Sleep timer with fade-out | ☐ | |
@@ -317,3 +317,4 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 
 - 2026-12-07 (step 3): the app plist forces `UIUserInterfaceStyle = Dark` for now (no light flash at launch). Step 14 must remove it when the Dark / System appearance setting lands.
 - 2026-12-07 (step 4): noise is normalized to −18 dBFS RMS (0.125) for headroom with five sounds. The brown leak's corner is 20 Hz, computed from the sample rate. Filters are pre-warmed in `init`, so the first buffer is already at full level. The drift test checks the 10-minute mean, the worst 10 s mean (< 0.05) and the level at start against the end, because 1/f noise legitimately wanders a little over 10 s.
+- 2026-12-07 (step 5): `AudioEngineService` and `SoundSource` live in the core package (no AVFoundation), so fakes need no app code. `LoopBufferLoader` reads in chunks until EOF: a single `AVAudioFile.read(into:)` returned 136 frames short in a test. The engine pauses as soon as no sound is left and releases the session after 60 s idle. A configuration change or media reset rebuilds the graph and restores every sound at its volume. `PlayerModel` is minimal for now; step 7 moves the rules into `MixerState`.

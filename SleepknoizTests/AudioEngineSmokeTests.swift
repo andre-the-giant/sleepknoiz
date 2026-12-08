@@ -1,0 +1,62 @@
+import AVFoundation
+import Foundation
+import SleepknoizCore
+import Testing
+@testable import Sleepknoiz
+
+/// Drives the real AVAudioEngine in the simulator: generated noise and a decoded file.
+@MainActor
+@Suite(.serialized)
+struct AudioEngineSmokeTests {
+    private static func makeToneFile(seconds: Double = 2) throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appending(path: "smoke-\(UUID().uuidString).caf")
+        let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1)!
+        let file = try AVAudioFile(forWriting: url, settings: format.settings)
+        let frames = AVAudioFrameCount(44_100 * seconds)
+        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames)!
+        buffer.frameLength = frames
+        for i in 0..<Int(frames) {
+            buffer.floatChannelData![0][i] = 0.2 * sin(Float(i) * 0.05)
+        }
+        try file.write(from: buffer)
+        if #available(iOS 18, *) { file.close() }
+        return url
+    }
+
+    @Test func playsGeneratedNoiseAndAFile() async throws {
+        let tone = try Self.makeToneFile()
+        defer { try? FileManager.default.removeItem(at: tone) }
+        let engine = AVAudioEngineService(session: AudioSessionController()) { name in
+            name == "tone.caf" ? tone : nil
+        }
+
+        try await engine.start(soundID: "pink", source: .generated(.pink), volume: 0.5)
+        try await engine.start(soundID: "tone", source: .file("tone.caf"), volume: 0.5)
+        try await Task.sleep(for: .milliseconds(400))
+        engine.setVolume(0.2, for: "pink")
+        engine.setMasterVolume(0.8)
+        engine.pause()
+        try await Task.sleep(for: .milliseconds(250))
+        try engine.resume()
+        engine.stop(soundID: "pink")
+        try await Task.sleep(for: .milliseconds(300))
+        engine.stopAll()
+    }
+
+    @Test func missingFileThrows() async {
+        let engine = AVAudioEngineService(session: AudioSessionController()) { _ in nil }
+        await #expect(throws: AudioEngineError.fileNotFound("nope.m4a")) {
+            try await engine.start(soundID: "nope", source: .file("nope.m4a"), volume: 1)
+        }
+    }
+
+    @Test func loaderShortensTheLoopByTheCrossfade() async throws {
+        let tone = try Self.makeToneFile(seconds: 2)
+        defer { try? FileManager.default.removeItem(at: tone) }
+        let length = Int(try AVAudioFile(forReading: tone).length)
+        let fade = LoopCrossfader.fadeFrames(totalFrames: length, sampleRate: 44_100)
+        let buffer = try await LoopBufferLoader.load(url: tone)
+        #expect(fade > 0)
+        #expect(Int(buffer.frameLength) == length - fade)
+    }
+}
