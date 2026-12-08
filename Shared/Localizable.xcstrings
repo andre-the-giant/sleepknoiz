@@ -24,6 +24,57 @@
         }
       }
     },
+    "about.studio.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Web Squad is a small studio in Canada. We make simple, honest apps: no subscriptions, no ads, and no data collected."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Web Squad est un petit studio au Canada. Nous créons des apps simples et honnêtes : sans abonnement, sans publicité et sans collecte de données."
+          }
+        }
+      }
+    },
+    "about.studio.tagline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We develop apps with respect for your privacy. No tracking, ever."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous développons des apps qui respectent votre vie privée. Aucun pistage, jamais."
+          }
+        }
+      }
+    },
+    "about.studio.website.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens our website in Safari."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre notre site dans Safari."
+          }
+        }
+      }
+    },
     "about.version %@" : {
       "extractionState" : "manual",
       "localizations" : {

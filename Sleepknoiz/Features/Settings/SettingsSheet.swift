@@ -171,11 +171,44 @@ struct AboutView: View {
                     .foregroundStyle(Graphite.textSecondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 480)
+                studio
+                    .padding(.top, Theme.Space.lg)
             }
             .padding(Theme.Space.xl)
             .frame(maxWidth: .infinity)
         }
         .background(Graphite.background)
         .navigationTitle(Text("settings.about"))
+    }
+
+    static let website = URL(string: "https://yourwebsquad.com")!
+
+    /// The studio behind the app: logo, privacy promise, website.
+    private var studio: some View {
+        VStack(spacing: Theme.Space.sm) {
+            Image("YourWebSquadLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(height: 24)
+                .accessibilityLabel(Text(verbatim: "Your Web Squad"))
+            Text("about.studio.tagline")
+                .font(.ui(.body, weight: .medium))
+                .foregroundStyle(Graphite.textPrimary)
+            Text("about.studio.body")
+                .font(.ui(.footnote))
+                .foregroundStyle(Graphite.textSecondary)
+            Link(destination: Self.website) {
+                Label { Text(verbatim: "yourwebsquad.com") } icon: { Image(systemName: "arrow.up.right") }
+                    .font(.ui(.footnote, weight: .medium))
+            }
+            .accessibilityHint(Text("about.studio.website.hint"))
+        }
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(Theme.Space.lg)
+        .frame(maxWidth: 480)
+        .background(Graphite.surface, in: .rect(cornerRadius: Theme.Radius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
+            .strokeBorder(Theme.hairline, lineWidth: 1))
     }
 }
