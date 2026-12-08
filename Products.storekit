@@ -1,4 +1,14 @@
 {
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
   "identifier": "5F1E2D3C",
   "nonRenewingSubscriptions": [],
   "products": [
@@ -15,7 +25,7 @@
         {
           "description": "Cinq sons de pluie et d’orage.",
           "displayName": "Pluie et orage",
-          "locale": "fr"
+          "locale": "fr_FR"
         }
       ],
       "productID": "com.yourwebsquad.sleepknoiz.pack.rainstorm",
@@ -35,7 +45,7 @@
         {
           "description": "Six sons de forêt, d’eau et de nuit.",
           "displayName": "Nature",
-          "locale": "fr"
+          "locale": "fr_FR"
         }
       ],
       "productID": "com.yourwebsquad.sleepknoiz.pack.nature",
@@ -55,7 +65,7 @@
         {
           "description": "Cinq sons douillets de la maison.",
           "displayName": "Maison",
-          "locale": "fr"
+          "locale": "fr_FR"
         }
       ],
       "productID": "com.yourwebsquad.sleepknoiz.pack.home",
@@ -75,7 +85,7 @@
         {
           "description": "Trois sons doux pour apaiser les tout-petits.",
           "displayName": "Bébé",
-          "locale": "fr"
+          "locale": "fr_FR"
         }
       ],
       "productID": "com.yourwebsquad.sleepknoiz.pack.baby",
@@ -95,7 +105,7 @@
         {
           "description": "Les quatre packs à prix réduit.",
           "displayName": "Tous les packs",
-          "locale": "fr"
+          "locale": "fr_FR"
         }
       ],
       "productID": "com.yourwebsquad.sleepknoiz.pack.all",
@@ -106,11 +116,58 @@
   "settings": {
     "_failTransactionsEnabled": false,
     "_locale": "en_US",
-    "_storefront": "USA"
+    "_storefront": "USA",
+    "_storeKitErrors": [
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Load Products"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Purchase"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Verification"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "App Store Sync"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Subscription Status"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "App Transaction"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Manage Subscriptions Sheet"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Refund Request Sheet"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Offer Code Redeem Sheet"
+      }
+    ]
   },
   "subscriptionGroups": [],
   "version": {
-    "major": 4,
+    "major": 3,
     "minor": 0
   }
 }

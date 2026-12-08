@@ -9,31 +9,45 @@ import os
 final class AppModel {
     let catalog: SoundCatalog
     let player: PlayerModel
-    /// Packs the user owns. Step 12 fills this from StoreKit.
-    private(set) var unlockedPacks: Set<String> = []
+    let store: StoreModel
+    let preview: PreviewPlayer
+    /// The pack the store sheet opens at; non-nil shows the sheet.
+    var storeFocus: StoreFocus?
     private(set) var library: MixLibrary
     @ObservationIgnored private var nowPlaying: NowPlayingController?
     @ObservationIgnored private let mixStore: MixStore
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private let log = Logger(subsystem: "com.yourwebsquad.sleepknoiz", category: "AppModel")
 
-    init(bundle: Bundle = .main, mixStore: MixStore? = nil) {
+    struct StoreFocus: Identifiable, Equatable {
+        var packID: String?
+        var id: String { packID ?? "all" }
+    }
+
+    /// Packs the user owns (from StoreKit, cached for offline launch).
+    var unlockedPacks: Set<String> { store.unlockedPacks }
+
+    init(bundle: Bundle = .main, mixStore: MixStore? = nil, purchases: PurchaseService? = nil,
+         defaults: UserDefaults = AppGroup.defaults) {
         catalog = Self.loadCatalog(from: bundle)
-        let store = mixStore ?? MixStore(fileURL: MixStore.defaultURL(appGroupContainer: AppGroup.containerURL))
-        self.mixStore = store
+        let mixFile = mixStore ?? MixStore(fileURL: MixStore.defaultURL(appGroupContainer: AppGroup.containerURL))
+        self.mixStore = mixFile
         do {
-            library = try store.load()
+            library = try mixFile.load()
         } catch {
             Logger(subsystem: "com.yourwebsquad.sleepknoiz", category: "AppModel")
                 .error("Mixes file is damaged, starting fresh: \(error.localizedDescription)")
             library = MixLibrary()
         }
         let session = AudioSessionController()
-        let engine = AVAudioEngineService(session: session) { fileName in
+        let resolveFile: (String) -> URL? = { fileName in
             bundle.url(forResource: fileName, withExtension: nil)
                 ?? bundle.url(forResource: fileName, withExtension: nil, subdirectory: "Sounds")
         }
+        let engine = AVAudioEngineService(session: session, resolveFile: resolveFile)
         player = PlayerModel(engine: engine)
+        store = StoreModel(service: purchases ?? StoreKitPurchaseService(), catalog: catalog, defaults: defaults)
+        preview = PreviewPlayer(session: session, player: player, resolveFile: resolveFile)
         nowPlaying = NowPlayingController(
             onPlay: { [weak self] in self?.player.play() },
             onPause: { [weak self] in self?.player.pause() },
@@ -41,6 +55,23 @@ final class AppModel {
         )
         observeNowPlaying()
         observeLastMix()
+        observeEntitlements()
+    }
+
+    func openStore(at packID: String? = nil) {
+        storeFocus = StoreFocus(packID: packID)
+    }
+
+    /// After a refund or a revoked Family Sharing purchase, sounds that became locked stop.
+    private func observeEntitlements() {
+        let unlocked = withObservationTracking {
+            store.unlockedPacks
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.observeEntitlements() }
+        }
+        for id in player.mixer.soundIDs where catalog.isLocked(id, unlockedPacks: unlocked) {
+            player.remove(id)
+        }
     }
 
     // MARK: - Mixes

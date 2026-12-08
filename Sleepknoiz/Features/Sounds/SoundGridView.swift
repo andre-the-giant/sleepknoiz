@@ -42,6 +42,7 @@ struct SoundGridView: View {
         .animation(Motion.state(reduceMotion: reduceMotion), value: player.mixer.isEmpty)
         .animation(Motion.state(reduceMotion: reduceMotion), value: showLimit)
         .sheet(isPresented: $showMixer) { MixerSheet() }
+        .sheet(item: Bindable(app).storeFocus) { focus in StoreSheet(focusPackID: focus.packID) }
         .sensoryFeedback(.warning, trigger: player.limitReachedCount)
         .task(id: player.limitReachedCount) {
             guard player.limitReachedCount > 0 else { return }
@@ -53,6 +54,25 @@ struct SoundGridView: View {
     }
 
     private var header: some View {
+        HStack(alignment: .top) {
+            greeting
+            Spacer()
+            Button {
+                app.openStore()
+            } label: {
+                Image(systemName: "bag")
+                    .font(.ui(.body, weight: .semibold))
+                    .foregroundStyle(Ember.textSecondary)
+                    .frame(width: 44, height: 44)
+                    .background(Ember.surface, in: .circle)
+                    .overlay(Circle().strokeBorder(Theme.hairline, lineWidth: 1))
+            }
+            .buttonStyle(.pressable)
+            .accessibilityLabel(Text("store.title"))
+        }
+    }
+
+    private var greeting: some View {
         VStack(alignment: .leading, spacing: Theme.Space.xs) {
             TimelineView(.everyMinute) { context in
                 Text(Greeting(date: context.date).key)
@@ -79,15 +99,22 @@ struct SoundGridView: View {
                 Text(LocalizedStringKey(pack.nameKey))
                     .font(.display(.title3))
                     .foregroundStyle(Ember.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 if locked {
-                    Label("pack.header.locked", systemImage: "lock.fill")
-                        .font(.ui(.caption, weight: .medium))
-                        .foregroundStyle(Theme.textTertiary)
+                    Button {
+                        app.openStore(at: pack.id)
+                    } label: {
+                        Label("pack.header.unlock", systemImage: "lock.open.fill")
+                            .font(.ui(.footnote, weight: .semibold))
+                            .foregroundStyle(Ember.accent)
+                            .padding(.horizontal, Theme.Space.sm)
+                            .frame(minHeight: 44)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.pressable)
                 }
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
 
             LazyVGrid(columns: [GridItem(.adaptive(minimum: tileMinWidth), spacing: Theme.Space.sm)],
                       spacing: Theme.Space.sm) {
@@ -100,7 +127,10 @@ struct SoundGridView: View {
                             player.setVolume(volume + delta, for: sound.id)
                         }
                     ) {
-                        guard !locked else { return }
+                        guard !locked else {
+                            app.openStore(at: pack.id)
+                            return
+                        }
                         Task { await player.toggle(sound.id, source: sound.source) }
                     }
                     .contextMenu {
