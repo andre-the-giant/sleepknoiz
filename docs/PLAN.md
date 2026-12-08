@@ -1,6 +1,6 @@
 # Sleepknoiz — v1 plan
 
-Status: **DRAFT, waiting for approval.** Open decisions are in §12. Progress is tracked in §13. Read that section first when you start a new session.
+Status: **APPROVED 2026-12-07.** Decisions are in §12. Progress is tracked in §13. Read that section first when you start a new session.
 
 ---
 
@@ -167,9 +167,9 @@ Plain SwiftUI with small `@Observable` models on `@MainActor`, wired together by
   "version": 1,
   "packs": [
     { "id": "free",      "nameKey": "pack.free",      "symbol": "gift",           "productID": null },
-    { "id": "rainstorm", "nameKey": "pack.rainstorm", "symbol": "cloud.bolt.rain", "productID": "$PREFIX.sleepknoiz.pack.rainstorm" }
+    { "id": "rainstorm", "nameKey": "pack.rainstorm", "symbol": "cloud.bolt.rain", "productID": "com.yourwebsquad.sleepknoiz.pack.rainstorm" }
   ],
-  "bundle": { "productID": "$PREFIX.sleepknoiz.pack.all", "nameKey": "pack.all",
+  "bundle": { "productID": "com.yourwebsquad.sleepknoiz.pack.all", "nameKey": "pack.all",
               "includes": ["rainstorm", "nature", "home", "baby"] },
   "sounds": [
     { "id": "white", "nameKey": "sound.white", "symbol": "waveform",  "source": { "generated": "white" }, "pack": "free" },
@@ -181,7 +181,6 @@ Plain SwiftUI with small `@Observable` models on `@MainActor`, wired together by
 - **Free or paid** comes from the pack: `productID == null` means free. There is one source of truth, so the two can never disagree.
 - **Localized names**: `nameKey` is looked up in `Localizable.xcstrings`. A test fails if any key lacks an `en` or `fr` value.
 - Other catalog tests: ids are unique; every file exists in the bundle; every SF Symbol exists on iOS 17; every pack has at least one sound; the bundle covers every paid pack; the free pack has exactly 4 sounds.
-- `$PREFIX` is a literal placeholder. It is replaced once, when you choose the prefix.
 
 ### Proposed sounds (names in EN / FR, provisional icons)
 
@@ -200,16 +199,16 @@ Plain SwiftUI with small `@Observable` models on `@MainActor`, wired together by
 
 | Product | ID (proposal) | Type | Family Sharing |
 |---|---|---|---|
-| Rain & Storm | `<prefix>.sleepknoiz.pack.rainstorm` | Non-consumable | On |
-| Nature | `<prefix>.sleepknoiz.pack.nature` | Non-consumable | On |
-| Home | `<prefix>.sleepknoiz.pack.home` | Non-consumable | On |
-| Baby | `<prefix>.sleepknoiz.pack.baby` | Non-consumable | On |
-| All packs | `<prefix>.sleepknoiz.pack.all` | Non-consumable | On |
+| Rain & Storm | `com.yourwebsquad.sleepknoiz.pack.rainstorm` | Non-consumable | On |
+| Nature | `com.yourwebsquad.sleepknoiz.pack.nature` | Non-consumable | On |
+| Home | `com.yourwebsquad.sleepknoiz.pack.home` | Non-consumable | On |
+| Baby | `com.yourwebsquad.sleepknoiz.pack.baby` | Non-consumable | On |
+| All packs | `com.yourwebsquad.sleepknoiz.pack.all` | Non-consumable | On |
 
 The `Products.storekit` file holds all five, with en and fr display names and descriptions, and is set as the scheme's StoreKit configuration. ⚠️ Once a product ID is created in App Store Connect it can never be renamed or reused, which is why the IDs must be final before step 12.
 
-- Bundle IDs: app `<prefix>.sleepknoiz`, widget `<prefix>.sleepknoiz.widget`.
-- App Group: `group.<prefix>.sleepknoiz`. It is needed: the widget reads the mixes, the last mix and the cached entitlements from it.
+- Bundle IDs: app `com.yourwebsquad.sleepknoiz`, widget `com.yourwebsquad.sleepknoiz.widget`.
+- App Group: `group.com.yourwebsquad.sleepknoiz`. It is needed: the widget reads the mixes, the last mix and the cached entitlements from it.
 
 ## 8. Localization
 
@@ -274,14 +273,15 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 | Text | #F4ECE4 / secondary #B8A99A | #FFFFFF / #94A3B8 | #ECEFF4 / #8A8F98 |
 | Why | Warm light is kinder to eyes and sleep at night. Distinctive: most sleep apps are blue-violet | Familiar "sleep app" look (the skill's default); safe but generic | Most minimal, saves the most battery on OLED, very "Apple" |
 
-## 12. Decisions needed before coding
+## 12. Decisions (approved 2026-12-07)
 
-1. **Bundle ID prefix** (for example `com.yourname`), and your Apple **Team ID** (or I leave `DEVELOPMENT_TEAM` empty for you to set in Xcode).
-2. **Product IDs:** approve the scheme in §7.
-3. **Pack names** (EN / FR in §6) and **prices**. Proposal: packs $1.99 each (Baby $0.99), bundle $4.99 (saves 28% against $6.96). Alternative: packs $2.99 (Baby $1.99), bundle $6.99.
-4. **Visual direction:** A, B or C (§11).
-5. **Project setup:** a native `.xcodeproj` with synchronized folders (recommended, no tool needed), or XcodeGen (installed on your Mac, but it adds a build-time tool).
-6. **Git:** one commit per step on a `v1` branch, merged to `main` when you approve (recommended), or straight to `main`.
+1. Bundle ID prefix **`com.yourwebsquad`**. Team **Your Web Squad LTD**, Team ID **`G3W725JXPX`** (set as `DEVELOPMENT_TEAM` in `Config/Base.xcconfig`).
+2. Product IDs as listed in §7.
+3. Pack names as listed in §6. Prices: packs **$1.99** (Baby **$0.99**), bundle **$4.99**.
+4. Visual direction **A. Ember**. The bar is **premium, not cheap**: run the UI UX Pro Max pro-rules checklist on every screen.
+5. Native `.xcodeproj` with synchronized folders, no XcodeGen.
+6. Git: commit **directly on `main`** after each step.
+7. The user delegated the remaining choices to the recommendations in this plan. Make reasonable calls without asking and record them in the decision log below.
 
 ## 13. Progress and session handoff
 
@@ -293,7 +293,7 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 
 | # | Step | Status | Notes |
 |---|---|---|---|
-| 1 | docs/PLAN.md | ✅ draft, awaiting approval | |
+| 1 | docs/PLAN.md | ✅ approved | |
 | 2 | Xcode project, widget target, App Group, .storekit, xcconfig, Kit package; build passes | ☐ | |
 | 3 | README.md (build, add a sound, App Store Connect IAP setup) | ☐ | |
 | 4 | Generated noises (DSP + tests) | ☐ | |
@@ -311,3 +311,4 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 
 **Decision log** (append, newest last):
 - 2026-12-07: native SwiftUI motion instead of Motion.dev / 21st.dev (web-only). System fonts. Catalog in JSON, with free/paid derived from the pack.
+- 2026-12-07: approved. Prefix com.yourwebsquad, Team G3W725JXPX, prices 1.99/0.99/4.99, Ember, native xcodeproj, commits on main.
