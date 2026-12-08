@@ -14,6 +14,7 @@ struct SoundGridView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Space.xl) {
                 header
+                MixesCarousel()
                 ForEach(app.catalog.packs) { pack in
                     section(for: pack)
                 }

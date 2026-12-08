@@ -47,7 +47,9 @@ struct MixerSheet: View {
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: Theme.Space.xxs) {
-                Text("mixer.title")
+                Group {
+                    if let mix = player.activeMix { Text(verbatim: mix.displayName) } else { Text("mixer.title") }
+                }
                     .font(.display(.title2))
                     .foregroundStyle(Ember.textPrimary)
                     .accessibilityAddTraits(.isHeader)
@@ -57,6 +59,7 @@ struct MixerSheet: View {
                     .contentTransition(.numericText())
             }
             Spacer()
+            SaveMixButton()
             Button("common.done") { dismiss() }
                 .font(.ui(.body, weight: .semibold))
                 .foregroundStyle(Ember.accent)

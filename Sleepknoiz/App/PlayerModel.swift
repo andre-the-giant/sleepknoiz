@@ -14,6 +14,8 @@ final class PlayerModel {
     private(set) var limitReachedCount = 0
     /// `nil` means "play until I stop".
     private(set) var timer: SleepTimer?
+    /// The saved mix that was last loaded, if any.
+    private(set) var loadedMix: Mix?
 
     @ObservationIgnored private let engine: AudioEngineService
     @ObservationIgnored private let now: () -> ContinuousClock.Instant
@@ -36,6 +38,37 @@ final class PlayerModel {
     /// Active sounds and their volumes.
     var volumes: [String: Float] {
         Dictionary(uniqueKeysWithValues: mixer.items.map { ($0.soundID, $0.volume) })
+    }
+
+    /// The loaded mix, as long as the same sounds are still playing (volumes may differ).
+    var activeMix: Mix? {
+        guard let loadedMix, !mixer.isEmpty, Set(loadedMix.soundIDs) == Set(mixer.soundIDs) else { return nil }
+        return loadedMix
+    }
+
+    /// Replaces the mix. `source` returns `nil` for sounds that cannot play (locked, unknown):
+    /// they are skipped and the rest plays. A running sleep timer keeps going.
+    func play(_ mix: Mix, source: (String) -> SoundSource?) async {
+        engine.stopAll()
+        mixer.removeAll()
+        setMasterVolume(mix.masterVolume)
+        loadedMix = mix
+        for item in mix.mixerState.items {
+            guard let itemSource = source(item.soundID) else { continue }
+            await add(item.soundID, source: itemSource, volume: item.volume)
+        }
+        if mixer.isEmpty {
+            isPlaying = false
+            setTimer(nil)
+        } else if let current = timer, current.isPaused {
+            timer?.resume(at: now())
+            runTimer()
+        }
+    }
+
+    /// Names the current sounds after a mix that was just saved from them.
+    func adopt(_ mix: Mix) {
+        loadedMix = mix
     }
 
     func isActive(_ soundID: String) -> Bool {
