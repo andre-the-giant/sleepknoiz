@@ -12,6 +12,8 @@ struct SoundTile: View {
 
     let sound: Sound
     let state: State
+    /// VoiceOver swipe up / down on an active tile changes its volume by this step.
+    var onAdjust: ((Float) -> Void)?
     let action: () -> Void
 
     @ScaledMetric(relativeTo: .subheadline) private var minHeight: CGFloat = 112
@@ -81,6 +83,14 @@ struct SoundTile: View {
         .accessibilityValue(accessibilityValue)
         .accessibilityHint(isLocked ? Text("tile.a11y.hint.locked") : Text(""))
         .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAdjustableAction { direction in
+            guard isOn, let onAdjust else { return }
+            switch direction {
+            case .increment: onAdjust(0.1)
+            case .decrement: onAdjust(-0.1)
+            @unknown default: break
+            }
+        }
     }
 
     private var icon: some View {

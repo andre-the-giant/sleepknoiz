@@ -4,16 +4,14 @@ import SleepknoizCore
 import os
 
 /// What is playing, and the only object that talks to the audio engine.
-///
-/// Step 7 moves the rules (at most five sounds, volumes) into the pure `MixerState`.
+/// The rules live in the pure `MixerState`; this model applies them to the engine.
 @MainActor
 @Observable
 final class PlayerModel {
-    static let defaultVolume: Float = 0.7
-
-    /// Active sounds and their volumes, whether playing or paused.
-    private(set) var volumes: [String: Float] = [:]
+    private(set) var mixer = MixerState()
     private(set) var isPlaying = false
+    /// Goes up each time a sixth sound is refused, so the UI can react.
+    private(set) var limitReachedCount = 0
 
     @ObservationIgnored private let engine: AudioEngineService
     @ObservationIgnored private var eventsTask: Task<Void, Never>?
@@ -29,27 +27,61 @@ final class PlayerModel {
         }
     }
 
+    /// Active sounds and their volumes.
+    var volumes: [String: Float] {
+        Dictionary(uniqueKeysWithValues: mixer.items.map { ($0.soundID, $0.volume) })
+    }
+
     func isActive(_ soundID: String) -> Bool {
-        volumes[soundID] != nil
+        mixer.contains(soundID)
     }
 
     /// Plays the sound, or stops it if it is already in the mix.
     func toggle(_ soundID: String, source: SoundSource) async {
-        if isActive(soundID) {
-            volumes[soundID] = nil
-            engine.stop(soundID: soundID)
-            if volumes.isEmpty { isPlaying = false }
-            return
+        if mixer.contains(soundID) {
+            remove(soundID)
+        } else {
+            await add(soundID, source: source)
         }
-        volumes[soundID] = Self.defaultVolume
+    }
+
+    /// Adds a sound to the mix. Refused politely when five are already playing.
+    @discardableResult
+    func add(_ soundID: String, source: SoundSource, volume: Float = MixerState.defaultVolume) async -> MixerState.AddResult {
+        let result = mixer.add(soundID, volume: volume)
+        switch result {
+        case .alreadyActive:
+            return result
+        case .limitReached:
+            limitReachedCount += 1
+            return result
+        case .added:
+            break
+        }
         isPlaying = true
         do {
-            try await engine.start(soundID: soundID, source: source, volume: Self.defaultVolume)
+            try await engine.start(soundID: soundID, source: source, volume: mixer.volume(for: soundID) ?? volume)
         } catch {
             log.error("Could not start \(soundID): \(error.localizedDescription)")
-            volumes[soundID] = nil
-            if volumes.isEmpty { isPlaying = false }
+            mixer.remove(soundID)
+            if mixer.isEmpty { isPlaying = false }
         }
+        return result
+    }
+
+    func remove(_ soundID: String) {
+        guard mixer.remove(soundID) else { return }
+        engine.stop(soundID: soundID)
+        if mixer.isEmpty { isPlaying = false }
+    }
+
+    func setVolume(_ volume: Float, for soundID: String) {
+        guard let applied = mixer.setVolume(volume, for: soundID) else { return }
+        engine.setVolume(applied, for: soundID)
+    }
+
+    func setMasterVolume(_ volume: Float) {
+        engine.setMasterVolume(mixer.setMasterVolume(volume))
     }
 
     /// Pauses or resumes the whole mix.
@@ -57,7 +89,7 @@ final class PlayerModel {
         if isPlaying {
             engine.pause()
             isPlaying = false
-        } else if !volumes.isEmpty {
+        } else if !mixer.isEmpty {
             do {
                 try engine.resume()
                 isPlaying = true
@@ -69,14 +101,14 @@ final class PlayerModel {
 
     func stopAll() {
         engine.stopAll()
-        volumes.removeAll()
+        mixer.removeAll()
         isPlaying = false
     }
 
     private func handle(_ event: AudioEngineEvent) {
         switch event {
         case .interrupted, .routeLost: isPlaying = false
-        case .resumed: isPlaying = !volumes.isEmpty
+        case .resumed: isPlaying = !mixer.isEmpty
         case .mediaReset: break
         }
     }

@@ -2,36 +2,42 @@ import SleepknoizCore
 import SwiftUI
 
 /// The bar at the bottom while a mix is active: what is in it, play / pause, stop.
-/// Step 7 makes it open the mixer.
+/// Tapping it opens the mixer.
 struct MiniPlayer: View {
     @Environment(AppModel.self) private var app
     @Environment(PlayerModel.self) private var player
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @ScaledMetric(relativeTo: .body) private var chip: CGFloat = 30
+    let openMixer: () -> Void
 
     private var activeSounds: [Sound] {
-        app.catalog.catalog.sounds.filter { player.volumes[$0.id] != nil }
+        player.mixer.soundIDs.compactMap(app.catalog.sound(id:))
     }
 
     var body: some View {
         HStack(spacing: Theme.Space.sm) {
-            HStack(spacing: -Theme.Space.xs) {
-                ForEach(activeSounds.prefix(5)) { sound in
-                    Image(systemName: sound.symbol)
-                        .font(.ui(.caption, weight: .semibold))
-                        .foregroundStyle(Ember.accent)
-                        .frame(width: chip, height: chip)
-                        .background(Theme.surfaceRaised, in: .circle)
-                        .overlay(Circle().strokeBorder(Ember.surface, lineWidth: 2))
+            Button(action: openMixer) {
+                HStack(spacing: Theme.Space.sm) {
+                    chips
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(names)
+                            .font(.ui(.subheadline, weight: .medium))
+                            .foregroundStyle(Ember.textPrimary)
+                            .lineLimit(1)
+                        Label("miniplayer.open", systemImage: "chevron.up")
+                            .labelStyle(.titleAndIcon)
+                            .font(.ui(.caption))
+                            .foregroundStyle(Theme.textTertiary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .frame(minHeight: 44)
+                .contentShape(.rect)
             }
-            .accessibilityHidden(true)
-
-            Text(names)
-                .font(.ui(.subheadline, weight: .medium))
-                .foregroundStyle(Ember.textPrimary)
-                .lineLimit(1)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            .buttonStyle(.pressable)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(names))
+            .accessibilityHint(Text("miniplayer.open"))
 
             Button {
                 player.togglePlayback()
@@ -74,6 +80,20 @@ struct MiniPlayer: View {
             RoundedRectangle(cornerRadius: Theme.Radius.bar, style: .continuous)
                 .strokeBorder(Theme.hairline, lineWidth: 1)
         )
+    }
+
+    private var chips: some View {
+        HStack(spacing: -Theme.Space.xs) {
+            ForEach(activeSounds.prefix(5)) { sound in
+                Image(systemName: sound.symbol)
+                    .font(.ui(.caption, weight: .semibold))
+                    .foregroundStyle(Ember.accent)
+                    .frame(width: chip, height: chip)
+                    .background(Theme.surfaceRaised, in: .circle)
+                    .overlay(Circle().strokeBorder(Ember.surface, lineWidth: 2))
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     private var names: String {
