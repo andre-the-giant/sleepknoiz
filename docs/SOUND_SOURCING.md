@@ -90,3 +90,7 @@ Removed from v1: Rain on the window, Birds at dawn (merged into the forests), Ai
 ## Loop pipeline (once files arrive)
 
 Keep the source files out of the repo (in `~/SleepknoizSources/`). For each sound: pick a clean 60–120 s section (no voices, cars or planes, no one-off events that would repeat noticeably), add a 2–3 s equal-power crossfade at the seam, normalize to the app's level, then encode to AAC stereo or mono at 96 kbps.
+
+## Partner packs (idea, 2026-12-10)
+
+Instead of a standard license, offer pro recordists a signature pack under their name with a revenue share (50–70 % of net proceeds, pro rata in the bundle), non-exclusive, buyers keep access forever if the deal ends. Agreement template (outside the repo): `~/Documents/Your Web Squad/contracts and agreements/Sleepknoiz - Partner Pack Revenue Share Agreement (template).docx`. Each partner pack needs its own product ID.
