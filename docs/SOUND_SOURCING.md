@@ -27,6 +27,28 @@ not just "use in your project".
 
 - **Free To Use Sounds** (freetousesounds.com): huge pro library (25,000+ files, up to 192 kHz), but the license (since 2025-09-16) forbids uploading originals to "Sleeping Apps", free and paid sounds alike; the FAQ says "our sounds are not licensed for use in sleeping apps", custom licensing possible via hello@freetousesounds.com. **Not usable without a Developer License.**
 
+- **Wikimedia Commons**: per-file licenses (PD, CC0, CC BY; avoid CC BY-SA). Verified on the file page: **"Medium shower accompanied by thunders", 14:11, 44.1 kHz, unprocessed, CC BY 4.0** (CutSomeSlackenstein, [link](https://commons.wikimedia.org/wiki/File:Medium_shower_accompanied_by_thunders.ogg)); "Storm thunderbolts", 5:03, public domain (older capture, [link](https://commons.wikimedia.org/wiki/File:Storm_thunderbolts.ogg)). Unchecked leads: "Calm rain.wav" (10:00), "Heavy rain in Glenshaw, PA" (5:37), Dutch "Beeld en Geluid" rain files (5–11 min) in Category:Sounds of rain.
+
+### Music for the Zen pack
+
+| Source | License | Paid app? |
+|---|---|---|
+| Chris Zabriskie | CC BY 4.0 ("All of my music is free to use… Credit is required") | Yes, with credit |
+| Kevin MacLeod (incompetech) | CC BY 4.0, or a paid Standard License without credit | Yes, with credit (credits screen accepted for games) |
+| Scott Buckley | CC BY 4.0, paid AUD 75–300 per track | Unclear: "cannot be resold in isolation", and paid tiers don't lift it. Ask in writing. |
+| Musopen (public domain classical recordings: Satie, Debussy, Chopin) | Probably PD; site blocks automated reads | Check in a browser |
+| Freesound CC0 | Real singing bowls, drones (e.g. enhuber "Tibetan singing bowl", 75 s) | Yes |
+
+### Pro libraries: excluded without a custom license
+
+| Library | Decisive clause | Custom license |
+|---|---|---|
+| Sonniss (GDC bundles) | may not "supply the sound effects as sound effects… where the sound effects rather than a project… are what is being supplied" | sonniss.com/contact-us |
+| Soundsnap | may not "distribute or re-distribute the Sounds 'as they are' in any context" | support ticket |
+| Pro Sound Effects | asynchronous use needs a "Custom Application License" | licensing@prosoundeffects.com |
+| Free To Use Sounds, Earth Experience | see above | see above |
+| Pixabay, Mixkit, Zapsplat, Pond5, Envato, BOOM, A Sound Effect | standalone / sound-app bans, or not verifiable (sites block automated reads) | — |
+
 ## Proposed catalog v2
 
 Bold = a candidate found and its license verified on the sound page.
@@ -39,7 +61,7 @@ Bold = a candidate found and its license verified on the sound page.
 | Storm | Rain on the roof | Freesound CC0 search |
 | Storm | Rain on the tent | **BigSoundBank "Rain and thunder in a tent", 3:30, CC0** ([link](https://bigsoundbank.com/rain-and-storm-in-a-tent-s0820.html)) |
 | Storm | Distant thunder (rolling) | NPS Rocky "Thunderstorm Soundscape" (Hollowell Park, Black Canyon, Sunrise Campsite); BigSoundBank "Rain and Thunder #2", 2:38 |
-| Storm | Thunderstorm (close, with lightning cracks) | NPS Rocky "Thunderstorm, Rain and Hail"; NPS Yellowstone "Thunder". Keep the cracks softened: a loud crack wakes people. |
+| Storm | Thunderstorm (close, with lightning cracks) | **Commons "Medium shower accompanied by thunders", 14:11, CC BY 4.0**; NPS Rocky "Thunderstorm, Rain and Hail"; NPS Yellowstone "Thunder". Keep the cracks softened: a loud crack wakes people. |
 | Forests | Canadian boreal forest | Not found yet: wind in conifers, loons, thrushes. Search Freesound CC0 for "boreal", "taiga", "loon", "Quebec forest". |
 | Forests | Equatorial rainforest (day) | **felix.blume "Dawn in the Amazonian Rainforest", 10:00, 96 kHz, CC0** ([link](https://freesound.org/people/felix.blume/sounds/408048/)) |
 | Forests | Rainforest at night | **felix.blume "Forest atmosphere… Amazon rainforest" (crickets, cicada, distant thunder), 4:57, CC0** ([link](https://freesound.org/people/felix.blume/sounds/669201/)); check the thunder at 1:50 and 4:30 for a clean loop |
