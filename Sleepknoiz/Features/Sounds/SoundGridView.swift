@@ -6,7 +6,7 @@ struct SoundGridView: View {
     @Environment(AppModel.self) private var app
     @Environment(PlayerModel.self) private var player
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @ScaledMetric(relativeTo: .subheadline) private var tileMinWidth: CGFloat = 100
+    @ScaledMetric(relativeTo: .footnote) private var tileMinWidth: CGFloat = 76
     @State private var showMixer = false
     @State private var showLimit = false
     @State private var showSettings = false
@@ -106,8 +106,8 @@ struct SoundGridView: View {
                 }
             }
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: tileMinWidth), spacing: Theme.Space.sm)],
-                      spacing: Theme.Space.sm) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: tileMinWidth), spacing: Theme.Space.xs)],
+                      spacing: Theme.Space.xs) {
                 ForEach(app.catalog.sounds(in: pack.id)) { sound in
                     SoundTile(
                         sound: sound,

@@ -16,9 +16,9 @@ struct SoundTile: View {
     var onAdjust: ((Float) -> Void)?
     let action: () -> Void
 
-    @ScaledMetric(relativeTo: .subheadline) private var minHeight: CGFloat = 112
-    @ScaledMetric(relativeTo: .title2) private var iconSize: CGFloat = 26
-    @ScaledMetric(relativeTo: .title2) private var iconBox: CGFloat = 36
+    @ScaledMetric(relativeTo: .footnote) private var minHeight: CGFloat = 88
+    @ScaledMetric(relativeTo: .title2) private var iconSize: CGFloat = 21
+    @ScaledMetric(relativeTo: .title2) private var iconBox: CGFloat = 26
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @SwiftUI.State private var lockedTaps = 0
 
@@ -42,19 +42,19 @@ struct SoundTile: View {
             if isLocked { lockedTaps += 1 }
             action()
         } label: {
-            VStack(spacing: Theme.Space.sm) {
+            VStack(spacing: Theme.Space.xs) {
                 icon
                 Text(LocalizedStringKey(sound.nameKey))
-                    .font(.ui(.subheadline, weight: isOn ? .medium : .regular))
+                    .font(.ui(.footnote, weight: isOn ? .medium : .regular))
                     .foregroundStyle(isOn ? Graphite.textPrimary : Graphite.textSecondary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)
                     .minimumScaleFactor(0.85)
                 VolumeLine(level: activeVolume, isLive: isPlaying)
             }
-            .padding(.horizontal, Theme.Space.sm)
-            .padding(.top, Theme.Space.md)
-            .padding(.bottom, Theme.Space.sm)
+            .padding(.horizontal, Theme.Space.xs)
+            .padding(.top, Theme.Space.sm)
+            .padding(.bottom, Theme.Space.xs)
             .frame(maxWidth: .infinity, minHeight: minHeight)
             .background(background)
             .overlay(alignment: .topTrailing) { lockBadge }
