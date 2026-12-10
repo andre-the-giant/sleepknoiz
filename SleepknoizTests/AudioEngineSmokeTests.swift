@@ -62,6 +62,22 @@ struct AudioEngineSmokeTests {
         #expect(percent < 50, "\(percent)% of one core")
     }
 
+    /// Worst case for memory: the five longest loops (90 s stereo) decoded to float at once.
+    @Test func memoryWithFiveLongLoops() async throws {
+        let engine = AVAudioEngineService(session: AudioSessionController()) { name in
+            Bundle.main.url(forResource: name, withExtension: nil)
+        }
+        let before = CPUMeter.footprintMB()
+        for id in ["cloudburst", "summer-storm", "canyon-storm", "peak-storm", "amazon-night"] {
+            try await engine.start(soundID: id, source: .file("\(id).m4a"), volume: 0.5)
+        }
+        try await Task.sleep(for: .seconds(1))
+        let added = CPUMeter.footprintMB() - before
+        Attachment.record("five 90 s loops: +\(Int(added)) MB (simulator)", named: "memory.txt")
+        engine.stopAll()
+        #expect(added < 400, "\(added) MB")
+    }
+
     @Test func missingFileThrows() async {
         let engine = AVAudioEngineService(session: AudioSessionController()) { _ in nil }
         await #expect(throws: AudioEngineError.fileNotFound("nope.m4a")) {

@@ -13,6 +13,18 @@ enum CPUMeter {
         return seconds(usage.ru_utime) + seconds(usage.ru_stime)
     }
 
+    /// The process memory footprint in megabytes (what iOS counts against the app's memory limit).
+    static func footprintMB() -> Double {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+        let result = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
+        }
+        return result == KERN_SUCCESS ? Double(info.phys_footprint) / 1_048_576 : 0
+    }
+
     #if DEBUG
     @MainActor
     static func start(soundCount: @escaping @MainActor () -> Int) -> Task<Void, Never> {
@@ -26,7 +38,7 @@ enum CPUMeter {
                 let percent = (cpu - lastCPU) / ((wall - lastWall) / .seconds(1)) * 100
                 let sounds = soundCount()
                 if sounds > 0 {
-                    log.info("CPU \(percent, format: .fixed(precision: 1))% of one core, \(sounds) sound(s)")
+                    log.info("CPU \(percent, format: .fixed(precision: 1))% of one core, \(sounds) sound(s), \(footprintMB(), format: .fixed(precision: 0)) MB")
                 }
                 lastCPU = cpu
                 lastWall = wall
