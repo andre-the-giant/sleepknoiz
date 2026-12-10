@@ -16,7 +16,8 @@ FILES=$(cd "$SOUNDS" 2>/dev/null && ls -1 | grep -Ei '\.(m4a|caf|wav|mp3|aif|aif
 printf '%s\n' "$FILES" | awk -v table="$TABLE" -v config="$CONFIG" '
 function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
 BEGIN {
-  allowed["CC0"] = 1; allowed["Pixabay Content License"] = 1; allowed["Sonniss GDC (royalty-free)"] = 1
+  allowed["CC0"] = 1; allowed["Public domain"] = 1; allowed["CC BY 3.0"] = 1; allowed["CC BY 4.0"] = 1
+  allowed["Pixabay Content License"] = 1; allowed["Sonniss GDC (royalty-free)"] = 1
   errors = 0; header = 0
   while ((getline line < table) > 0) {
     if (line !~ /^[ \t]*\|/) { if (header && rows > 0) break; continue }

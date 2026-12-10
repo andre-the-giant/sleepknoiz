@@ -18,12 +18,12 @@
       "internalID": "6740000000",
       "localizations": [
         {
-          "description": "Five rain and thunder sounds.",
+          "description": "Seven storms: rain on canvas, cloudbursts, distant thunder.",
           "displayName": "Rain & Storm",
           "locale": "en_US"
         },
         {
-          "description": "Cinq sons de pluie et d’orage.",
+          "description": "Sept orages : pluie sur la toile, trombes d’eau, tonnerre lointain.",
           "displayName": "Pluie et orage",
           "locale": "fr_FR"
         }
@@ -38,18 +38,38 @@
       "internalID": "6740000001",
       "localizations": [
         {
-          "description": "Six sounds of forests, water and night.",
-          "displayName": "Nature",
+          "description": "Seven forests, from alpine woods to the Amazon at night.",
+          "displayName": "Forests",
           "locale": "en_US"
         },
         {
-          "description": "Six sons de forêt, d’eau et de nuit.",
-          "displayName": "Nature",
+          "description": "Sept forêts, des bois d’altitude à la nuit amazonienne.",
+          "displayName": "Forêts",
           "locale": "fr_FR"
         }
       ],
-      "productID": "com.yourwebsquad.sleepknoiz.pack.nature",
-      "referenceName": "Pack Nature",
+      "productID": "com.yourwebsquad.sleepknoiz.pack.forests",
+      "referenceName": "Pack Forests",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "6740000003",
+      "localizations": [
+        {
+          "description": "Mountain brooks and wind in the pines.",
+          "displayName": "Water & Wind",
+          "locale": "en_US"
+        },
+        {
+          "description": "Ruisseaux de montagne et vent dans les pins.",
+          "displayName": "Eau et vent",
+          "locale": "fr_FR"
+        }
+      ],
+      "productID": "com.yourwebsquad.sleepknoiz.pack.water",
+      "referenceName": "Pack Water & Wind",
       "type": "NonConsumable"
     },
     {
@@ -58,12 +78,12 @@
       "internalID": "6740000002",
       "localizations": [
         {
-          "description": "Five cosy sounds from around the house.",
+          "description": "A crackling fire and a grandfather clock.",
           "displayName": "Home",
           "locale": "en_US"
         },
         {
-          "description": "Cinq sons douillets de la maison.",
+          "description": "Un feu qui crépite et une horloge comtoise.",
           "displayName": "Maison",
           "locale": "fr_FR"
         }
@@ -73,27 +93,7 @@
       "type": "NonConsumable"
     },
     {
-      "displayPrice": "0.99",
-      "familyShareable": true,
-      "internalID": "6740000003",
-      "localizations": [
-        {
-          "description": "Three gentle sounds to soothe little ones.",
-          "displayName": "Baby",
-          "locale": "en_US"
-        },
-        {
-          "description": "Trois sons doux pour apaiser les tout-petits.",
-          "displayName": "Bébé",
-          "locale": "fr_FR"
-        }
-      ],
-      "productID": "com.yourwebsquad.sleepknoiz.pack.baby",
-      "referenceName": "Pack Baby",
-      "type": "NonConsumable"
-    },
-    {
-      "displayPrice": "4.99",
+      "displayPrice": "5.99",
       "familyShareable": true,
       "internalID": "6740000004",
       "localizations": [

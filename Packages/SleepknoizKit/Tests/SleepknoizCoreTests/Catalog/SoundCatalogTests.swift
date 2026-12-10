@@ -31,13 +31,13 @@ struct SoundCatalogTests {
         let catalog = try Self.shippedCatalog()
         #expect(catalog.validationIssues() == [])
         #expect(catalog.packs.first?.isFree == true)
-        #expect(catalog.catalog.sounds.count == 23)
+        #expect(catalog.catalog.sounds.count == 25)
     }
 
     @Test func shippedProductIDsMatchThePlan() throws {
         let catalog = try Self.shippedCatalog()
         let ids = Set(catalog.packs.compactMap(\.productID) + [catalog.bundle.productID])
-        let expected = Set(["rainstorm", "nature", "home", "baby", "all"].map { "com.yourwebsquad.sleepknoiz.pack.\($0)" })
+        let expected = Set(["rainstorm", "forests", "water", "home", "all"].map { "com.yourwebsquad.sleepknoiz.pack.\($0)" })
         #expect(ids == expected)
     }
 

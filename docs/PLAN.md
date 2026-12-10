@@ -42,7 +42,8 @@ SleepknoizTests/                app-hosted tests: bundle license check, StoreKit
 Products.storekit               StoreKit configuration file (all 5 products, Family Sharing on)
 scripts/
   check-sound-licenses.sh       build-phase gate (shell + awk, no Python)
-  make-placeholders.sh          generates short placeholder .m4a files with afconvert
+  make-loops.sh + loops/        source recordings → seamless, level-matched loops (manifest.tsv)
+  install-loops.sh              copies the chosen loops into the app, writes SOUND_LICENSES.md (loops/install.tsv)
   audio-size.sh                 reports total bundled audio size
 docs/  PLAN.md, SOUND_LICENSES.md, PRIVACY.md
 CLAUDE.md                       short pointer for new sessions (→ this file, §13)
@@ -182,28 +183,31 @@ Plain SwiftUI with small `@Observable` models on `@MainActor`, wired together by
 - **Localized names**: `nameKey` is looked up in `Localizable.xcstrings`. A test fails if any key lacks an `en` or `fr` value.
 - Other catalog tests: ids are unique; every file exists in the bundle; every SF Symbol exists on iOS 17; every pack has at least one sound; the bundle covers every paid pack; the free pack has exactly 4 sounds.
 
-### Proposed sounds (names in EN / FR, provisional icons)
+### Sounds (catalog v2, 2026-12-10)
 
-| Pack | id | EN | FR | Source |
-|---|---|---|---|---|
-| Free | white | White noise | Bruit blanc | generated |
-| Free | pink | Pink noise | Bruit rose | generated |
-| Free | brown | Brown noise | Bruit brun | generated |
-| Free | rain | Rain | Pluie | file |
-| Rain & Storm / Pluie et orage | heavy-rain, rain-roof, rain-tent, thunder, rain-window | Heavy rain, Rain on a roof, Rain on a tent, Thunder, Rain on a window | Pluie battante, Pluie sur le toit, Pluie sur la tente, Tonnerre, Pluie sur la vitre | files |
-| Nature / Nature | forest, birds-dawn, river, ocean, wind, crickets | Forest, Birds at dawn, River, Ocean waves, Wind, Crickets at night | Forêt, Oiseaux à l'aube, Rivière, Vagues, Vent, Grillons la nuit | files |
-| Home / Maison | fan, air-con, dryer, fireplace, clock | Fan, Air conditioner, Dryer, Crackling fire, Clock ticking | Ventilateur, Climatiseur, Sèche-linge, Feu de cheminée, Tic-tac | files |
-| Baby / Bébé | heartbeat, shush, hum | Heartbeat, Shushing, Gentle hum | Battements de cœur, Chut, Ronronnement doux | files |
+Real recordings only (generated noises excepted). Ids, names, symbols and credits live in `scripts/loops/install.tsv`.
+
+| Pack | Sounds (EN / FR) |
+|---|---|
+| Free | White noise, Pink noise, Brown noise (generated); Rain / Pluie |
+| Rain & Storm / Pluie et orage | Rain on canvas / Pluie sur la toile, Storm over the tent / Orage sous la tente, Cloudburst / Trombe d’eau, Summer storm / Orage d’été, Storm in the canyon / Orage dans le canyon, Thunder on the peaks / Orage sur les cimes, Distant thunder / Tonnerre lointain |
+| Forests / Forêts | Singing woods / Bois chantant, Edge of the woods / À l’orée du bois, Alpine forest / Forêt d’altitude, Valley at dawn / Aube sur la vallée, Amazon dawn / Aube amazonienne, Amazon night / Nuit amazonienne, Rain on the canopy / Pluie sur la canopée |
+| Water & Wind / Eau et vent | Mountain brook / Ruisseau de montagne, Meltwater / Eaux de fonte, Wind on the lake / Vent sur le lac, Wind in the pines / Vent dans les pins |
+| Home / Maison | Crackling fire / Feu qui crépite, Fireside / Au coin du feu, Grandfather clock / Horloge comtoise |
+
+Deferred until real recordings exist: Baby (heartbeat, shush, womb), Zen (singing bowls, pads), ocean, crickets, fan, dryer, modern clock.
 
 ## 7. Product IDs and the StoreKit configuration
 
 | Product | ID (proposal) | Type | Family Sharing |
 |---|---|---|---|
 | Rain & Storm | `com.yourwebsquad.sleepknoiz.pack.rainstorm` | Non-consumable | On |
-| Nature | `com.yourwebsquad.sleepknoiz.pack.nature` | Non-consumable | On |
+| Forests | `com.yourwebsquad.sleepknoiz.pack.forests` | Non-consumable | On |
+| Water & Wind | `com.yourwebsquad.sleepknoiz.pack.water` | Non-consumable | On |
 | Home | `com.yourwebsquad.sleepknoiz.pack.home` | Non-consumable | On |
-| Baby | `com.yourwebsquad.sleepknoiz.pack.baby` | Non-consumable | On |
 | All packs | `com.yourwebsquad.sleepknoiz.pack.all` | Non-consumable | On |
+
+Reserved for later packs, not in `Products.storekit` until they have sounds: `…pack.baby`, `…pack.zen`. `…pack.nature` is retired (replaced by Forests and Water & Wind): do not create it in App Store Connect.
 
 The `Products.storekit` file holds all five, with en and fr display names and descriptions, and is set as the scheme's StoreKit configuration. ⚠️ Once a product ID is created in App Store Connect it can never be renamed or reused, which is why the IDs must be final before step 12.
 
@@ -219,7 +223,7 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 ## 9. Licenses and the release gate
 
 - `docs/SOUND_LICENSES.md` is a table: app name | file | source site | original URL | author | license.
-- Allowed licenses: `CC0` (Freesound), `Pixabay Content License`, `Sonniss GDC (royalty-free)`. `Placeholder` is allowed **in Debug only**.
+- Allowed licenses: `CC0`, `Public domain`, `CC BY 3.0`, `CC BY 4.0` (credited with a license link and an edit note), `Pixabay Content License`, `Sonniss GDC (royalty-free)`. Never NC or ND. `Placeholder` is allowed **in Debug only**.
 - Build phase `check-sound-licenses.sh` (app target, runs before Copy Bundle Resources) fails the build if:
   - a file in `Resources/Sounds/` has no row in the table;
   - a row's license is not on the allow-list, or its URL or author is empty;
@@ -308,6 +312,7 @@ The `Products.storekit` file holds all five, with en and fr display names and de
 | 13 | Widget + App Intents | ✅ | Interactive small / medium widget (configurable: Last mix or a chosen mix), `PlayMixIntent` / `StopPlaybackIntent` as `AudioPlaybackIntent`, `MixEntity`, App Shortcuts ("Play my last mix in Sleepknoiz", "Stop Sleepknoiz") with `AppShortcuts.xcstrings` en + fr. |
 | 14 | Settings + credits + privacy | ✅ | Settings sheet (appearance Dark / System, language → iOS Settings, restore, credits from the bundled `SOUND_LICENSES.md`, privacy, about). Ember now has a light variant; contrast tested in both appearances. `docs/PRIVACY.md` en + fr. |
 | 15 | License check (build gate + test), CPU measurement, audio size report | ✅ | Build phase `check-sound-licenses.sh` (sandboxed, declared inputs): Debug passes with a placeholder warning, Release fails on the 20 placeholders, as intended. App-hosted `LicenseCheckTests`. CPU, simulator, 5 sounds: **8.2 % of one core** (includes test-runner overhead); device figure still needed. Audio: **3.2 MB** (20 placeholder files). |
+| 16 | Real recordings in the app (catalog v2) | ✅ | 22 real loops (23 MB) replace the 20 synthesized placeholders. Packs: Free, Rain & Storm (7), Forests (7), Water & Wind (4), Home (3); Baby and Zen deferred. A Release build passes the license gate for the first time. CPU, simulator, 5 sounds: 6.3 % of one core. |
 
 **Decision log** (append, newest last):
 - 2026-12-07: native SwiftUI motion instead of Motion.dev / 21st.dev (web-only). System fonts. Catalog in JSON, with free/paid derived from the pack.
@@ -343,3 +348,7 @@ The `Products.storekit` file holds all five, with en and fr display names and de
   Limiter (final): look-ahead, instant gain then a 5 ms forward average (fully down when the peak arrives), 300 ms release, repeated until peaks sit within the crest (fire energy is mostly in the crackles, so one pass lowers the average too). Crest allowed: storm +12 dB, ambient +18 dB, *crackle* (fireplaces) +22 dB. Result: 23 loops at −20 dBFS RMS, fireplaces −24, clock −26, 28 MB for 26 candidates. Candidates and listening page: `~/SleepknoizSources/loops/index.html`.
 - 2026-12-10 (user): all 26 candidate loops approved for quality ("keep everything"). Open question for the integration step: one sound per slot, or several variants per slot (6 thunderstorms + 2 thunders, 2 rain-on-tent, 3 forests, 2 dawns, 2 rivers, 2 winds, 2 fireplaces), given the earlier rule that no two sounds should sound alike.
 - 2026-12-10 (fix): `make-loops.sh` ran ffmpeg inside a `while read` loop without `-nostdin`, so ffmpeg swallowed the first character of the next manifest line. Seven loops came out under truncated ids ("hunderstorm…", "orest-dawn…", "ainforest…"). Their audio was right; they were renamed and the listening page rebuilt. The approval above covered the **19** loops the page showed. Still to hear: the 4 ROMO thunderstorms, the 2 ROMO dawns and felix.blume's Amazon dawn.
+- 2026-12-10 (step 16, user away, "keep variants that sound different, poetic names"): variants were chosen by measurement, not by ear: octave-band shape (RMS dB difference), per-band level modulation, low-band event rate (thunder), 2–8 kHz flatness, spectral centroid. Pairs under ~4 dB of shape difference with a similar centroid count as near-duplicates. Dropped: `thunder--stephan` and `thunder--rhumphries` (2.3 / 3.1 dB from BigSoundBank's storm, which stays as Cloudburst), `thunderstorm--romo-sunrise` (4.1–4.7 dB from Summer storm and Storm in the canyon), `forest-dawn--romo-bigmeadows` (2.0 dB from Lawn Lake). Kept close calls, to check by ear: Amazon dawn / Amazon night (4.8 dB, both insect-heavy), Wind on the lake / Wind in the pines (4.4 dB). Not yet heard by the user: Storm in the canyon, Thunder on the peaks, Distant thunder, Valley at dawn, Amazon dawn.
+- 2026-12-10 (step 16): `scripts/loops/install.tsv` is the single table for app id → loop, pack, symbol, EN / FR names and credits; `scripts/install-loops.sh` copies the files and writes the `SOUND_LICENSES.md` table from it. `make-placeholders.sh` is deleted (no synthesized sounds, user decision). Allowed licenses gain `Public domain` (NPS, PDSounds), `CC BY 3.0` and `CC BY 4.0`; CC BY rows get a license link in the credits, and a footer says each recording was trimmed into a loop and level-matched (CC BY asks to indicate changes). Credits now show localized sound names (looked up through the catalog by file). INNORECORDS and visionear confirmed CC0 on their Freesound pages.
+- 2026-12-10 (step 16): **Baby and Zen packs deferred**: no real recordings yet, and an empty pack cannot be sold. `pack.nature` and `pack.baby` left the catalog and `Products.storekit`; `pack.forests` and `pack.water` joined. With 4 paid packs ($7.96), the approved $9.99 bundle would cost more than buying everything, so the bundle is set to **$5.99** (25 % saving, close to the 23 % approved for 7 packs). Provisional, pending the user; prices can change in App Store Connect at any time, unlike IDs. Raise it when Baby / Zen / more packs land.
+- 2026-12-10 (step 16): saved mixes that reference removed ids (heavy-rain, thunder, forest…) simply skip those sounds, as before. The sound ids are new (e.g. `cloudburst`, `amazon-night`); only `rain` kept its id, so the built-in mixes are unchanged. Memory to measure on the device: a 90 s stereo loop is ~35 MB of float, five storms ~175 MB.

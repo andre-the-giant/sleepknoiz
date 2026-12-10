@@ -100,3 +100,7 @@ Instead of a standard license, offer pro recordists a signature pack under their
 `~/SleepknoizSources/shortlist.html` (outside the repo): 22 candidates with players for Commons files and links for BigSoundBank / Freesound / NPS; the user marks Keep / No and pastes the result. New Commons finds (license verified via the API): "Regen in de tent" (rain on tent, 8:01, CC BY 3.0, luc de bruijn), "Falling Rain SFX 1" (72:13, CC BY 3.0, valvalion), "Rain delay" (4:02, CC BY 4.0, Gravity Sound), "Thunderstorm after hot summer day" (4 × 4:14, public domain, stephan), "Snowmelt flowing into lake, Okanagan" (32:40 FLAC, CC0, Extemporalist). BigSoundBank is behind Cloudflare (no scripted downloads): download in a browser. Commons rate-limits anonymous API use: pace requests at ≥ 3 s.
 
 User picks (2026-12-10): kept 21 of 22 candidates (dropped "Rain delay" and "Medium shower accompanied by thunders"). Downloaded to `~/SleepknoizSources/commons` and `nps` (NPS files are 192–297 kbps MP3, 25–44 min thunderstorms, 13–20 min dawn, 17 min forest). Inventory with licenses: `~/SleepknoizSources/SOURCES.md`. BigSoundBank (6) and Freesound (4) go into `inbox/` by hand. Next step: loop pipeline.
+
+## In the app (2026-12-10)
+
+22 loops shipped, chosen by measurement to avoid near-duplicates (method and dropped loops in PLAN §13, step 16). Final names and packs: PLAN §6; mapping and credits: `scripts/loops/install.tsv`. Still missing real recordings: Baby, Zen, ocean, crickets, fan, dryer, modern clock, boreal forest.

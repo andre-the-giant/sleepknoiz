@@ -13,9 +13,20 @@ public struct LicenseTable: Equatable, Sendable {
 
         public var id: String { file }
         public var isPlaceholder: Bool { license == LicenseTable.placeholder }
+
+        /// The license deed for Creative Commons Attribution licenses, which must be linked in the credits.
+        public var licenseURL: URL? {
+            switch license {
+            case "CC BY 3.0": URL(string: "https://creativecommons.org/licenses/by/3.0/")
+            case "CC BY 4.0": URL(string: "https://creativecommons.org/licenses/by/4.0/")
+            default: nil
+            }
+        }
     }
 
-    public static let allowedLicenses: Set<String> = ["CC0", "Pixabay Content License", "Sonniss GDC (royalty-free)"]
+    public static let allowedLicenses: Set<String> = [
+        "CC0", "Public domain", "CC BY 3.0", "CC BY 4.0", "Pixabay Content License", "Sonniss GDC (royalty-free)",
+    ]
     public static let placeholder = "Placeholder"
 
     public let entries: [Entry]

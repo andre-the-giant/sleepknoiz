@@ -42,6 +42,6 @@ struct PaletteContrastTests {
     @Test func creditsAreBundled() throws {
         let url = try #require(Bundle.main.url(forResource: "SOUND_LICENSES", withExtension: "md"))
         let table = LicenseTable(markdown: try String(contentsOf: url, encoding: .utf8))
-        #expect(table.entries.count == 20)
+        #expect(table.entries.count == 22)
     }
 }

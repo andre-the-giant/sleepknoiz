@@ -45,6 +45,21 @@ struct LicenseTableTests {
         #expect(issues.contains("wind.m4a has no author"))
     }
 
+    @Test func attributionLicensesAreAllowedAndLinkedNonCommercialIsNot() {
+        let markdown = """
+        | App name | File | Source site | Original URL | Author | License |
+        |---|---|---|---|---|---|
+        | Rain | rain.m4a | Commons | https://commons.wikimedia.org/x | someone | CC BY 3.0 |
+        | Storm | storm.m4a | NPS | https://nps.gov/x | National Park Service | Public domain |
+        | Sea | sea.m4a | Freesound | https://freesound.org/x | other | CC BY-NC 4.0 |
+        """
+        let table = LicenseTable(markdown: markdown)
+        #expect(table.issues(files: ["rain.m4a", "storm.m4a", "sea.m4a"], isRelease: true)
+            == ["sea.m4a has a license that is not allowed: CC BY-NC 4.0"])
+        #expect(table.entry(forFile: "rain.m4a")?.licenseURL?.absoluteString == "https://creativecommons.org/licenses/by/3.0/")
+        #expect(table.entry(forFile: "storm.m4a")?.licenseURL == nil)
+    }
+
     @Test func shippedTableCoversEveryCatalogFile() throws {
         let root = SoundCatalogTests.repoRoot
         let markdown = try String(contentsOf: root.appending(path: "docs/SOUND_LICENSES.md"), encoding: .utf8)

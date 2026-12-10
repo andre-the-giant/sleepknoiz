@@ -86,8 +86,10 @@ struct SettingsSheet: View {
     }
 }
 
-/// Sound credits, built from the bundled SOUND_LICENSES.md.
+/// Sound credits, built from the bundled SOUND_LICENSES.md. Names follow the app's language through the catalog.
 struct CreditsView: View {
+    @Environment(AppModel.self) private var app
+
     private let entries: [LicenseTable.Entry] = {
         guard let url = Bundle.main.url(forResource: "SOUND_LICENSES", withExtension: "md"),
               let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
@@ -99,18 +101,13 @@ struct CreditsView: View {
             Section {
                 ForEach(entries) { entry in
                     VStack(alignment: .leading, spacing: Theme.Space.xxs) {
-                        Text(verbatim: entry.appName)
+                        name(of: entry)
                             .font(.ui(.body, weight: .medium))
                             .foregroundStyle(Graphite.textPrimary)
-                        if entry.license == "Placeholder" {
-                            // The app's own recordings: no third-party author or license to show.
-                            Text("credits.byApp \(AppInfo.displayName)")
-                                .font(.ui(.footnote))
-                                .foregroundStyle(Graphite.textSecondary)
-                        } else {
-                            Text("credits.line \(entry.author) \(entry.license)")
-                                .font(.ui(.footnote))
-                                .foregroundStyle(Graphite.textSecondary)
+                        Text("credits.line \(entry.author) \(entry.license)")
+                            .font(.ui(.footnote))
+                            .foregroundStyle(Graphite.textSecondary)
+                        HStack(spacing: Theme.Space.md) {
                             if let url = URL(string: entry.url), url.scheme?.hasPrefix("http") == true {
                                 Link(destination: url) {
                                     Text(verbatim: entry.sourceSite)
@@ -121,16 +118,33 @@ struct CreditsView: View {
                                     .font(.ui(.footnote))
                                     .foregroundStyle(Theme.textTertiary)
                             }
+                            if let license = entry.licenseURL {
+                                Link(destination: license) {
+                                    Text("credits.license")
+                                        .font(.ui(.footnote, weight: .medium))
+                                }
+                            }
                         }
                     }
                     .padding(.vertical, Theme.Space.xxs)
                     .listRowBackground(Graphite.surface)
                 }
+            } footer: {
+                Text("credits.edited")
+                    .font(.ui(.footnote))
+                    .foregroundStyle(Theme.textTertiary)
             }
         }
         .scrollContentBackground(.hidden)
         .background(Graphite.background)
         .navigationTitle(Text("settings.credits"))
+    }
+
+    private func name(of entry: LicenseTable.Entry) -> Text {
+        if let sound = app.catalog.catalog.sounds.first(where: { $0.source == .file(entry.file) }) {
+            return Text(LocalizedStringKey(sound.nameKey))
+        }
+        return Text(verbatim: entry.appName)
     }
 }
 

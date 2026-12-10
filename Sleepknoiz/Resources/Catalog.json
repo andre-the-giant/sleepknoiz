@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "packs": [
     {
       "id": "free",
@@ -14,22 +14,22 @@
       "productID": "com.yourwebsquad.sleepknoiz.pack.rainstorm"
     },
     {
-      "id": "nature",
-      "nameKey": "pack.nature",
-      "symbol": "leaf",
-      "productID": "com.yourwebsquad.sleepknoiz.pack.nature"
+      "id": "forests",
+      "nameKey": "pack.forests",
+      "symbol": "tree",
+      "productID": "com.yourwebsquad.sleepknoiz.pack.forests"
+    },
+    {
+      "id": "water",
+      "nameKey": "pack.water",
+      "symbol": "water.waves",
+      "productID": "com.yourwebsquad.sleepknoiz.pack.water"
     },
     {
       "id": "home",
       "nameKey": "pack.home",
       "symbol": "house",
       "productID": "com.yourwebsquad.sleepknoiz.pack.home"
-    },
-    {
-      "id": "baby",
-      "nameKey": "pack.baby",
-      "symbol": "stroller",
-      "productID": "com.yourwebsquad.sleepknoiz.pack.baby"
     }
   ],
   "bundle": {
@@ -37,9 +37,9 @@
     "nameKey": "pack.all",
     "includes": [
       "rainstorm",
-      "nature",
-      "home",
-      "baby"
+      "forests",
+      "water",
+      "home"
     ]
   },
   "sounds": [
@@ -80,175 +80,193 @@
       "pack": "free"
     },
     {
-      "id": "heavy-rain",
-      "nameKey": "sound.heavy-rain",
-      "symbol": "cloud.heavyrain",
-      "source": {
-        "file": "heavy-rain.m4a"
-      },
-      "pack": "rainstorm"
-    },
-    {
-      "id": "rain-roof",
-      "nameKey": "sound.rain-roof",
-      "symbol": "house.lodge",
-      "source": {
-        "file": "rain-roof.m4a"
-      },
-      "pack": "rainstorm"
-    },
-    {
-      "id": "rain-tent",
-      "nameKey": "sound.rain-tent",
+      "id": "canvas-rain",
+      "nameKey": "sound.canvas-rain",
       "symbol": "tent",
       "source": {
-        "file": "rain-tent.m4a"
+        "file": "canvas-rain.m4a"
       },
       "pack": "rainstorm"
     },
     {
-      "id": "thunder",
-      "nameKey": "sound.thunder",
+      "id": "tent-storm",
+      "nameKey": "sound.tent-storm",
+      "symbol": "tent.fill",
+      "source": {
+        "file": "tent-storm.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "cloudburst",
+      "nameKey": "sound.cloudburst",
+      "symbol": "cloud.heavyrain",
+      "source": {
+        "file": "cloudburst.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "summer-storm",
+      "nameKey": "sound.summer-storm",
+      "symbol": "cloud.sun.bolt",
+      "source": {
+        "file": "summer-storm.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "canyon-storm",
+      "nameKey": "sound.canyon-storm",
+      "symbol": "cloud.bolt.rain",
+      "source": {
+        "file": "canyon-storm.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "peak-storm",
+      "nameKey": "sound.peak-storm",
+      "symbol": "mountain.2",
+      "source": {
+        "file": "peak-storm.m4a"
+      },
+      "pack": "rainstorm"
+    },
+    {
+      "id": "distant-thunder",
+      "nameKey": "sound.distant-thunder",
       "symbol": "cloud.bolt",
       "source": {
-        "file": "thunder.m4a"
+        "file": "distant-thunder.m4a"
       },
       "pack": "rainstorm"
     },
     {
-      "id": "rain-window",
-      "nameKey": "sound.rain-window",
-      "symbol": "drop",
-      "source": {
-        "file": "rain-window.m4a"
-      },
-      "pack": "rainstorm"
-    },
-    {
-      "id": "forest",
-      "nameKey": "sound.forest",
-      "symbol": "tree",
-      "source": {
-        "file": "forest.m4a"
-      },
-      "pack": "nature"
-    },
-    {
-      "id": "birds-dawn",
-      "nameKey": "sound.birds-dawn",
+      "id": "singing-woods",
+      "nameKey": "sound.singing-woods",
       "symbol": "bird",
       "source": {
-        "file": "birds-dawn.m4a"
+        "file": "singing-woods.m4a"
       },
-      "pack": "nature"
+      "pack": "forests"
     },
     {
-      "id": "river",
-      "nameKey": "sound.river",
-      "symbol": "water.waves",
+      "id": "woods-edge",
+      "nameKey": "sound.woods-edge",
+      "symbol": "leaf",
       "source": {
-        "file": "river.m4a"
+        "file": "woods-edge.m4a"
       },
-      "pack": "nature"
+      "pack": "forests"
     },
     {
-      "id": "ocean",
-      "nameKey": "sound.ocean",
-      "symbol": "beach.umbrella",
+      "id": "alpine-forest",
+      "nameKey": "sound.alpine-forest",
+      "symbol": "tree",
       "source": {
-        "file": "ocean.m4a"
+        "file": "alpine-forest.m4a"
       },
-      "pack": "nature"
+      "pack": "forests"
     },
     {
-      "id": "wind",
-      "nameKey": "sound.wind",
-      "symbol": "wind",
+      "id": "valley-dawn",
+      "nameKey": "sound.valley-dawn",
+      "symbol": "sunrise",
       "source": {
-        "file": "wind.m4a"
+        "file": "valley-dawn.m4a"
       },
-      "pack": "nature"
+      "pack": "forests"
     },
     {
-      "id": "crickets",
-      "nameKey": "sound.crickets",
+      "id": "amazon-dawn",
+      "nameKey": "sound.amazon-dawn",
+      "symbol": "sun.haze",
+      "source": {
+        "file": "amazon-dawn.m4a"
+      },
+      "pack": "forests"
+    },
+    {
+      "id": "amazon-night",
+      "nameKey": "sound.amazon-night",
       "symbol": "moon.stars",
       "source": {
-        "file": "crickets.m4a"
+        "file": "amazon-night.m4a"
       },
-      "pack": "nature"
+      "pack": "forests"
     },
     {
-      "id": "fan",
-      "nameKey": "sound.fan",
-      "symbol": "fan",
+      "id": "canopy-rain",
+      "nameKey": "sound.canopy-rain",
+      "symbol": "cloud.drizzle",
       "source": {
-        "file": "fan.m4a"
+        "file": "canopy-rain.m4a"
+      },
+      "pack": "forests"
+    },
+    {
+      "id": "mountain-brook",
+      "nameKey": "sound.mountain-brook",
+      "symbol": "water.waves",
+      "source": {
+        "file": "mountain-brook.m4a"
+      },
+      "pack": "water"
+    },
+    {
+      "id": "meltwater",
+      "nameKey": "sound.meltwater",
+      "symbol": "drop",
+      "source": {
+        "file": "meltwater.m4a"
+      },
+      "pack": "water"
+    },
+    {
+      "id": "lake-wind",
+      "nameKey": "sound.lake-wind",
+      "symbol": "wind",
+      "source": {
+        "file": "lake-wind.m4a"
+      },
+      "pack": "water"
+    },
+    {
+      "id": "pine-wind",
+      "nameKey": "sound.pine-wind",
+      "symbol": "tree.fill",
+      "source": {
+        "file": "pine-wind.m4a"
+      },
+      "pack": "water"
+    },
+    {
+      "id": "fire-crackling",
+      "nameKey": "sound.fire-crackling",
+      "symbol": "flame",
+      "source": {
+        "file": "fire-crackling.m4a"
       },
       "pack": "home"
     },
     {
-      "id": "air-con",
-      "nameKey": "sound.air-con",
-      "symbol": "air.conditioner.horizontal",
-      "source": {
-        "file": "air-con.m4a"
-      },
-      "pack": "home"
-    },
-    {
-      "id": "dryer",
-      "nameKey": "sound.dryer",
-      "symbol": "dryer",
-      "source": {
-        "file": "dryer.m4a"
-      },
-      "pack": "home"
-    },
-    {
-      "id": "fireplace",
-      "nameKey": "sound.fireplace",
+      "id": "fireside",
+      "nameKey": "sound.fireside",
       "symbol": "fireplace",
       "source": {
-        "file": "fireplace.m4a"
+        "file": "fireside.m4a"
       },
       "pack": "home"
     },
     {
-      "id": "clock",
-      "nameKey": "sound.clock",
+      "id": "grandfather-clock",
+      "nameKey": "sound.grandfather-clock",
       "symbol": "clock",
       "source": {
-        "file": "clock.m4a"
+        "file": "grandfather-clock.m4a"
       },
       "pack": "home"
-    },
-    {
-      "id": "heartbeat",
-      "nameKey": "sound.heartbeat",
-      "symbol": "heart",
-      "source": {
-        "file": "heartbeat.m4a"
-      },
-      "pack": "baby"
-    },
-    {
-      "id": "shush",
-      "nameKey": "sound.shush",
-      "symbol": "zzz",
-      "source": {
-        "file": "shush.m4a"
-      },
-      "pack": "baby"
-    },
-    {
-      "id": "hum",
-      "nameKey": "sound.hum",
-      "symbol": "music.note",
-      "source": {
-        "file": "hum.m4a"
-      },
-      "pack": "baby"
     }
   ]
 }

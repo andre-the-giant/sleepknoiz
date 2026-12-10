@@ -1,0 +1,23 @@
+# app id	loop id (manifest.tsv)	pack	symbol	name en	name fr	source site	original url	author	license
+rain	rain--valvalion	free	cloud.rain	Rain	Pluie	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Falling_Rain_SFX_1_2016-11-19.oga	valvalion	CC BY 3.0
+canvas-rain	rain-tent--lucdebruijn	rainstorm	tent	Rain on canvas	Pluie sur la toile	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Regen_in_de_tent_-_SoundCloud_-_luc_de_bruijn.ogg	luc de bruijn	CC BY 3.0
+tent-storm	rain-tent--bigsoundbank	rainstorm	tent.fill	Storm over the tent	Orage sous la tente	BigSoundBank	https://bigsoundbank.com/rain-and-storm-in-a-tent-s0820.html	Joseph Sardin	CC0
+cloudburst	thunderstorm--bigsoundbank	rainstorm	cloud.heavyrain	Cloudburst	Trombe d’eau	BigSoundBank	https://bigsoundbank.com/rain-and-storm-2-s0740.html	Joseph Sardin	CC0
+summer-storm	thunderstorm--stephan	rainstorm	cloud.sun.bolt	Summer storm	Orage d’été	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_02_of_04.ogg	stephan (PDSounds)	Public domain
+canyon-storm	thunderstorm--romo-blackcanyon	rainstorm	cloud.bolt.rain	Storm in the canyon	Orage dans le canyon	National Park Service	https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm	National Park Service, Rocky Mountain	Public domain
+peak-storm	thunderstorm--romo-sunrise2	rainstorm	mountain.2	Thunder on the peaks	Orage sur les cimes	National Park Service	https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm	National Park Service, Rocky Mountain	Public domain
+distant-thunder	thunderstorm--romo-hollowell	rainstorm	cloud.bolt	Distant thunder	Tonnerre lointain	National Park Service	https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm	National Park Service, Rocky Mountain	Public domain
+singing-woods	forest--bigsoundbank-4	forests	bird	Singing woods	Bois chantant	BigSoundBank	https://bigsoundbank.com/forest-4-s2749.html	Joseph Sardin	CC0
+woods-edge	forest--bigsoundbank-edge	forests	leaf	Edge of the woods	À l’orée du bois	BigSoundBank	https://bigsoundbank.com/forest-on-the-edge-s0905.html	Joseph Sardin	CC0
+alpine-forest	forest--romo-lawnlake	forests	tree	Alpine forest	Forêt d’altitude	National Park Service	https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm	National Park Service, Rocky Mountain	Public domain
+valley-dawn	forest-dawn--romo-sunvalley	forests	sunrise	Valley at dawn	Aube sur la vallée	National Park Service	https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm	National Park Service, Rocky Mountain	Public domain
+amazon-dawn	rainforest--felixblume-dawn	forests	sun.haze	Amazon dawn	Aube amazonienne	Freesound	https://freesound.org/people/felix.blume/sounds/408048/	felix.blume	CC0
+amazon-night	rainforest-night--felixblume	forests	moon.stars	Amazon night	Nuit amazonienne	Freesound	https://freesound.org/people/felix.blume/sounds/669201/	felix.blume	CC0
+canopy-rain	rainforest-rain--innorecords	forests	cloud.drizzle	Rain on the canopy	Pluie sur la canopée	Freesound	https://freesound.org/people/INNORECORDS/sounds/457447/	INNORECORDS	CC0
+mountain-brook	river--romo	water	water.waves	Mountain brook	Ruisseau de montagne	National Park Service	https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm	National Park Service, Rocky Mountain	Public domain
+meltwater	river--okanagan	water	drop	Meltwater	Eaux de fonte	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Snowmelt_flowing_into_lake_at_Okanagan_Mountain_Provincial_Park.flac	Extemporalist	CC0
+lake-wind	wind--romo-gemlake	water	wind	Wind on the lake	Vent sur le lac	National Park Service	https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm	National Park Service, Rocky Mountain	Public domain
+pine-wind	wind--yell-trees	water	tree.fill	Wind in the pines	Vent dans les pins	National Park Service	https://www.nps.gov/yell/learn/photosmultimedia/sounds-soundscapes.htm	National Park Service, Yellowstone	Public domain
+fire-crackling	fireplace--visionear	home	flame	Crackling fire	Feu qui crépite	Freesound	https://freesound.org/people/visionear/sounds/501417/	visionear	CC0
+fireside	fireplace--bigsoundbank	home	fireplace	Fireside	Au coin du feu	BigSoundBank	https://bigsoundbank.com/fireplace-3-s2855.html	Joseph Sardin	CC0
+grandfather-clock	clock-old--bigsoundbank	home	clock	Grandfather clock	Horloge comtoise	BigSoundBank	https://bigsoundbank.com/grandfather-clock-ticking-s1567.html	Joseph Sardin	CC0

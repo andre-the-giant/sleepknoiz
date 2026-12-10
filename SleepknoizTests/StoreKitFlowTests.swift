@@ -41,18 +41,18 @@ struct StoreKitFlowTests {
         let session = try await makeSession()
         defer { session.clearTransactions() }
         let service = StoreKitPurchaseService()
-        let ids = ["rainstorm", "nature", "home", "baby", "all"].map { "com.yourwebsquad.sleepknoiz.pack.\($0)" }
+        let ids = ["rainstorm", "forests", "water", "home", "all"].map { "com.yourwebsquad.sleepknoiz.pack.\($0)" }
         let products = try await service.products(ids: ids)
         #expect(Set(products.map(\.id)) == Set(ids))
-        #expect(products.first { $0.id.hasSuffix(".baby") }?.price == Decimal(string: "0.99"))
-        #expect(products.first { $0.id.hasSuffix(".all") }?.price == Decimal(string: "4.99"))
+        #expect(products.first { $0.id.hasSuffix(".water") }?.price == Decimal(string: "1.99"))
+        #expect(products.first { $0.id.hasSuffix(".all") }?.price == Decimal(string: "5.99"))
     }
 
     @Test func purchaseThenRefund() async throws {
         let session = try await makeSession()
         defer { session.clearTransactions() }
         let service = StoreKitPurchaseService()
-        let id = "com.yourwebsquad.sleepknoiz.pack.nature"
+        let id = "com.yourwebsquad.sleepknoiz.pack.forests"
         #expect(try await service.purchase(id: id) == .purchased)
         #expect(await service.currentEntitlements().contains(id))
 

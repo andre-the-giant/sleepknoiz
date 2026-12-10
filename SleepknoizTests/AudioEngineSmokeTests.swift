@@ -52,7 +52,7 @@ struct AudioEngineSmokeTests {
         try await engine.start(soundID: "pink", source: .generated(.pink), volume: 0.5)
         try await engine.start(soundID: "brown", source: .generated(.brown), volume: 0.5)
         try await engine.start(soundID: "rain", source: .file("rain.m4a"), volume: 0.5)
-        try await engine.start(soundID: "ocean", source: .file("ocean.m4a"), volume: 0.5)
+        try await engine.start(soundID: "cloudburst", source: .file("cloudburst.m4a"), volume: 0.5)
         try await Task.sleep(for: .seconds(2))
         let cpuStart = CPUMeter.processCPUSeconds(), wallStart = ContinuousClock.now
         try await Task.sleep(for: .seconds(5))

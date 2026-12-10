@@ -143,19 +143,36 @@
         }
       }
     },
-    "credits.byApp %@" : {
+    "credits.edited" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "By %@"
+            "value" : "Each recording was trimmed into a seamless loop and its level matched to the other sounds."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Par %@"
+            "value" : "Chaque enregistrement a été découpé en boucle continue et son niveau accordé aux autres sons."
+          }
+        }
+      }
+    },
+    "credits.license" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "License"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence"
           }
         }
       }
@@ -643,19 +660,19 @@
         }
       }
     },
-    "pack.baby" : {
+    "pack.forests" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baby"
+            "value" : "Forests"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bébé"
+            "value" : "Forêts"
           }
         }
       }
@@ -711,23 +728,6 @@
         }
       }
     },
-    "pack.nature" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nature"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nature"
-          }
-        }
-      }
-    },
     "pack.rainstorm" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -741,6 +741,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pluie et orage"
+          }
+        }
+      }
+    },
+    "pack.water" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water & Wind"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eau et vent"
           }
         }
       }
@@ -1153,36 +1170,53 @@
         }
       }
     },
-    "sound.air-con" : {
+    "sound.alpine-forest" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Air conditioner"
+            "value" : "Alpine forest"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Climatiseur"
+            "value" : "Forêt d’altitude"
           }
         }
       }
     },
-    "sound.birds-dawn" : {
+    "sound.amazon-dawn" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Birds at dawn"
+            "value" : "Amazon dawn"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oiseaux à l’aube"
+            "value" : "Aube amazonienne"
+          }
+        }
+      }
+    },
+    "sound.amazon-night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amazon night"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuit amazonienne"
           }
         }
       }
@@ -1204,75 +1238,92 @@
         }
       }
     },
-    "sound.clock" : {
+    "sound.canopy-rain" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clock ticking"
+            "value" : "Rain on the canopy"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tic-tac"
+            "value" : "Pluie sur la canopée"
           }
         }
       }
     },
-    "sound.crickets" : {
+    "sound.canvas-rain" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crickets at night"
+            "value" : "Rain on canvas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grillons la nuit"
+            "value" : "Pluie sur la toile"
           }
         }
       }
     },
-    "sound.dryer" : {
+    "sound.canyon-storm" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dryer"
+            "value" : "Storm in the canyon"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sèche-linge"
+            "value" : "Orage dans le canyon"
           }
         }
       }
     },
-    "sound.fan" : {
+    "sound.cloudburst" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fan"
+            "value" : "Cloudburst"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventilateur"
+            "value" : "Trombe d’eau"
           }
         }
       }
     },
-    "sound.fireplace" : {
+    "sound.distant-thunder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distant thunder"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonnerre lointain"
+          }
+        }
+      }
+    },
+    "sound.fire-crackling" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -1284,92 +1335,126 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feu de cheminée"
+            "value" : "Feu qui crépite"
           }
         }
       }
     },
-    "sound.forest" : {
+    "sound.fireside" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forest"
+            "value" : "Fireside"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forêt"
+            "value" : "Au coin du feu"
           }
         }
       }
     },
-    "sound.heartbeat" : {
+    "sound.grandfather-clock" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heartbeat"
+            "value" : "Grandfather clock"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Battements de cœur"
+            "value" : "Horloge comtoise"
           }
         }
       }
     },
-    "sound.heavy-rain" : {
+    "sound.lake-wind" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heavy rain"
+            "value" : "Wind on the lake"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pluie battante"
+            "value" : "Vent sur le lac"
           }
         }
       }
     },
-    "sound.hum" : {
+    "sound.meltwater" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gentle hum"
+            "value" : "Meltwater"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ronronnement doux"
+            "value" : "Eaux de fonte"
           }
         }
       }
     },
-    "sound.ocean" : {
+    "sound.mountain-brook" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ocean waves"
+            "value" : "Mountain brook"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vagues"
+            "value" : "Ruisseau de montagne"
+          }
+        }
+      }
+    },
+    "sound.peak-storm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thunder on the peaks"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orage sur les cimes"
+          }
+        }
+      }
+    },
+    "sound.pine-wind" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind in the pines"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent dans les pins"
           }
         }
       }
@@ -1408,104 +1493,70 @@
         }
       }
     },
-    "sound.rain-roof" : {
+    "sound.singing-woods" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rain on a roof"
+            "value" : "Singing woods"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pluie sur le toit"
+            "value" : "Bois chantant"
           }
         }
       }
     },
-    "sound.rain-tent" : {
+    "sound.summer-storm" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rain on a tent"
+            "value" : "Summer storm"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pluie sur la tente"
+            "value" : "Orage d’été"
           }
         }
       }
     },
-    "sound.rain-window" : {
+    "sound.tent-storm" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rain on a window"
+            "value" : "Storm over the tent"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pluie sur la vitre"
+            "value" : "Orage sous la tente"
           }
         }
       }
     },
-    "sound.river" : {
+    "sound.valley-dawn" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "River"
+            "value" : "Valley at dawn"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rivière"
-          }
-        }
-      }
-    },
-    "sound.shush" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shushing"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chut"
-          }
-        }
-      }
-    },
-    "sound.thunder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thunder"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tonnerre"
+            "value" : "Aube sur la vallée"
           }
         }
       }
@@ -1527,19 +1578,19 @@
         }
       }
     },
-    "sound.wind" : {
+    "sound.woods-edge" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wind"
+            "value" : "Edge of the woods"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vent"
+            "value" : "À l’orée du bois"
           }
         }
       }

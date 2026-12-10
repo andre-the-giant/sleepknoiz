@@ -31,7 +31,8 @@ xcodebuild test -project Sleepknoiz.xcodeproj -scheme Sleepknoiz \
 | Script | What |
 |---|---|
 | `scripts/check-sound-licenses.sh` | The build gate (also runs as a build phase). `CONFIGURATION=Release scripts/check-sound-licenses.sh` shows what blocks a release. |
-| `scripts/make-placeholders.sh` | Generates placeholder loops for missing sound files. |
+| `scripts/make-loops.sh` | Turns source recordings into seamless, level-matched loops (`scripts/loops/manifest.tsv`). |
+| `scripts/install-loops.sh` | Copies the chosen loops into the app and writes the license table (`scripts/loops/install.tsv`). |
 | `scripts/audio-size.sh` | Size of every bundled sound and the total. |
 
 CPU: Debug builds log the process CPU every 10 s while sounds play (Console.app, subsystem `com.yourwebsquad.sleepknoiz`, category `CPU`). Lock the screen with five sounds playing and read the figure. The target is under 5 % of one core.
@@ -51,25 +52,19 @@ CPU: Debug builds log the process CPU every 10 s while sounds play (Console.app,
 
 ## Add a sound
 
-Adding a sound needs no code change: a file, a catalog entry, two strings and a license row.
+Sounds are real recordings, never synthesized (the three generated noises excepted). Sources stay outside the repo, in `~/SleepknoizSources/`. No code change is needed.
 
-1. **Prepare the file.** A loop of 30 to 60 seconds, AAC-LC in an `.m4a` container, 44.1 kHz: 96 kbps stereo (rain, ocean, forest) or 64 kbps mono (fan, dryer, heartbeat). The app crossfades the end into the start when it loads the file, so the seam does not need manual editing.
-   ```sh
-   afconvert -f m4af -d aac -b 96000 input.wav thunder.m4a          # stereo
-   afconvert -f m4af -d aac -b 64000 -c 1 input.wav heartbeat.m4a   # mono
-   ```
-2. **Add it** to `Sleepknoiz/Resources/Sounds/`. The synchronized folder picks it up, so there is no Xcode step.
-3. **Add a catalog entry** in `Sleepknoiz/Resources/Catalog.json`:
+1. **Check the license** on the sound's page: `CC0`, `Public domain`, `CC BY 3.0` / `CC BY 4.0`, `Pixabay Content License` or `Sonniss GDC (royalty-free)`. Never NC or ND, and beware "no standalone resale" terms: here the sound is the product.
+2. **Make the loop.** Add a line to `scripts/loops/manifest.tsv` (source, length, mode `ambient` / `storm` / `crackle` / `periodic`, gain), then run `scripts/make-loops.sh <id>` (needs `ffmpeg`). Listen on `~/SleepknoizSources/loops/index.html`. The output is one second longer than the heard loop: the app crossfades the seam when it loads the file.
+3. **Install it.** Add a line to `scripts/loops/install.tsv` (app id, loop id, pack, SF Symbol, English and French names, source site, page URL, author, license), then run `scripts/install-loops.sh`. It copies the file to `Sleepknoiz/Resources/Sounds/<id>.m4a` and rewrites the table in `docs/SOUND_LICENSES.md`.
+4. **Add a catalog entry** in `Sleepknoiz/Resources/Catalog.json`:
    ```json
-   { "id": "thunder", "nameKey": "sound.thunder", "symbol": "cloud.bolt",
-     "source": { "file": "thunder.m4a" }, "pack": "rainstorm" }
+   { "id": "summer-storm", "nameKey": "sound.summer-storm", "symbol": "cloud.sun.bolt",
+     "source": { "file": "summer-storm.m4a" }, "pack": "rainstorm" }
    ```
    The pack decides whether the sound is free or paid. `symbol` must be an SF Symbol available on iOS 17.
-4. **Add the name** to `Shared/Localizable.xcstrings` under the `nameKey`, in English and French. A test fails if either is missing.
-5. **Add a license row** to `docs/SOUND_LICENSES.md`: app name, file, source site, original URL, author, license. Allowed licenses are `CC0`, `Pixabay Content License` and `Sonniss GDC (royalty-free)`. The build fails if a file has no row, and a Release build fails if any row is still `Placeholder`.
-6. Build and run the tests.
-
-Until the real recordings arrive, `scripts/make-placeholders.sh` generates a rough placeholder for every recorded sound (missing files only; `--force` remakes them all). They are listed as `Placeholder` in `docs/SOUND_LICENSES.md`, so a Release build refuses to ship them. Replace each file and its row as the real sounds come in.
+5. **Add the name** to `Shared/Localizable.xcstrings` under the `nameKey`, in English and French. A test fails if either is missing.
+6. Build and run the tests. The build fails if a sound file has no license row or its license is not allowed.
 
 ## App Store Connect: in-app purchases
 
@@ -78,10 +73,10 @@ The app sells four packs and a bundle, all **non-consumable** with **Family Shar
 | Reference name | Product ID | Price |
 |---|---|---|
 | Pack Rain & Storm | `com.yourwebsquad.sleepknoiz.pack.rainstorm` | $1.99 |
-| Pack Nature | `com.yourwebsquad.sleepknoiz.pack.nature` | $1.99 |
+| Pack Forests | `com.yourwebsquad.sleepknoiz.pack.forests` | $1.99 |
+| Pack Water & Wind | `com.yourwebsquad.sleepknoiz.pack.water` | $1.99 |
 | Pack Home | `com.yourwebsquad.sleepknoiz.pack.home` | $1.99 |
-| Pack Baby | `com.yourwebsquad.sleepknoiz.pack.baby` | $0.99 |
-| Pack All packs | `com.yourwebsquad.sleepknoiz.pack.all` | $4.99 |
+| Pack All packs | `com.yourwebsquad.sleepknoiz.pack.all` | $5.99 (provisional) |
 
 1. Sign the **Paid Apps** agreement and fill in banking and tax details (Business → Agreements). Purchases do not work in TestFlight until it is active.
 2. Create the app record with bundle ID `com.yourwebsquad.sleepknoiz`.
