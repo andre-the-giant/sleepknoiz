@@ -1,0 +1,62 @@
+# Sound sourcing (catalog v2)
+
+Status: research, 2026-12-10. Nothing here is bundled yet. A sound enters the app only once its
+license is checked on its own page and it has a row in `SOUND_LICENSES.md`.
+
+## License rule
+
+In Sleepknoiz the sound **is** the product. So a license must allow redistribution inside a paid app,
+not just "use in your project".
+
+| License | OK? | Note |
+|---|---|---|
+| CC0 / public domain | Yes | Best. Credit anyway in Credits. |
+| CC BY | Yes, for sound effects | Credit required (Credits screen). For **music**, read the artist's extra terms: Scott Buckley, for example, forbids resale "in isolation", and layered sound effects do not count as synchronisation. |
+| CC BY-NC, BY-ND | No | |
+| Pixabay Content License | No (risky) | "No sale on a Standalone basis"; CC0 only for uploads before 2019-01-09. |
+| Mixkit, Zapsplat free, BBC RemArc, YouTube Audio Library | No | Non-commercial or not for redistribution. |
+| Instagram / creator packs | Only with written permission | Ask for an email that names a paid iOS app. |
+
+## Sources checked
+
+- **BigSoundBank / La Sonothèque** (Joseph Sardin): CC0 + WTFPL, commercial use, "redistribute… in apps" allowed, no attribution required ([license](https://bigsoundbank.com/droit.html)). Good quality, mostly short clips, so best for elements (ticks, crackle) rather than long beds.
+- **Freesound** with the CC0 filter: the largest pool. Checked per sound, so verify every page. felix.blume publishes long high-resolution field recordings, many under CC0. Scraping hits HTTP 429, so a systematic shortlist needs a free Freesound API key.
+- **US National Park Service sound libraries**: public domain, "may be downloaded and used without limitation", credit "National Park Service" ([Yellowstone](https://home.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm), [Rocky Mountain](https://nps.gov/romo/learn/photosmultimedia/soundlibrary.htm)). Thunderstorms, wind in trees, streams, dawn choruses, woodstove. Check each clip for aircraft or voices.
+
+## Proposed catalog v2
+
+Bold = a candidate found and its license verified on the sound page.
+
+| Pack | Sound | Candidates |
+|---|---|---|
+| Free | White, Pink, Brown | Generated (kept) |
+| Free | Rain | Freesound CC0 search |
+| Storm | Heavy rain | Freesound CC0 search |
+| Storm | Rain on the roof | Freesound CC0 search |
+| Storm | Rain on the tent | **BigSoundBank "Rain and thunder in a tent", 3:30, CC0** ([link](https://bigsoundbank.com/rain-and-storm-in-a-tent-s0820.html)) |
+| Storm | Distant thunder (rolling) | NPS Rocky "Thunderstorm Soundscape" (Hollowell Park, Black Canyon, Sunrise Campsite); BigSoundBank "Rain and Thunder #2", 2:38 |
+| Storm | Thunderstorm (close, with lightning cracks) | NPS Rocky "Thunderstorm, Rain and Hail"; NPS Yellowstone "Thunder". Keep the cracks softened: a loud crack wakes people. |
+| Forests | Canadian boreal forest | Not found yet: wind in conifers, loons, thrushes. Search Freesound CC0 for "boreal", "taiga", "loon", "Quebec forest". |
+| Forests | Equatorial rainforest (day) | **felix.blume "Dawn in the Amazonian Rainforest", 10:00, 96 kHz, CC0** ([link](https://freesound.org/people/felix.blume/sounds/408048/)) |
+| Forests | Rainforest at night | **felix.blume "Forest atmosphere… Amazon rainforest" (crickets, cicada, distant thunder), 4:57, CC0** ([link](https://freesound.org/people/felix.blume/sounds/669201/)); check the thunder at 1:50 and 4:30 for a clean loop |
+| Forests | Temperate forest (birds, breeze) | NPS Yellowstone dawn chorus; BigSoundBank "Forest #4", 3:46, and "Forest: On the Edge", 6:01 |
+| Water & wind | River, Ocean, Wind | NPS Rocky "Stream Soundscape", "Wind Soundscape"; Freesound CC0 for ocean |
+| Water & wind | Crickets (night meadow) | Freesound CC0; BigSoundBank "Field cricket" (37 s, needs a longer bed) |
+| Home | Fireplace | Freesound visionear "Aachen burning fireplace", 2:46, CC0 per the search filter, to verify ([link](https://freesound.org/people/visionear/sounds/501417/)); BigSoundBank "Fireplace #3", 3:02; NPS Yellowstone "Woodstove" |
+| Home | Fan, Dryer | BigSoundBank has only 10 s fans and hair dryers. Need a real tumble dryer: Freesound CC0 |
+| Home | Old clock (pendulum) | **BigSoundBank "Grandfather clock, ticking", 0:20, CC0** ([link](https://bigsoundbank.com/grandfather-clock-ticking-s1567.html)). A steady tick loops cleanly even from 20 s. |
+| Home | Modern clock (quartz wall clock) | BigSoundBank "Clock: tick and tack"; Freesound CC0 |
+| Baby | Heartbeat, Shush, Womb | Freesound CC0 |
+| Zen (new) | Singing bowls, soft drones / pads, slow piano | Freesound CC0 (real singing bowls and pads exist). For composed tracks, buy a license that explicitly covers a paid app (Scott Buckley offers paid licenses; confirm in writing that they lift the resale clause). |
+
+Removed from v1: Rain on the window, Birds at dawn (merged into the forests), Air conditioner, Hum.
+
+## Open decisions
+
+1. New packs (Forests, Water & wind, Zen) mean new product IDs and prices. PLAN §12 fixed the IDs and prices for 4 packs, so this needs the user's approval.
+2. Zen music in the mixer: as a regular sound with its own volume (simplest, max 5 rule unchanged), or a separate "music" channel? The plan recommends a regular sound.
+3. A Freesound API key (free account at freesound.org/apiv2/apply) lets the next session build a ranked CC0 shortlist (≥ 2 min, ≥ 44.1 kHz, by rating) without rate limits.
+
+## Loop pipeline (once files arrive)
+
+Keep the source files out of the repo (in `~/SleepknoizSources/`). For each sound: pick a clean 60–120 s section (no voices, cars or planes, no one-off events that would repeat noticeably), add a 2–3 s equal-power crossfade at the seam, normalize to the app's level, then encode to AAC stereo or mono at 96 kbps.
