@@ -29,7 +29,7 @@ grep -v '^#' "$ROOT/scripts/loops/manifest.tsv" | while IFS="$(printf '\t')" rea
   [ -n "$id" ] || continue
   case "$id" in *"$FILTER"*) ;; *) continue ;; esac
   echo "$id"
-  ffmpeg -v error -y -t 900 -i "$SOURCES/$src" -ar 48000 -c:a pcm_f32le "$WORK/src.wav"
+  ffmpeg -nostdin -v error -y -t 900 -i "$SOURCES/$src" -ar 48000 -c:a pcm_f32le "$WORK/src.wav"
   "$TOOL" "$WORK/src.wav" "$WORK/out.wav" "$WORK/preview.wav" "$length" "$mode" "$start" "$gain" "$chans"
   rate=128000; [ "$chans" = mono ] && rate=64000
   afconvert -f m4af -d aac -b "$rate" -q 127 "$WORK/out.wav" "$OUT/$id.m4a"
