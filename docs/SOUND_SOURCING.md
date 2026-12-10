@@ -25,6 +25,8 @@ not just "use in your project".
 
 - **Earth Experience** (Jan Brelih, earth-experience.com): pro field recordings (e.g. Wild Himalayas, 96 kHz/24-bit, 326 min, 150 €). No license text on the site; albums are sold "for personal listening". **Not usable without written permission**; licensing contact on [the contact page](https://earth-experience.com/contact/).
 
+- **Free To Use Sounds** (freetousesounds.com): huge pro library (25,000+ files, up to 192 kHz), but the license (since 2025-09-16) forbids uploading originals to "Sleeping Apps", free and paid sounds alike; the FAQ says "our sounds are not licensed for use in sleeping apps", custom licensing possible via hello@freetousesounds.com. **Not usable without a Developer License.**
+
 ## Proposed catalog v2
 
 Bold = a candidate found and its license verified on the sound page.
