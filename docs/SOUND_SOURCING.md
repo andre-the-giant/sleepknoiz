@@ -94,3 +94,7 @@ Keep the source files out of the repo (in `~/SleepknoizSources/`). For each soun
 ## Partner packs (idea, 2026-12-10)
 
 Instead of a standard license, offer pro recordists a signature pack under their name with a revenue share (50–70 % of net proceeds, pro rata in the bundle), non-exclusive, buyers keep access forever if the deal ends. Agreement template (outside the repo): `~/Documents/Your Web Squad/contracts and agreements/Sleepknoiz - Partner Pack Revenue Share Agreement (template).docx`. Each partner pack needs its own product ID.
+
+## Listening shortlist (2026-12-10)
+
+`~/SleepknoizSources/shortlist.html` (outside the repo): 22 candidates with players for Commons files and links for BigSoundBank / Freesound / NPS; the user marks Keep / No and pastes the result. New Commons finds (license verified via the API): "Regen in de tent" (rain on tent, 8:01, CC BY 3.0, luc de bruijn), "Falling Rain SFX 1" (72:13, CC BY 3.0, valvalion), "Rain delay" (4:02, CC BY 4.0, Gravity Sound), "Thunderstorm after hot summer day" (4 × 4:14, public domain, stephan), "Snowmelt flowing into lake, Okanagan" (32:40 FLAC, CC0, Extemporalist). BigSoundBank is behind Cloudflare (no scripted downloads): download in a browser. Commons rate-limits anonymous API use: pace requests at ≥ 3 s.
