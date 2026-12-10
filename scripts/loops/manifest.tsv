@@ -1,0 +1,27 @@
+# id	source (relative to SOURCES)	length s	mode	start s|auto	gain dB	channels	credit
+rain--valvalion	commons/Falling_Rain_SFX_1_2016-11-19.oga	60	ambient	auto	0	stereo	valvalion, CC BY 3.0
+rain-tent--bigsoundbank	inbox/RAINClth_Rain and storm in a tent (ID 0820)_BigSoundBank.com.wav	60	storm	auto	0	stereo	Joseph Sardin (BigSoundBank), CC0
+rain-tent--lucdebruijn	commons/Regen_in_de_tent_-_SoundCloud_-_luc_de_bruijn.ogg	60	ambient	auto	0	stereo	luc de bruijn, CC BY 3.0
+thunderstorm--romo-blackcanyon	nps/romo-ThunderstormAmbientROMO52616BlackCanyonTrail1.mp3	90	storm	auto	0	stereo	National Park Service, public domain
+thunderstorm--romo-sunrise	nps/romo-ThunderstormAmbientROMO6716SunriseSiteFinalwav.mp3	90	storm	auto	0	stereo	National Park Service, public domain
+thunderstorm--romo-sunrise2	nps/romo-ThunderstormAmbientROMO6716SunriseSite2Final.mp3	90	storm	auto	0	stereo	National Park Service, public domain
+thunderstorm--romo-hollowell	nps/romo-ThunderstormROMO662017HollowellPark1.mp3	90	storm	auto	0	mono	National Park Service, public domain
+thunderstorm--bigsoundbank	inbox/STORM_Rain and storm 2 (ID 0740)_BigSoundBank.com.wav	90	storm	auto	0	stereo	Joseph Sardin (BigSoundBank), CC0
+thunderstorm--stephan	commons/Thunderstorm_after_hot_summer_day_17_minutes_02_of_04.ogg	90	storm	auto	0	stereo	stephan (PDSounds), public domain
+thunder--stephan	commons/Storm_thunderbolts.ogg	90	storm	auto	0	stereo	stephan (PDSounds), public domain
+thunder--rhumphries	commons/Rhumphries_-_rbh-thunder-storm.ogg	90	storm	auto	0	stereo	RHumphries, CC BY 3.0
+river--okanagan	commons/Snowmelt_flowing_into_lake_at_Okanagan_Mountain_Provincial_Park.flac	60	ambient	auto	0	stereo	Extemporalist, CC0
+river--romo	nps/romo-StreamAmbientROMO52516BlackCanyonTrailFinal1.mp3	60	ambient	auto	0	stereo	National Park Service, public domain
+wind--romo-gemlake	nps/romo-WindAmbientGemLakeROMO52516Final1.mp3	60	ambient	auto	0	stereo	National Park Service, public domain
+wind--yell-trees	nps/yell-040201LowerGeyserBasinWindInTreesBinaural01011.mp3	60	ambient	auto	0	stereo	National Park Service, public domain
+forest--bigsoundbank-4	inbox/AMBForst_Forest 4 (ID 2749)_BigSoundBank.com.wav	60	ambient	auto	0	stereo	Joseph Sardin (BigSoundBank), CC0
+forest--bigsoundbank-edge	inbox/AMBForst_Forest on the edge (ID 0905)_BigSoundBank.com.wav	60	ambient	auto	0	stereo	Joseph Sardin (BigSoundBank), CC0
+forest--romo-lawnlake	nps/romo-ForestAmbientNearLawnLakeROMO52616Final1.mp3	60	ambient	auto	0	stereo	National Park Service, public domain
+forest-dawn--romo-bigmeadows	nps/romo-DawnAmbientROMO6816BigMeadowsFinal1.mp3	90	ambient	auto	0	stereo	National Park Service, public domain
+forest-dawn--romo-sunvalley	nps/romo-DawnAmbientROMO6916SunValleyTrailFinal1.mp3	90	ambient	auto	0	stereo	National Park Service, public domain
+rainforest--felixblume-dawn	inbox/408048__felixblume__dawn-in-the-amazonian-rainforest.wav	90	ambient	auto	0	stereo	felix.blume (Freesound), CC0
+rainforest-night--felixblume	inbox/669201__felixblume__forest-atmopshere-with-bird-distant-thunder-at-150-430-cicada-subtle-wind-foliage-crickets-insects-recorded-in-amazon-rainforest.wav	90	ambient	auto	0	stereo	felix.blume (Freesound), CC0
+rainforest-rain--innorecords	inbox/457447__innorecords__rain-sound-and-rainforest.mp3	60	ambient	auto	0	stereo	INNORECORDS (Freesound), CC0
+fireplace--visionear	inbox/501417__visionear__aachen_burning-fireplace-crackling-fire-sounds.wav	60	crackle	auto	-4	stereo	visionear (Freesound), CC0
+fireplace--bigsoundbank	inbox/FIREBurn_Fireplace 3 (ID 2855)_BigSoundBank.com.wav	60	crackle	auto	-4	stereo	Joseph Sardin (BigSoundBank), CC0
+clock-old--bigsoundbank	inbox/CLOCKChim_Grandfather clock ticking (ID 1567)_BigSoundBank.com.wav	16	periodic	auto	-6	mono	Joseph Sardin (BigSoundBank), CC0
