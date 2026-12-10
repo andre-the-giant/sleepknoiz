@@ -47,6 +47,10 @@ not just "use in your project".
 | Soundsnap | may not "distribute or re-distribute the Sounds 'as they are' in any context" | support ticket |
 | Pro Sound Effects | asynchronous use needs a "Custom Application License" | licensing@prosoundeffects.com |
 | Free To Use Sounds, Earth Experience | see above | see above |
+| Sonniss store libraries | distribution only "synchronized within Licensee's project" | sonniss.com/contact-us |
+| Quiet Planet (Gordon Hempton) | "Products containing 50% or more pure nature sounds… are prohibited"; individual license, not for companies | company license on request, +1-360-477-9588 |
+| Thomas Rex Beverly | no use "in any product that is primarily a sound product" (≥ 50 % pure sound) | custom license via thomasrexbeverly.com/pages/contact-tom |
+| Free Music Archive, Field Recordings genre | nature tracks checked were all NC or ND; mostly urban recordings | — |
 | Pixabay, Mixkit, Zapsplat, Pond5, Envato, BOOM, A Sound Effect | standalone / sound-app bans, or not verifiable (sites block automated reads) | — |
 
 ## Proposed catalog v2
