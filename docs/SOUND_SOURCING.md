@@ -23,6 +23,8 @@ not just "use in your project".
 - **Freesound** with the CC0 filter: the largest pool. Checked per sound, so verify every page. felix.blume publishes long high-resolution field recordings, many under CC0. Scraping hits HTTP 429, so a systematic shortlist needs a free Freesound API key.
 - **US National Park Service sound libraries**: public domain, "may be downloaded and used without limitation", credit "National Park Service" ([Yellowstone](https://home.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm), [Rocky Mountain](https://nps.gov/romo/learn/photosmultimedia/soundlibrary.htm)). Thunderstorms, wind in trees, streams, dawn choruses, woodstove. Check each clip for aircraft or voices.
 
+- **Earth Experience** (Jan Brelih, earth-experience.com): pro field recordings (e.g. Wild Himalayas, 96 kHz/24-bit, 326 min, 150 €). No license text on the site; albums are sold "for personal listening". **Not usable without written permission**; licensing contact on [the contact page](https://earth-experience.com/contact/).
+
 ## Proposed catalog v2
 
 Bold = a candidate found and its license verified on the sound page.
