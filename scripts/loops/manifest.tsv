@@ -25,3 +25,16 @@ rainforest-rain--innorecords	inbox/457447__innorecords__rain-sound-and-rainfores
 fireplace--visionear	inbox/501417__visionear__aachen_burning-fireplace-crackling-fire-sounds.wav	60	crackle	auto	-4	stereo	visionear (Freesound), CC0
 fireplace--bigsoundbank	inbox/FIREBurn_Fireplace 3 (ID 2855)_BigSoundBank.com.wav	60	crackle	auto	-4	stereo	Joseph Sardin (BigSoundBank), CC0
 clock-old--bigsoundbank	inbox/CLOCKChim_Grandfather clock ticking (ID 1567)_BigSoundBank.com.wav	16	periodic	auto	-6	mono	Joseph Sardin (BigSoundBank), CC0
+home-fan--stephan	commons/home/Table_ventilator.ogg	40	ambient	auto	0	stereo	stephan (PDSounds), public domain
+home-fan--gravitysound	commons/home/Fan_(Gravity_Sound).wav	32	ambient	auto	0	stereo	Gravity Sound, CC BY 4.0
+home-dishwasher--stephan	commons/home/Dishwasher_end_droning_hissing_humming.ogg	60	ambient	auto	0	stereo	stephan (PDSounds), public domain
+home-washer--ezwa-mid	commons/home/Washing_machine_mid_program.ogg	25	ambient	auto	0	mono	ezwa, public domain
+home-washer--ezwa-spin	commons/home/Washing_machine_last_spin.ogg	50	ambient	auto	0	mono	ezwa, public domain
+home-fridge--stephan	commons/home/Inside_of_refrigerator.ogg	19	ambient	auto	0	stereo	stephan (PDSounds), public domain
+home-purr--mattes	commons/home/Schnurren_einer_Hauskatze_(schnell).ogg	14	periodic	auto	0	mono	Mattes, public domain
+home-purr--cuerden	commons/home/Whiskers'_purr.ogg	9	periodic	auto	0	mono	Adam Cuerden, public domain
+home-rain-window--cori	commons/home/Rain_against_the_window.ogg	60	ambient	auto	0	mono	cori, public domain
+home-clock--wws-quartz	commons/home/WWS_Quartzclockticking.ogg	30	periodic	auto	-6	mono	Work With Sounds / Tekniska museet, CC BY 4.0
+home-clock--la2-kitchen	commons/home/LA2_kitchen_clock.ogg	16	periodic	auto	-6	stereo	LA2, public domain
+home-ac--ranch9613	commons/home/Resident_air-conditioned_out_door_unit.ogg	28	ambient	auto	0	mono	Ranch9613, CC0
+home-ac--gravitysound	commons/home/Air_conditioner_hum_2_(Gravity_Sound).wav	16	ambient	auto	0	stereo	Gravity Sound, CC BY 4.0
