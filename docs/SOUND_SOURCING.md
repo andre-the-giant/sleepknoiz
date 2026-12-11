@@ -103,4 +103,6 @@ User picks (2026-12-10): kept 21 of 22 candidates (dropped "Rain delay" and "Med
 
 ## In the app (2026-12-10)
 
-22 loops shipped, chosen by measurement to avoid near-duplicates (method and dropped loops in PLAN §13, step 16). Final names and packs: PLAN §6; mapping and credits: `scripts/loops/install.tsv`. Still missing real recordings: Baby, Zen, ocean, crickets, fan, dryer, modern clock, boreal forest.
+22 loops shipped, chosen by measurement to avoid near-duplicates (method and dropped loops in PLAN §13, step 16). Final names and packs: PLAN §6; mapping and credits: `scripts/loops/install.tsv`. Still missing real recordings: Baby, Zen, ocean, crickets, tumble dryer, boreal forest.
+
+Home pack, 2026-12-10: 13 Commons candidates cut (`home-*` in `manifest.tsv`); the user kept 8 by ear (2 fans, dishwasher, wash and spin cycles, purring cat, quartz and kitchen clocks) and rejected the fridge, the second purr, rain against the window and both air conditioners.

@@ -1221,6 +1221,23 @@
         }
       }
     },
+    "sound.bedroom-fan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedroom fan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventilateur de chambre"
+          }
+        }
+      }
+    },
     "sound.brown" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1306,6 +1323,40 @@
         }
       }
     },
+    "sound.desk-fan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desk fan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventilateur de table"
+          }
+        }
+      }
+    },
+    "sound.dishwasher" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dishwasher at night"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lave-vaisselle de nuit"
+          }
+        }
+      }
+    },
     "sound.distant-thunder" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1370,6 +1421,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Horloge comtoise"
+          }
+        }
+      }
+    },
+    "sound.kitchen-clock" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitchen clock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendule de cuisine"
           }
         }
       }
@@ -1476,6 +1544,23 @@
         }
       }
     },
+    "sound.purring-cat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purring cat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat qui ronronne"
+          }
+        }
+      }
+    },
     "sound.rain" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1506,6 +1591,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bois chantant"
+          }
+        }
+      }
+    },
+    "sound.spin-cycle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spin cycle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essorage"
           }
         }
       }
@@ -1557,6 +1659,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aube sur la vallée"
+          }
+        }
+      }
+    },
+    "sound.wall-clock" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wall clock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horloge murale"
+          }
+        }
+      }
+    },
+    "sound.wash-cycle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wash cycle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cycle de lavage"
           }
         }
       }

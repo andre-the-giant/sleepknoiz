@@ -267,6 +267,78 @@
         "file": "grandfather-clock.m4a"
       },
       "pack": "home"
+    },
+    {
+      "id": "wall-clock",
+      "nameKey": "sound.wall-clock",
+      "symbol": "clock.fill",
+      "source": {
+        "file": "wall-clock.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "kitchen-clock",
+      "nameKey": "sound.kitchen-clock",
+      "symbol": "deskclock",
+      "source": {
+        "file": "kitchen-clock.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "purring-cat",
+      "nameKey": "sound.purring-cat",
+      "symbol": "cat",
+      "source": {
+        "file": "purring-cat.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "desk-fan",
+      "nameKey": "sound.desk-fan",
+      "symbol": "fan.desk",
+      "source": {
+        "file": "desk-fan.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "bedroom-fan",
+      "nameKey": "sound.bedroom-fan",
+      "symbol": "fan",
+      "source": {
+        "file": "bedroom-fan.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "dishwasher",
+      "nameKey": "sound.dishwasher",
+      "symbol": "dishwasher",
+      "source": {
+        "file": "dishwasher.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "wash-cycle",
+      "nameKey": "sound.wash-cycle",
+      "symbol": "washer",
+      "source": {
+        "file": "wash-cycle.m4a"
+      },
+      "pack": "home"
+    },
+    {
+      "id": "spin-cycle",
+      "nameKey": "sound.spin-cycle",
+      "symbol": "washer.fill",
+      "source": {
+        "file": "spin-cycle.m4a"
+      },
+      "pack": "home"
     }
   ]
 }

@@ -21,3 +21,11 @@ pine-wind	wind--yell-trees	water	tree.fill	Wind in the pines	Vent dans les pins	
 fire-crackling	fireplace--visionear	home	flame	Crackling fire	Feu qui crépite	Freesound	https://freesound.org/people/visionear/sounds/501417/	visionear	CC0
 fireside	fireplace--bigsoundbank	home	fireplace	Fireside	Au coin du feu	BigSoundBank	https://bigsoundbank.com/fireplace-3-s2855.html	Joseph Sardin	CC0
 grandfather-clock	clock-old--bigsoundbank	home	clock	Grandfather clock	Horloge comtoise	BigSoundBank	https://bigsoundbank.com/grandfather-clock-ticking-s1567.html	Joseph Sardin	CC0
+wall-clock	home-clock--wws-quartz	home	clock.fill	Wall clock	Horloge murale	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:WWS_Quartzclockticking.ogg	Work With Sounds / Technical Museum of Slovenia	CC BY 4.0
+kitchen-clock	home-clock--la2-kitchen	home	deskclock	Kitchen clock	Pendule de cuisine	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:LA2_kitchen_clock.ogg	LA2	Public domain
+purring-cat	home-purr--cuerden	home	cat	Purring cat	Chat qui ronronne	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Whiskers%27_purr.ogg	Adam Cuerden	Public domain
+desk-fan	home-fan--stephan	home	fan.desk	Desk fan	Ventilateur de table	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Table_ventilator.ogg	stephan (PDSounds)	Public domain
+bedroom-fan	home-fan--gravitysound	home	fan	Bedroom fan	Ventilateur de chambre	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Fan_(Gravity_Sound).wav	Gravity Sound	CC BY 4.0
+dishwasher	home-dishwasher--stephan	home	dishwasher	Dishwasher at night	Lave-vaisselle de nuit	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Dishwasher_end_droning_hissing_humming.ogg	stephan (PDSounds)	Public domain
+wash-cycle	home-washer--ezwa-mid	home	washer	Wash cycle	Cycle de lavage	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Washing_machine_mid_program.ogg	ezwa	Public domain
+spin-cycle	home-washer--ezwa-spin	home	washer.fill	Spin cycle	Essorage	Wikimedia Commons	https://commons.wikimedia.org/wiki/File:Washing_machine_last_spin.ogg	ezwa	Public domain

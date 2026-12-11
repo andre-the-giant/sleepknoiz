@@ -64,14 +64,14 @@ Create all five before submitting, and attach them on the version page (section 
 | Pack Home | `com.yourwebsquad.sleepknoiz.pack.home` | 1.99 | On |
 | Pack All packs | `com.yourwebsquad.sleepknoiz.pack.all` | 5.99 (provisional, see PLAN §13) | On |
 
-Localizations (display name / description):
+Localizations (display name / description, 55 characters max):
 
 | Product | EN | FR |
 |---|---|---|
-| rainstorm | Rain & Storm / Seven storms: rain on canvas, cloudbursts, distant thunder. | Pluie et orage / Sept orages : pluie sur la toile, trombes d’eau, tonnerre lointain. |
-| forests | Forests / Seven forests, from alpine woods to the Amazon at night. | Forêts / Sept forêts, des bois d’altitude à la nuit amazonienne. |
+| rainstorm | Rain & Storm / Seven storms, from rain on canvas to distant thunder. | Pluie et orage / Sept orages, de la pluie sur la toile au tonnerre. |
+| forests | Forests / Seven forests, from alpine woods to the Amazon night. | Forêts / Sept forêts, des bois d’altitude à la nuit amazonienne. |
 | water | Water & Wind / Mountain brooks and wind in the pines. | Eau et vent / Ruisseaux de montagne et vent dans les pins. |
-| home | Home / *to update once the new Home sounds are chosen* | Maison / *idem* |
+| home | Home / Fire, clocks, fans, a purring cat, the house humming. | Maison / Feu, horloges, ventilateurs, chat qui ronronne. |
 | all | All packs / All four packs at a better price. | Tous les packs / Les quatre packs à prix réduit. |
 
 For each product:
@@ -178,7 +178,6 @@ Aucun pistage, jamais. Rien ne quitte votre iPhone.
 
 ## 7. Before you press "Submit for Review"
 
-- [ ] Home pack: new sounds chosen, installed, and the Home IAP description updated (here, in `Products.storekit` and in App Store Connect).
 - [ ] Bundle price confirmed (5.99 is provisional).
 - [ ] Night test on a device: sounds play for 8 hours with the screen locked (memory: five long loops use about 170 MB, see PLAN §13), CPU with the screen locked.
 - [ ] TestFlight purchase with a Sandbox account: buy, restore, family-shared.

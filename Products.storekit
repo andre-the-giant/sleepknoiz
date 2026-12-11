@@ -18,12 +18,12 @@
       "internalID": "6740000000",
       "localizations": [
         {
-          "description": "Seven storms: rain on canvas, cloudbursts, distant thunder.",
+          "description": "Seven storms, from rain on canvas to distant thunder.",
           "displayName": "Rain & Storm",
           "locale": "en_US"
         },
         {
-          "description": "Sept orages : pluie sur la toile, trombes d’eau, tonnerre lointain.",
+          "description": "Sept orages, de la pluie sur la toile au tonnerre.",
           "displayName": "Pluie et orage",
           "locale": "fr_FR"
         }
@@ -38,7 +38,7 @@
       "internalID": "6740000001",
       "localizations": [
         {
-          "description": "Seven forests, from alpine woods to the Amazon at night.",
+          "description": "Seven forests, from alpine woods to the Amazon night.",
           "displayName": "Forests",
           "locale": "en_US"
         },
@@ -78,12 +78,12 @@
       "internalID": "6740000002",
       "localizations": [
         {
-          "description": "A crackling fire and a grandfather clock.",
+          "description": "Fire, clocks, fans, a purring cat, the house humming.",
           "displayName": "Home",
           "locale": "en_US"
         },
         {
-          "description": "Un feu qui crépite et une horloge comtoise.",
+          "description": "Feu, horloges, ventilateurs, chat qui ronronne.",
           "displayName": "Maison",
           "locale": "fr_FR"
         }

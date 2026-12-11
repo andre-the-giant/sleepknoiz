@@ -31,3 +31,11 @@ One row per file in `Sleepknoiz/Resources/Sounds/`. The build checks this table 
 | Crackling fire | fire-crackling.m4a | Freesound | https://freesound.org/people/visionear/sounds/501417/ | visionear | CC0 |
 | Fireside | fireside.m4a | BigSoundBank | https://bigsoundbank.com/fireplace-3-s2855.html | Joseph Sardin | CC0 |
 | Grandfather clock | grandfather-clock.m4a | BigSoundBank | https://bigsoundbank.com/grandfather-clock-ticking-s1567.html | Joseph Sardin | CC0 |
+| Wall clock | wall-clock.m4a | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:WWS_Quartzclockticking.ogg | Work With Sounds / Technical Museum of Slovenia | CC BY 4.0 |
+| Kitchen clock | kitchen-clock.m4a | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:LA2_kitchen_clock.ogg | LA2 | Public domain |
+| Purring cat | purring-cat.m4a | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Whiskers%27_purr.ogg | Adam Cuerden | Public domain |
+| Desk fan | desk-fan.m4a | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Table_ventilator.ogg | stephan (PDSounds) | Public domain |
+| Bedroom fan | bedroom-fan.m4a | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Fan_(Gravity_Sound).wav | Gravity Sound | CC BY 4.0 |
+| Dishwasher at night | dishwasher.m4a | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Dishwasher_end_droning_hissing_humming.ogg | stephan (PDSounds) | Public domain |
+| Wash cycle | wash-cycle.m4a | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Washing_machine_mid_program.ogg | ezwa | Public domain |
+| Spin cycle | spin-cycle.m4a | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Washing_machine_last_spin.ogg | ezwa | Public domain |
