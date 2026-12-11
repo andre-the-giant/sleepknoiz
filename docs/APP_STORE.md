@@ -168,8 +168,49 @@ Aucun pistage, jamais. Rien ne quitte votre iPhone.
 |---|---|
 | Sign-in required | No (no account) |
 | Contact | First name, last name, phone, e-mail of the person Apple can call |
-| Notes | `Sleepknoiz plays bundled sound recordings and generated noise; no account, no network content. Background audio is used to keep sounds playing while the phone is locked during sleep. Five non-consumable packs unlock extra sounds; the store opens from any locked tile or Settings → Restore purchases.` |
+| Notes | The full text under "Review notes (Guideline 2.1 reply)" below (also sent as the reply in App Store Connect). |
 | Attachment | None |
+
+### Review notes (Guideline 2.1 reply)
+
+The 2026-12-11 review asked for this (Guideline 2.1, Information Needed). Paste it into the reply in App Store Connect **and** into App Review Information → Notes, and attach the screen recording. Under 4000 characters.
+
+```
+Hello, and thank you for the review. Here is the information requested.
+
+1. SCREEN RECORDING
+Attached, recorded on an iPhone running the latest iOS. It starts at launch and shows: playing free sounds, mixing several sounds, the mixer and the sleep timer, playback on the Lock Screen, opening Sound packs, buying a pack with a Sandbox account, the unlocked sounds playing, and Restore purchases. The app has no account, no login and no user-generated content.
+
+2. PURPOSE AND AUDIENCE
+Sleepknoiz is a sleep and relaxation sound app for adults who fall asleep more easily with steady background sound, or who need to mask noise at night. It plays real recordings of nature and the home (rain, storms, forests, brooks, wind, fire, clocks, fans), edited into seamless loops, plus white, pink and brown noise. The user mixes up to five sounds, each with its own volume, and a sleep timer fades the sound out. It is not a medical app and makes no health claims.
+
+3. HOW TO USE IT
+No setup, no login, no sample files.
+- Launch the app: the Sounds grid appears. White, Pink and Brown noise and Rain are free. Tap a tile to play it, tap more tiles to mix.
+- Swipe up on the player at the bottom (or long-press a tile, Open the mixer) to open the mixer: volume per sound, sleep timer, Save mix. Saved mixes appear at the top of the Sounds screen.
+- Lock the phone: sound keeps playing (background audio) with Lock Screen and Control Center controls.
+- Paid sounds show a lock. Tap one, or the bag icon at the top right, to open Sound packs. Restore purchases is in that sheet and in Settings (gear icon).
+- Optional: a Home Screen widget and a Shortcuts / Siri action start the last mix.
+
+4. EXTERNAL SERVICES
+None besides Apple's StoreKit for In-App Purchase. The app has no server, no third-party SDK, no analytics, no ads, no AI service, and it collects no data. All sounds are bundled in the app; it works offline.
+
+5. REGIONAL DIFFERENCES
+None. The app works the same in every region. It is localized in English and French; prices follow the App Store price for each storefront.
+
+6. THIRD-PARTY MATERIAL
+The app is not in a regulated industry. The recordings come from public sound libraries under licenses that allow use in a paid app: public domain (US National Park Service, Wikimedia Commons, PDSounds), CC0 (BigSoundBank, Freesound) and CC BY 3.0 / 4.0 (Wikimedia Commons). Each recording, its source, author and license are listed in the app under Settings, Sound credits, with the attribution CC BY requires.
+
+7. IN-APP PURCHASES
+Five non-consumable purchases, no subscription. Each unlocks sounds in the main grid, permanently, with Family Sharing:
+- Rain & Storm (com.yourwebsquad.sleepknoiz.pack.rainstorm)
+- Forests (com.yourwebsquad.sleepknoiz.pack.forests)
+- Water & Wind (com.yourwebsquad.sleepknoiz.pack.water)
+- Home (com.yourwebsquad.sleepknoiz.pack.home)
+- All packs: the four packs together at a lower price (com.yourwebsquad.sleepknoiz.pack.all)
+
+Thank you.
+```
 
 ### Version release
 
